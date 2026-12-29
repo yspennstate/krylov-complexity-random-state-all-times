@@ -1,0 +1,10 @@
+deg 3 c +0.538 b 0.456 q 1.309  left +1.494312 right +1.494312
+deg 4 c -0.236 b 0.527 q 0.654  left +1.613119 right +1.613119
+deg 6 c +0.049 b 0.438 q 1.047  left -18.507972 right -18.507960
+deg 3 c +0.034 b 0.530 q 0.262  left +3.672641 right +3.672641
+deg 4 c +0.304 b 0.374 q 0.785  left -3.986405 right -3.986405
+deg 6 c -0.271 b 0.304 q 1.244  left +8.902871 right +8.902872
+deg 3 c +0.556 b 0.375 q 0.065  left +2.854083 right +2.854083
+deg 4 c +0.192 b 0.423 q 0.720  left -1.236163 right -1.236163
+deg 6 c -0.124 b 0.303 q 0.916  left -0.466913 right -0.466915
+largest relative difference over 24 random cases: 1.9e-06

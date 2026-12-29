@@ -1,0 +1,6 @@
+size 0.04, phase kappa: |W-I| 0.0196  |W-I-sum| 0.0211   sum r^2 3.094  sum r^3 0.0896  sum r|da| 0.0218  max r 0.040
+size 0.04, phase zero : |W-I| 1.3485  |W-I-sum| 1.3497   sum r^2 3.094  sum r^3 0.0896  sum r|da| 0.0218  max r 0.040
+size 0.02, phase kappa: |W-I| 0.0050  |W-I-sum| 0.0056   sum r^2 2.034  sum r^3 0.0461  sum r|da| 0.0090  max r 0.025
+size 0.02, phase zero : |W-I| 0.9073  |W-I-sum| 0.9099   sum r^2 2.034  sum r^3 0.0461  sum r|da| 0.0090  max r 0.025
+size 0.01, phase kappa: |W-I| 0.0051  |W-I-sum| 0.0090   sum r^2 0.359  sum r^3 0.0034  sum r|da| 0.0019  max r 0.012
+size 0.01, phase zero : |W-I| 0.1628  |W-I-sum| 0.1629   sum r^2 0.359  sum r^3 0.0034  sum r|da| 0.0019  max r 0.012

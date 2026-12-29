@@ -1,0 +1,119 @@
+\section{Random unitaries at all times}\label{sec:limit}
+
+\subsection{The model and the diffusion}
+
+\phantomsection\label{nt:beta}Let $\beta>0$ and $\kappa=2/\beta$. In the circular $\beta$-ensemble of dimension $N$, with a start state whose
+spectral weights are Dirichlet of parameter $\beta/2$ (for $\beta=2$: a Haar unitary and any state), the coefficients
+$\alpha_0,\dots,\alpha_{N-1}$ are independent, each has a uniform phase, $|\alpha_{N-1}|=1$, and
+$|\alpha_k|^2$ has the Beta law with parameters $1$ and $\beta(N-1-k)/2$ \cite{KN}. Basis vector $\phi_n$ is the
+$n$th vector of the Arnoldi basis. Time will be of order $N$: put $x=e^{-\lambda/N}$, so that the geometric time of
+\cref{thm:unitary}, divided by $N$, tends to an exponential time of rate $\lambda$.
+
+\phantomsection\label{nt:refl}Rotating the spectral measure by $\theta$ multiplies $\alpha_k$ by $e^{i(k+1)\theta}$, which does not change their law, so we may take $\theta=0$
+in \cref{thm:unitary}. Multiplying all $\alpha_k$ by one phase multiplies every $h_k$ by it, leaves every $p_k$
+unchanged and averages $\Re F=\Re\frac{1+h_0}{1-h_0}$ to $1$. Hence, exactly and for every $N$,
+\begin{equation}\label{eq:finiteN}
+\PP(X\ge n)=\E\prod_{k<n}(1-p_k),\qquad p_k=\frac{1-x}{1-R_k},\qquad R_k=|h_k(\sqrt x)|^2 .
+\end{equation}
+By \eqref{eq:schur}, $R_{N-1}=x$ and $R_k=x\,|\alpha_k+h_{k+1}|^2/|1+\bar\alpha_kh_{k+1}|^2$, and the law of $R_k$
+given the later coefficients depends on $R_{k+1}$ only. So $R_{N-1},R_{N-2},\dots,R_0$ is a Markov chain.
+
+To state its limit, let $W$ be a Brownian motion and consider, for $\mu>0$,
+\begin{equation}\label{eq:Q}
+dQ=\Big(\frac{\kappa\,(1+2Q)}{\mu}-Q(1+Q)\Big)d\mu+\sqrt{\frac{2\kappa\,Q(1+Q)}{\mu}}\;dW .
+\end{equation}
+It has a unique solution which starts at $\mu=0$ (\cref{lem:forget}). One random function $Q$ will serve all rates
+and all positions.
+
+\begin{theorem}\label{thm:circle}\phantomsection\label{nt:scaled}
+Let $X_N$ be the Krylov position at a geometric time of parameter $e^{-\lambda/N}$. Then $X_N/N$ converges in law to
+$Y_\lambda\in(0,1)$ with
+\begin{equation}\label{eq:main}
+\PP(Y_\lambda>y)=\E\exp\Big(-\int_{\lambda(1-y)}^{\lambda}(1+Q_\mu)\,d\mu\Big),\qquad0\le y<1 .
+\end{equation}
+Consequently
+\[
+\lim_{N\to\infty}\frac{\E X_N}{N}=\frac1\lambda\,\E\int_0^\lambda\exp\Big(-\int_\nu^\lambda(1+Q_\mu)\,d\mu\Big)d\nu .
+\]
+\end{theorem}
+
+Without noise ($\kappa=0$) one has $1+Q=1/(1-e^{-\mu})$ and \eqref{eq:main} is
+$\PP(Y>y)=(e^{-\lambda y}-e^{-\lambda})/(1-e^{-\lambda})$, the law of $\tau\bmod1$ for $\tau$ exponential of rate
+$\lambda$: the walker runs to the end of the chain at unit speed and starts again.
+
+\subsection{The entrance from zero}
+
+Put $\tau=\log(\mu/\lambda)\le0$ and $Q=\sinh^2(\theta/2)$. It\^o's formula turns \eqref{eq:Q} into
+\begin{equation}\label{eq:theta}
+d\theta=\sqrt{2\kappa}\,dW_\tau+\Big(\kappa\coth\theta-\frac\mu2\sinh\theta\Big)d\tau,\qquad\mu=\lambda e^\tau,
+\end{equation}
+with a new Brownian motion $W$. For $\beta=2$ this is the radial part of Brownian motion in the hyperbolic plane with
+a pull towards the origin that grows with $\mu$. The noise is additive, and that gives everything we need.
+
+\begin{lemma}\label{lem:forget}
+Let $\tau_0<\tau_1\le0$. Run all solutions of \eqref{eq:theta} from time $\tau_0$, with any values in $[0,\infty]$,
+with one $W$. Then, uniformly over these values, $\sup_{\tau\ge\tau_1}|\theta_\tau-\theta'_\tau|\to0$ in probability
+as $\tau_0\to-\infty$. The solution from $\theta_{\tau_0}=0$ converges, and its limit is the unique solution which
+exists for all $\tau\le0$ with $\E\cosh\theta_\tau\le1+C/\mu$. Moreover $\int_0^\lambda Q_\mu\,d\mu=\infty$.
+\end{lemma}
+
+\Cref{fig:merge} shows how two very different starting values are forgotten.
+
+\begin{proof}
+Solutions keep their order. Since $d\cosh\theta=[2\kappa\cosh\theta-\frac\mu2(\cosh^2\theta-1)]d\tau$ plus a
+martingale, $m=\E\cosh\theta$ satisfies $m'\le2\kappa m-\frac\mu2(m^2-1)$. So $w=m-1\ge0$ satisfies
+$w'\le2\kappa-(\mu-2\kappa)w-\frac\mu2w^2$. From any initial value the square term brings $w$ down to order
+$\mu^{-1}+\mu^{-1/2}$ within half a unit of time, and if $\mu\ge4\kappa$ the linear term brings it to order $\mu^{-1}$
+in the next half. So $m\le1+C_1/\mu$ one unit of time after $\tau_0$, and the function $1+A/\mu$ is a supersolution when
+$A\ge4\kappa+2$. So $\E\cosh\theta_\tau\le1+C/\mu$ for $\tau\ge\tau_0+1$, with $C$ depending on $\kappa$ only.
+
+Take two solutions, call the larger one $\theta$ and the smaller one $\theta'$, and put $D=\theta-\theta'$. The noise
+cancels, $\coth$ decreases and
+$\sinh\theta-\sinh\theta'\ge D\cosh\theta'$, so
+\[
+D'\le-\frac\mu2\,D\cosh\theta' .
+\]
+Thus $D$ decreases. Let $\underline\theta$ be the solution from $0$; then $\theta'\ge\underline\theta$. Integrating
+\eqref{eq:theta}, using $\coth\ge1$ and dropping $\underline\theta_{\tau_0+1}\ge0$,
+\begin{equation}\label{eq:drift}
+\int_{\tau_0+1}^{\tau_1}\frac\mu2\sinh\underline\theta\,d\tau\ge\kappa(\tau_1-\tau_0-1)
++\sqrt{2\kappa}\,(W_{\tau_1}-W_{\tau_0+1})-\underline\theta_{\tau_1}.
+\end{equation}
+The last term is tight by the moment bound, so the right side is $\kappa|\tau_0|(1+o(1))$ in probability. Also
+$D_{\tau_0+1}\le\theta_{\tau_0+1}$, which by the moment bound is at most $C|\tau_0|$ in probability. Hence
+$D_{\tau_1}\le C|\tau_0|e^{-\kappa|\tau_0|(1+o(1))}\to0$.
+
+The solution from $0$ increases when the start time moves back, and is bounded by the moment estimate, so it has a
+limit; any other solution with that bound is squeezed onto it. For the last claim,
+$\mu(\frac12+Q)=\frac\mu2\cosh\theta\ge\frac\mu2\sinh\theta$, and $d\mu=\mu\,d\tau$; let $\tau_0\to-\infty$ in
+\eqref{eq:drift}.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:circle}}{the theorem}}
+
+Let $u=k/N$ and fix $\eps>0$. Write $s=|\alpha_k|^2$ and $R=R_{k+1}$. Expanding
+$R_k/x=1-(1-s)(1-R)/|1+\bar\alpha_kh_{k+1}|^2$ in $\alpha_k$ and averaging over its phase,
+\[
+\E[R_k-R]=\E s\,(1-R)^2-\frac\lambda NR+O(N^{-2}),\qquad
+\Var(R_k)=2\,\E s\,R(1-R)^2+O(N^{-2}),
+\]
+and the fourth moment of the increment is $O(N^{-2})$. Here $\E s=\kappa/(N(1-u))+O(N^{-2})$, uniformly for
+$u\le1-\eps$. In the variable $\tau=\log(1-u)$, which increases as $k$ decreases and in which one step has length
+$1/(N(1-u))$, the chain therefore converges \cite[Theorem 7.4.1]{EK} to
+\[
+dR=\big(\kappa(1-R)^2-\mu R\big)d\tau+(1-R)\sqrt{2\kappa R}\;dW,\qquad\mu=\lambda(1-u),
+\]
+which has pathwise uniqueness in $[0,1]$ by the theorem of Yamada and Watanabe \cite{YW}. The convergence holds along
+any subsequence for which the law of $R_{\lfloor(1-\eps)N\rfloor}$ converges, with that limit as initial law. The
+substitution $Q=R/(1-R)$ gives \eqref{eq:Q}.
+
+Now fix $y<1-2\eps$. For $\tau>\log\eps$ the limit process stays below $R=1$, so on $u\le y$ it is bounded away from
+$1$ with probability one. There $p_k=O(1/N)$ and
+\[
+\prod_{k<yN}(1-p_k)\to\exp\Big(-\int_0^y\frac{\lambda\,du}{1-R}\Big)
+=\exp\Big(-\int_{\lambda(1-y)}^{\lambda}(1+Q_\mu)\,d\mu\Big)
+\]
+in law, with $Q$ started at $\mu=\lambda\eps$. All these quantities lie in $[0,1]$. Let $\eps\to0$: by
+\cref{lem:forget} the limit no longer depends on the initial law at $\mu=\lambda\eps$, and it is \eqref{eq:main}.
+By the last claim of the lemma the right side tends to $0$ as $y\to1$, so no mass is lost at the end. Finally
+$\E Y_\lambda=\int_0^1\PP(Y_\lambda>y)\,dy$; substitute $\nu=\lambda(1-y)$. \qed

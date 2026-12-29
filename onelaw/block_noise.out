@@ -1,0 +1,10 @@
+samples 6000
+u 0.06 q 0.6 h 5.553  a ratio 1.009  b ratio 0.975  |a-b corr| 0.027
+u 0.06 q 1.2 h 3.434  a ratio 0.989  b ratio 1.001  |a-b corr| 0.003
+u 0.06 q 2.2 h 4.263  a ratio 0.974  b ratio 0.987  |a-b corr| 0.022
+u 0.25 q 0.6 h 5.002  a ratio 0.995  b ratio 1.009  |a-b corr| 0.008
+u 0.25 q 1.2 h 3.139  a ratio 0.998  b ratio 1.004  |a-b corr| 0.016
+u 0.25 q 2.2 h 3.868  a ratio 0.986  b ratio 0.990  |a-b corr| 0.012
+u 0.60 q 0.6 h 3.752  a ratio 1.000  b ratio 1.009  |a-b corr| 0.013
+u 0.60 q 1.2 h 2.471  a ratio 0.979  b ratio 1.002  |a-b corr| 0.005
+u 0.60 q 2.2 h 2.972  a ratio 1.001  b ratio 1.012  |a-b corr| 0.024

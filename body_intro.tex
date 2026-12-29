@@ -1,0 +1,113 @@
+\begin{abstract}
+Krylov complexity is the mean position of an evolving state on its Lanczos chain. In chaotic systems it is seen to
+rise, pass a maximum and settle to a lower value, a shape so far studied numerically and through approximations. We
+determine it in the limit of large dimension for a random start state in the circular and Gaussian $\beta$-ensembles,
+and in invariant ensembles with a uniformly convex polynomial potential. At an exponentially distributed time the
+position is the first success in a sequence of independent trials, one per site, and one diffusion governs the trials
+for unitaries and Hamiltonians alike. We prove that the curve rises above its long time value for the Gaussian ensembles at
+every $\beta>0$, and for the other potentials at every $\beta\ge1$. The reason is an exact identity for the diffusion: the signed area between the curve and
+that value is zero. The same holds for unitaries in the two sided basis at every $\beta>0$. In the one sided basis
+the area is not zero; the rise follows by hand for $\beta\ge2$, with an exact computation for $\beta\ge\frac23$, and
+numerically for $\beta\ge0.3$. As $\beta\to0$ the curves have explicit limits at times of order
+$\beta$, given by continued fractions, which have no rise.
+The rise is not seen through an exponential time window: the law of the position at an exponentially distributed
+time grows steadily with the mean time.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{nt:krylov}Orthonormalising $\psi,H\psi,H^2\psi,\dots$ turns the evolution of a state $\psi$ under a Hamiltonian $H$ into the
+motion of a particle on a half line. The mean position $K(t)$ is the Krylov complexity, introduced for operators by
+Parker, Cao, Avdoshkin, Scaffidi and Altman \cite{PCASA} and for states by Balasubramanian, Caputa, Magan and Wu
+\cite{BCMW}. In a limit of the Sachdev--Ye--Kitaev model Rabinovici, S\'anchez-Garrido, Shir and Sonner identified it
+with the length of a wormhole \cite{RSSS}, in line with Susskind's proposal that complexity measures the growth of
+the black hole interior \cite{Susskind}.
+
+\paragraph{What was known.} For random matrix Hamiltonians of dimension $N$, Balasubramanian, Caputa, Magan and Wu
+found numerically a rise on the time scale $N$, a maximum, a descent and a plateau \cite{BCMW}. They took the
+thermofield double state and traced the descent to the rigidity of the spectrum. Erdmenger, Jian and
+Xian related these features to the correlation of pairs of eigenvalues through approximations of the sine kernel
+\cite{EJX}. Basu, Das and Madlala obtain formulas from level spacings under a stated hypothesis on the Krylov kernel
+\cite{BDM}. On the side of random matrices, Dumitriu and Edelman \cite{DE} and Killip and Nenciu \cite{KN} gave the
+chains of the Gaussian and circular ensembles. Valk\'o and Vir\'ag \cite{VV1,VV2,VVC} and Kritchevski, Valk\'o and
+Vir\'ag \cite{KVV} found the diffusion limits of their reflection coefficients and transfer matrices, which describe
+eigenvalues and eigenvectors. For the circular ensembles Medina-Guerra, Gornyi and Gefen have found the long time
+average of $K$ in closed form \cite{MGG}, and for three levels Nandy has computed the whole curve \cite{Nandy3}.
+Neither determines the curve $K(t)$ for large $N$.
+
+For other potentials, Balasubramanian, Magan and Wu computed the limiting Lanczos coefficients and the covariance
+of their fluctuations by a saddle point method, and found numerically that a Gaussian chain with these moments
+reproduces the spread complexity of the thermofield double state \cite{BMWu}. Krishnapur, Rider and Vir\'ag used the
+chain of a convex potential to prove universality at the edge of the spectrum \cite{KRV}.
+
+\paragraph{The main case.} Here is the result in its most familiar setting. Take $H$ from the Gaussian orthogonal,
+unitary or symplectic ensemble ($\beta=1,2,4$), normalised so that its eigenvalues fill $[-2,2]$, and start at a fixed
+unit vector. Then $K(N\tau)/N$ converges in probability, uniformly on bounded sets of $\tau$, to a function
+$g_{\rm H}(\tau)$ which does not depend on the matrix. It is given by its Laplace transform,
+\[
+\lambda\int_0^\infty e^{-\lambda\tau}g_{\rm H}(\tau)\,d\tau=\int_{-2}^2\frac{\sqrt{4-E^2}}{2\pi}\,
+\Big(1-\frac{E^2}4\Big)\Big(1-\E\big(1-Y_{\lambda\sqrt{4-E^2}}\big)^2\Big)dE ,
+\]
+where the random variable $Y_\lambda\in(0,1)$ satisfies
+$\PP(Y_\lambda>y)=\E\exp\big(-\int_{\lambda(1-y)}^{\lambda}(\tfrac12+Q_\mu)\,d\mu\big)$ and $Q$ is the diffusion written
+below (\cref{thm:gauss,thm:typical}).
+
+\paragraph{What is new.} We prove seven things.
+
+First, an identity for every chain. Give every site the same small loss. The fraction of the current lost at site
+$k$, among the current that reaches it, is a number $p_k$ which can be computed from the chain beyond $k$. The Krylov
+position at an exponential time is the first success of trials with probabilities $p_k$
+(\cref{thm:jacobi,thm:unitary}). This turns a question about the whole time evolution into one about a reflection
+coefficient.
+
+Second, for the circular ensembles (\cref{thm:circle}) and third, for the Gaussian ones (\cref{thm:gauss}), the limit
+of $K$, averaged over the matrix as well as over the time. With $\kappa=2/\beta$, let $Q$ be the diffusion
+\[
+dQ=\Big(\frac{\kappa(1+2Q)}\mu-Q(1+Q)\Big)d\mu+\sqrt{\frac{2\kappa Q(1+Q)}\mu}\,dW,
+\]
+started at $\mu=0$. The law of the scaled position is an average of $\exp(-\int(w+Q)\,d\mu)$, with $w=1$ for
+unitaries and $w=\frac12$ for Hamiltonians. Replacing $Q$ by its value without noise gives a motion along the chain which
+repeats for ever. The noise is what makes the curve turn down and settle. \Cref{fig:compare} compares the
+limit with diagonalisation.
+
+Fourth, no average over matrices is needed: the complexity of one typical matrix follows the same curve
+(\cref{thm:typical}).
+
+Fifth, universality (\cref{thm:universal}). For an invariant ensemble with a uniformly convex polynomial
+potential and $\beta\ge1$, the walk is governed by the same diffusion, with the Heisenberg time taken from the
+density of states of that potential. The entries of the chain are then correlated. The point is an identity
+(\cref{lem:variation}): at the one wave number which the reflection coefficient feels, their precision splits into
+two parts, weighted by the polynomial factor of the equilibrium density at two mirror energies, and the coefficient
+feels only the energy at which it is taken.
+
+Sixth, a model with a phase transition (\cref{thm:gww}). For the Gross--Witten--Wadia ensemble with $t>1$ the
+phases of the Verblunsky coefficients are independent given their moduli, the moduli concentrate, and the noise
+comes half from each. For $t<1$ the chain of coefficients is critical at one site. Integration by parts gives an
+isometry, like It\^o's, which needs no convexity and shows that this site does not act. The law of the position is that of the diffusion, with the Heisenberg time of each angle,
+times $e^{-\lambda_0y/2}$. That factor belongs to the Krylov basis, which is built forwards in time only: in the
+two-sided chain it disappears (\cref{thm:onelaw}).
+
+Seventh, the peak itself. For random Hamiltonians the curve goes above its long time value: for the Gaussian
+ensembles at every $\beta>0$, and for every convex potential treated here at $\beta\ge1$ (\cref{thm:rise}). The signed area between the curve and that value is zero, by an exact
+identity for the diffusion (\cref{lem:exact}), while the curve starts from $0$; this needs no computation. For
+unitaries in the two sided basis the area is zero too, and the rise follows for every $\beta>0$
+(\cref{thm:risetwo}). In the one sided basis it is $-\frac12\int v_1v_2\,d\pi$ (\cref{thm:area}). Jensen's inequality
+then gives the rise for every $\beta\ge2$ (\cref{thm:unit2}), an exact computation for $\frac23\le\beta\le2$
+(\cref{thm:unitcert}), and at every finite size with $\beta\ge7$ it can be seen by hand (\cref{thm:front}). For a random state this fits the link to rigidity: what removes the area is that
+levels repel. At times of order $\beta$, as $\beta\to0$, both curves have explicit limits which increase and have no
+rise (\cref{thm:hot,thm:hotH}). The rise is a matter of sharp times. The law of the position at an exponentially
+distributed time grows steadily with the mean time, so an average over exponential times, or over any completely
+monotone density, stays below the long time value (\cref{thm:window}).
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f02.pdf}
+\caption{Complexity of a random state in the three Gaussian ensembles. Thick pale lines: average over $30$ matrices
+of size $400$. Thin lines: the limit of \cref{thm:gauss}.}
+\label{fig:compare}
+\end{figure}
+
+\paragraph{Scope.} The start state is random: a fixed vector for a matrix of one of the three Gaussian ensembles, or
+equivalently the first basis vector. The maximally entangled state, whose weights on the eigenvectors are all equal,
+is a different chain, and numerically it has a different curve (\cref{sec:curves}). So the hypothesis on the start
+state cannot be dropped. For that state and unitaries we prove less: at every $N$ the average complexity goes above
+its long time value when $\beta\ge4.83$ (\cref{thm:tfd}).

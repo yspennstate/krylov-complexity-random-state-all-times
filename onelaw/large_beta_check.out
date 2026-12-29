@@ -1,0 +1,5 @@
+beta 5    largest violation: lower 0.0e+00  upper 0.0e+00  z2 8.6e-02  z1lo 2.8e-05  z1up 0.0e+00
+beta 8    largest violation: lower 0.0e+00  upper 0.0e+00  z2 0.0e+00  z1lo 0.0e+00  z1up 0.0e+00
+beta 20   largest violation: lower 0.0e+00  upper 0.0e+00  z2 0.0e+00  z1lo 3.9e-08  z1up 0.0e+00
+beta 100  largest violation: lower 0.0e+00  upper 0.0e+00  z2 0.0e+00  z1lo 1.7e-07  z1up 0.0e+00
+Gaussian without noise: g(2) = 0.71596, largest value 0.72907 at tau = 1.75, late average 0.5

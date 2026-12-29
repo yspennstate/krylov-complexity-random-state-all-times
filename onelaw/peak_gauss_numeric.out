@@ -1,0 +1,12 @@
+beta 1 rate  1 plain 0.30898 certified [0.30483, 0.30951] inside
+beta 1 rate  3 plain 0.23749 certified [0.23479, 0.23804] inside
+beta 1 rate  8 plain 0.14324 certified [0.14038, 0.14388] inside
+beta 1 rate 16 plain 0.08614 certified [0.08274, 0.08696] inside
+beta 2 rate  1 plain 0.37146 certified [0.37008, 0.37196] inside
+beta 2 rate  3 plain 0.27976 certified [0.27872, 0.28028] inside
+beta 2 rate  8 plain 0.15887 certified [0.15756, 0.15948] inside
+beta 2 rate 16 plain 0.09163 certified [0.08980, 0.09243] inside
+beta 4 rate  1 plain 0.41616 certified [0.41482, 0.41651] inside
+beta 4 rate  3 plain 0.31047 certified [0.30965, 0.31097] inside
+beta 4 rate  8 plain 0.16879 certified [0.16773, 0.16939] inside
+beta 4 rate 16 plain 0.09479 certified [0.09321, 0.09558] inside

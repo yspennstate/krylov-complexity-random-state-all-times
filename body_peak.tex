@@ -1,0 +1,794 @@
+
+\subsection{The curve rises above its average}\label{sec:peak}\phantomsection\label{nt:avg}
+
+The maxima in the table are read from computed curves. That the curve goes above its long time average at all can be
+proved with the help of a computation. Let $c_\beta=\lim_{\lambda\to0}\E Y_\lambda$ be that average.
+
+\begin{theorem}\label{thm:peak}
+Let $\beta=1,2,4$ and let $\delta=0.002,\ 0.007,\ 0.008$ respectively. In the circular $\beta$-ensemble the set of
+$\tau$ with $g_\beta(\tau)>c_\beta+\delta$ has positive measure. At such points of continuity of $g_\beta$ the limit of
+$\E K(\lfloor N\tau\rfloor)/N$ exceeds the long time average by more than $\delta$.
+\end{theorem}
+
+The proof compares three values of the Laplace transform of $g_\beta$. The computer part is done in double precision.
+The errors of discretisation are bounded; rounding and quadrature errors are not controlled by interval arithmetic.
+
+\emph{A positive average.} Put $\bar g(r)=\E Y_r=r\int_0^\infty e^{-r\tau}g_\beta(\tau)\,d\tau$. Take real numbers
+$q_r$ with $\sum q_r=1$ and $k(\tau)=\sum q_rre^{-r\tau}\ge0$. Then $k$ is a probability density and
+$\sum q_r\bar g(r)=\int kg_\beta$, so $g_\beta\ge\sum q_r\bar g(r)$ on a set of positive measure. It is enough to show
+that $\sum q_r\bar g(r)>c_\beta+\delta$. We use $r=1,2,5$, with $(q_1,q_2,q_5)$ equal to $(2.777,-2.063,0.286)$,
+$(2.769,-2.05,0.281)$ and $(2.752,-2.025,0.273)$ for $\beta=1,2,4$. That $k\ge0$ is the positivity of a polynomial in
+$e^{-\tau}$, which is checked in rational arithmetic.
+
+\emph{A Markov chain.} Let $\xi_s$ be, given $Q=Q_{e^s}$, a geometric variable with
+$\PP(\xi_s\ge m)=(Q/(1+Q))^m$. Its tail probabilities $w_m=\PP(\xi_s\ge m)$ are the moments of the diffusion, so with
+$\mu=e^s$
+\[
+\frac{dw_m}{ds}=\kappa m^2(w_{m+1}-2w_m+w_{m-1})-\mu mw_m,\qquad w_0=1.
+\]
+These are the forward equations of the Markov chain which jumps from $m$ to $m+1$ at rate $\kappa(m+1)^2$, to $m-1$ at rate
+$\kappa m^2$, and to a uniform point of $\{0,\dots,m\}$ at rate $\mu(m+1)$. One checks that $a_m=(w_m-w_{m+1})/\mu$ solves
+the equation for $a_m$ above, and then that $\hat r_m=\mu b_m$ solves
+\[
+\frac{d\hat r_m}{ds}=\kappa(L\hat r)_m-\mu(m+1)\hat r_m+(w_m-w_{m+1})-\hat r_m .
+\]
+Since $\bar g(\lambda)=\lambda\sum_mb_m(\lambda)=\sum_m\hat r_m(\lambda)$, Duhamel's formula gives
+\begin{equation}\label{eq:chainL}
+\bar g(\lambda)=\int_0^1\E\,\sigma_{\lambda z}(\xi_{\log(\lambda z)})\,dz ,
+\end{equation}
+where $\sigma_\mu(m)$ is the probability that the walk which jumps from $m$ up at rate $\kappa(m+1)^2$ and down at rate
+$\kappa m^2$, started at $m$ when the parameter is $\mu$ and killed at rate $\mu'(m+1)$ while the parameter is $\mu'$,
+survives until the parameter is $\lambda$.
+
+\emph{Two sided bounds.} By the comparison principle $\xi_s$ decreases stochastically in $s$ and $\sigma_\mu(m)$
+decreases in $m$. The integrand of \eqref{eq:chainL} also increases in $z$. To see this fix $\lambda$, let
+\phantomsection\label{nt:chainlaw}$h_s(m)=\sigma_{e^s}(m)$, let $p_s$ be the law of $\xi_s$ and put $\Psi(s)=\sum_mp_s(m)h_s(m)$. With $\mu=e^s$,
+\[
+\partial_sp_s(m)=\kappa(Lp_s)_m-\mu(m+1)p_s(m)+\mu w_m,\qquad
+\partial_sh_s(m)=-\kappa(Lh_s)_m+\mu(m+1)h_s(m),
+\]
+where $\mu w_m$ collects the jumps which arrive at $m$. The operator $L$ is symmetric, so all terms but these cancel
+and
+\[
+\Psi'(s)=\mu\sum_mw_mh_s(m)\ge0 .
+\]
+Left and right Riemann sums therefore bound the integral. The systems for $w$ and $\sigma$ are cut at $m=600$ with a
+boundary value on either side of the true one, which gives lower and upper solutions. For $w$ they start at
+$\mu=4\cdot10^{-5}$, from the stationary solution below and from $1$ above. Each system is integrated by the trapezoidal
+rule and interpolated by cubic polynomials. Both systems contract the supremum norm, so the error of an interpolant is
+at most the integral of its defect, which is bounded on each step through its Bernstein coefficients.
+
+\emph{The average.} By \cref{prop:late}, $c_\beta=\int u\,d\pi$ with $(1+x-\mathcal L)u=1$. If a polynomial $U$ in
+$1/(1+x)$ satisfies $(1+x-\mathcal L)U\ge1$, then $U\ge u$ by It\^o's formula. In the variable $t=1/(1+x)$ this
+inequality is the positivity of a polynomial on $[0,1]$. We find $U$ of degree $18$ by linear programming, check the
+inequality in rational arithmetic, and compute $\int U\,d\pi$ by quadrature.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$\beta$ & $\bar g(1)$ & $\bar g(2)$ & $\bar g(5)$ & $\sum q_r\bar g(r)\ge$ & $c_\beta\le$\\
+\midrule
+1 & $[0.25449,0.25522]$ & $[0.21215,0.21295]$ & $[0.13512,0.13600]$ & $0.30605$ & $0.30391$\\
+2 & $[0.31551,0.31628]$ & $[0.25973,0.26052]$ & $[0.15632,0.15722]$ & $0.38351$ & $0.37635$\\
+4 & $[0.35958,0.36051]$ & $[0.29509,0.29592]$ & $[0.17146,0.17236]$ & $0.43715$ & $0.42889$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves \cref{thm:peak}. \qed
+
+Each of the three values lies well below $c_\beta$. The rise of the curve is seen only by the combination, whose
+density $k$ is small near $\tau=0$, where the curve is still low.
+
+\subsection{The same for random Hamiltonians}\label{sec:peakH}
+
+\phantomsection\label{nt:cH}Let $c_{\rm H}=\lim_{r\to0}r\int_0^\infty e^{-r\tau}g_{\rm H}(\tau)\,d\tau$ be the long time average for the Gaussian
+ensembles.
+
+\Cref{thm:rise} below gives the rise for every $\beta$; the computation here gives in addition its size at
+$\beta=1,2,4$.
+
+\begin{theorem}\label{thm:peakH}
+Let $\beta=1,2,4$ and let $\delta=0.004,\ 0.024,\ 0.035$ respectively. Then $\max_\tau g_{\rm H}(\tau)>c_{\rm H}+\delta$.
+So with probability tending to one the complexity of one matrix of the Gaussian ensemble, divided by $N$, goes above
+$c_{\rm H}+\delta$ at some time of order $N$.
+\end{theorem}
+
+The second statement follows from the first by the uniform convergence in \cref{thm:typical}. The first is proved by
+computation as for the circle, with the rates $r=1,3,8,16$ and the weights $(1.983,-1.261,0.33,-0.052)$,
+$(1.977,-1.251,0.324,-0.05)$ and $(1.966,-1.229,0.309,-0.046)$ for $\beta=1,2,4$. Three points are different.
+
+\emph{The universal function.} Put $\bar h(\lambda)=1-\sum_ma_m(\lambda)$, where $a_m$ now solves the equation for the
+Gaussian ensembles. We first derive that equation and identify $\bar h$. Let $y=Q/(1+Q)$ and
+\[
+v_m(\lambda)=\int_0^\lambda\mu\,\E\Big[e^{-\int_\mu^\lambda(\frac12+Q)}\,y_\lambda^m\Big]d\mu,\qquad u_m=v_m-v_{m+1}.
+\]
+By It\^o's formula $y^m$ has drift $-my^m+\frac\kappa\lambda m^2(y^{m+1}-2y^m+y^{m-1})$, and
+$(\frac12+Q)(1-y)=\frac{1+y}2$, so
+\[
+\frac{du_m}{d\lambda}=\lambda(w_m-w_{m+1})-\Big(m+\tfrac12\Big)u_m+\frac\kappa\lambda(Lu)_m .
+\]
+Together with the equation for $w$ this shows that $a_m=w_m-w_{m+1}-2u_m/\lambda^2$ solves the equation for $a_m$.
+Summing over $m$ gives $\bar h=2v_0/\lambda^2$, which is $1-\E(1-Y_\lambda)^2$. So \eqref{eq:laplace} reads
+$\bar g(\lambda)=\int\rho\,x_E\,\bar h(\lambda\sqrt{4-E^2})\,dE$, and with $E=2\cos\theta$
+\[
+\bar g(r)=r\int_0^\infty e^{-r\tau}g_{\rm H}(\tau)\,d\tau=\frac2\pi\int_0^\pi\sin^4\theta\;\bar h(2r\sin\theta)\,d\theta .
+\]
+
+\begin{lemma}\label{lem:h}
+There is a measurable function $h$ with values in $[0,1]$ such that
+$\bar h(u)=u\int_0^\infty e^{-u\tau}h(\tau)\,d\tau$ for all $u>0$.
+\end{lemma}
+
+\begin{proof}
+Take a smooth $f\ge0$ supported near $0$, the state $\psi=f(H)e_0$, and
+$m_N(\tau)=\E\sum_n\frac nN|\langle e_n,e^{-iN\tau H}\psi\rangle|^2$. Then $0\le m_N\le\E\|\psi\|^2\to\int f^2\rho$. By
+Plancherel's theorem the Laplace transform of $m_N$ is given by $G(E+i\eta)\psi$ with $\eta=\lambda/2N$. Write
+\[
+G(z)\psi=f(E)\,G(z)e_0+G(z)\big(f(H)-f(E)\big)e_0 .
+\]
+The integral over $E$ of the squared norm of the last term is bounded uniformly in $\eta$ and $N$, so this term
+disappears when multiplied by $\eta$. The proof of \cref{thm:gauss} takes a limit at each energy and then applies
+Fatou's lemma twice; with the weight $f(E)^2$ it gives
+\[
+\lambda\int_0^\infty e^{-\lambda\tau}m_N(\tau)\,d\tau\to\int f(E)^2\rho(E)\,x_E\,\bar h(\lambda\sqrt{4-E^2})\,dE .
+\]
+A weak limit $m$ of $m_N/\int f^2\rho$ along a subsequence, followed by one as the support of $f$ shrinks to $0$,
+takes values in $[0,1]$ and satisfies $\lambda\int_0^\infty e^{-\lambda\tau}m=\bar h(2\lambda)$, because $x_0=1$ and
+$\bar h$ is continuous. Put $h(\tau)=m(2\tau)$.
+\end{proof}
+
+By the lemma $|u\bar h'(u)|\le1/e$. This controls $\bar h$ between the points where it is computed, and also the error
+of the midpoint rule in $\theta$.
+
+\phantomsection\label{nt:moments}\emph{Moments.} Let $N_k=\mu^k\,\E Q_\mu^k$ and $D_k=\prod_{j=1}^k(1+\kappa(j+1))$. Then $N_k\le D_k$. Indeed, by
+It\^o's formula, with $s=\log\mu$,
+\[
+\frac{dN_k}{ds}=kN_k+\kappa\big(k^2\mu N_{k-1}+k(k+1)N_k\big)-k\mu N_k-kN_{k+1},
+\]
+and $N_{k+1}\ge N_k^2/N_{k-1}$. Suppose $N_{k-1}\le D_{k-1}$ and $N_k=D_k$, and put $\varrho=D_k/D_{k-1}=1+\kappa(k+1)$.
+The right side is at most $k\mu D_k(\kappa k/\varrho-1)<0$. As $\mu\to0$ the $N_k$ tend to the moments
+$\prod_{j\le k}(1+\kappa j)\le D_k$ of the Gamma law of \cref{prop:late}. Induction on $k$ finishes the proof.
+
+\emph{Two sided bounds for $a$.} The equation
+\[
+\frac{da_m}{ds}=\frac\mu2(w_m+w_{m+1})-\Big(2+\mu\big(m+\tfrac12\big)\Big)a_m+\kappa(La)_m
+\]
+contracts the $\ell^1$ norm at rate $2$. We cut at $m=600$ and take for $a$ the straight line between the points of the
+trapezoidal rule. Its error is bounded by integrating, with the factor $e^{-2(s-s')}$, its defect against a source
+which lies below the true one, the difference between an upper and a lower source, and the flux into the site $601$.
+The upper source uses
+\[
+\PP(\xi\ge n)\le\frac{\E\,\xi(\xi-1)(\xi-2)(\xi-3)}{n(n-1)(n-2)(n-3)},\qquad
+\E\,\xi(\xi-1)\cdots(\xi-k+1)=k!\,\E Q^k\le\frac{k!\,D_k}{\mu^k},
+\]
+beyond the cut and wherever it is better than the bound from $w$. The steps are $10^{-3}$ in $s$ for $w$ and
+$2\cdot10^{-4}$ for $a$, starting at $\mu=2\cdot10^{-4}$. The average is $c_{\rm H}=\frac32\int u_2\,d\pi$ with
+$(2+x-\mathcal L)u_2=1$, bounded by a polynomial as before.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+$\beta$ & $\bar g(1)$ & $\bar g(3)$ & $\bar g(8)$ & $\bar g(16)$ & $\sum q_r\bar g(r)\ge$ & $c_{\rm H}\le$ \\
+\midrule
+1 & $[0.30483,0.30951]$ & $[0.23479,0.23804]$ & $[0.14038,0.14388]$ & $[0.08274,0.08696]$ & $0.34611$ & $0.34125$ \\
+2 & $[0.37008,0.37196]$ & $[0.27872,0.28028]$ & $[0.15756,0.15948]$ & $[0.08980,0.09243]$ & $0.42744$ & $0.40339$ \\
+4 & $[0.41482,0.41651]$ & $[0.30965,0.31097]$ & $[0.16773,0.16939]$ & $[0.09321,0.09558]$ & $0.48078$ & $0.44560$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves \cref{thm:peakH}. \qed
+
+\subsection{By hand: every size, and every large $\beta$}\label{sec:cold}
+
+For the circle and $\beta\ge7$ the peak has a short proof, at every finite size. It starts from the long time
+averages, which lie below $\frac12$ in both families.
+
+\begin{lemma}\label{lem:half}\phantomsection\label{nt:half}
+For every $\beta>0$, $c_\beta<\frac12$ and $g_{\rm H}(\infty)<\frac12$. Here $g_{\rm H}(\infty)$ is the long time
+average $c_{\rm H}$.
+\end{lemma}
+
+\begin{proof}
+Put $\kappa=2/\beta$ and $u=-\log(1-y)$. In \cref{prop:late}, by Jensen's inequality and stationarity,
+\[
+\PP(Y>y)=\E\,e^{-\int_0^uX_s\,ds}\le\frac1u\int_0^u\E\,e^{-uX_s}\,ds=\E\,e^{-uX_0}=(1+\kappa u)^{-1-1/\kappa}.
+\]
+The last expression is $-R'(u)$ with $R(u)=(1+\kappa u)^{-1/\kappa}$, and $R(u)>e^{-u}$ for $u>0$. So for $j=1,2$
+\[
+\int_0^\infty e^{-ju}\big(-R'(u)\big)\,du=1-j\int_0^\infty e^{-ju}R(u)\,du<1-\frac j{j+1}=\frac1{j+1}.
+\]
+With $j=1$ this gives $c_\beta=\int_0^\infty e^{-u}\,\PP(Y>y)\,du<\frac12$. For Hamiltonians
+$h_\beta(\infty)=\int_0^12(1-y)\,\PP(Y>y)\,dy=2\int_0^\infty e^{-2u}\,\PP(Y>y)\,du<\frac23$, and
+$g_{\rm H}(\infty)=\frac34h_\beta(\infty)$.
+\end{proof}
+
+\begin{theorem}\label{thm:front}\phantomsection\label{nt:front}
+Let $\beta\ge7$. In the circular $\beta$-ensemble
+\[
+\max_{1\le n<N}\E\,K(n)>\frac{N-1}2\qquad\text{for every }N\ge2,
+\]
+while the average of $\E\,K(n)$ over all times is smaller than $(N-1)/2$. In the limit,
+$\operatorname{ess\,sup}g_\beta\ge\gamma_\beta>\frac12>c_\beta$, where
+$\gamma_\beta=\max_{0\le x\le1}x(1-x)^{2/\beta}$.
+\end{theorem}
+
+\begin{proof}
+The statement about the average over all times is in \cite{MGG}. Let $\kappa=2/\beta$. At time $n$ the last site which
+can be reached is $n$, and its probability is $h_n=\prod_{k<n}(1-|\alpha_k|^2)$ \cite{Simon}. So $K(n)\ge nh_n$. For a
+random state the coefficients $\alpha_0,\dots,\alpha_{N-2}$ are independent, and $\E(1-|\alpha_k|^2)=m/(m+\kappa)$
+with $m=N-1-k$ \cite{KN}. Hence
+\begin{equation}\label{eq:front}
+\E\,K(n)\ge n\,\E\,h_n=n\prod_{m=N-n}^{N-1}\frac m{m+\kappa}.
+\end{equation}
+The right side increases with $\beta$, so it is enough to take $\beta=7$. For $N\le66$ the largest of these numbers,
+which are rational, exceeds $(N-1)/2$; this is checked in exact arithmetic. Let $N\ge67$ and $M=N-\frac12$. Since
+$\log(1+\kappa/m)\le\kappa/m\le\kappa\log\frac{m+1/2}{m-1/2}$, each factor in \eqref{eq:front} is at least
+$\big(\frac{m-1/2}{m+1/2}\big)^\kappa$, and the product of these telescopes to $(1-n/M)^\kappa$. Put
+$n_*=M/(1+\kappa)$ and take the integer $n$ in $(n_*-1,n_*]$. The function $x(1-x/M)^\kappa$ increases up to $n_*$, so
+\[
+\E\,K(n)\ge(n_*-1)\Big(1-\frac{n_*}M\Big)^\kappa=M\gamma_7-\Big(\frac\kappa{1+\kappa}\Big)^\kappa .
+\]
+Here $\gamma_7=0.50608\ldots$ and the last term is $0.65068\ldots$, so the right side exceeds
+$\frac M2-\frac14=\frac{N-1}2$ because $M>66$.
+
+In the limit, \eqref{eq:front} with $n=\lfloor xN\rfloor$ and \cref{thm:typical} give $g_\beta(x)\ge x(1-x)^\kappa$ at
+the points of continuity of $g_\beta$. Finally $\gamma_\beta\ge\gamma_7>\frac12$, and $c_\beta<\frac12$ by
+\cref{lem:half}.
+\end{proof}
+
+\Cref{eq:front} says more than the theorem. The number $\gamma_\beta$ tends to $1$ as $\beta$ grows, and by numerical
+evaluation it exceeds $c_\beta$ from $\beta=5.27$ on. For the Gaussian ensembles the argument at large $\beta$ is
+different.
+
+\begin{theorem}\label{thm:cold}
+As $\beta\to\infty$, $\liminf\max_\tau g_{\rm H}(\tau)\ge0.52$. So there is $\beta_0$ such that for every real
+$\beta>\beta_0$ the curve rises above its long time average.
+\end{theorem}
+
+\begin{proof}
+The second statement follows from the first and \cref{lem:half}. Let $\kappa=2/\beta$ and $y_\mu=Q_\mu/(1+Q_\mu)$.
+The second difference of $w_m=\E y_\mu^m$ is $\E\,y_\mu^{m-1}(1-y_\mu)^2$, which lies between $0$ and
+$\E(1-y_\mu)$. So
+\[
+w_m'=-mw_m+\frac{\kappa m^2}\mu\,\E\,y^{m-1}(1-y)^2,\qquad w_m(0+)=1 .
+\]
+Dropping the last term gives $w_m\ge e^{-m\mu}$. Then $\E(1-y_\mu)\le1-e^{-\mu}\le\mu$, so the last term is at most
+$\kappa m^2$, and $w_m\le e^{-m\mu}+\kappa m^2\mu$. With $m=1,2$ this gives $\E(y_\mu-e^{-\mu})^2\le4\kappa\mu$.
+
+Now fix $\lambda$. As $\kappa\to0$, $y_\mu\to e^{-\mu}$ in $L^2$, and $\E Q_\mu^2$ stays bounded for $\mu$ away from
+$0$ by the moment bound of \cref{sec:peakH}. So the integral of $Q_\mu$ in \eqref{eq:main2} tends in $L^1$ to that of
+$1/(e^\mu-1)$, and the limit of $\PP(Y_\lambda>y)$ is $\sinh(\lambda(1-y)/2)/\sinh(\lambda/2)$. This is the law of
+${\rm tri}(2T)$, where $T$ is exponential of rate $\lambda$ and ${\rm tri}$ is the triangle wave of period $2$ with
+${\rm tri}(u)=u$ on $[0,1]$. With $h_0=1-(1-{\rm tri})^2$ and $s_E=\sqrt{4-E^2}$, \eqref{eq:laplace} shows that
+$g_{\rm H}$ tends to
+\[
+g_0(\tau)=\int_{-2}^2\rho\,x_E\,h_0(2\tau/s_E)\,dE=\frac2\pi\int_0^\pi\sin^4\theta\;h_0(\tau/\sin\theta)\,d\theta ,
+\]
+uniformly on bounded sets, because the $g_{\rm H}$ are $4$-Lipschitz for every $\beta$: on a Jacobi chain
+$|dK/dt|\le2\max_nb_n\le2\|H\|$, and $\|H\|\to2$. At $\tau=1$ we have $h_0(1/\sin\theta)\ge\frac34$ whenever
+$\sin\theta\ge\frac23$. With $a=\arcsin\frac23$ and $\sin\theta\le\theta$,
+\[
+g_0(1)\ge\frac34\cdot\frac2\pi\Big(\frac{3\pi}8-\frac{2a^5}5\Big)>0.52 .\qedhere
+\]
+\end{proof}
+
+The bound is not sharp: $g_0(1)=0.716$. The theorem gives no value of $\beta_0$.
+
+\subsection{The area under the curve, and the rise for every $\beta$}\label{sec:area}\phantomsection\label{nt:area}
+
+The walker moves with a bounded speed, so a limit curve starts at $0$ no faster than linearly. If it never went above
+its long time value $c$, it would stay below the smaller of that line and $c$, and the area between the curve and the
+level $c$ could not be near $0$. We show that for random Hamiltonians this area is exactly $0$. The rise follows,
+without a computation, for the Gaussian ensembles at every $\beta>0$ and for convex potentials at $\beta\ge1$. By the
+area we mean the limit of $\int_0^\infty e^{-\lambda\tau}(g(\tau)-c)\,d\tau$ as $\lambda\to0$; we do not show that the
+integral converges without the factor.
+
+Let $\kappa=2/\beta$, let $\pi$ be the Gamma law of \cref{prop:late}, of shape $\beta/2+1$ and rate $\beta/2$, and let
+\[
+\mathcal Lf=\kappa x^2f''+x(1+2\kappa-x)f',\qquad\mathcal Mf=\kappa xf''+(\kappa-x)f'.
+\]
+The diffusion with generator $\mathcal L$ is explicit. With a Brownian motion $B$, $E_t=e^{(1+\kappa)t+\sqrt{2\kappa}B_t}$
+and $I_t=\int_0^tE_s\,ds$ it is $x_t=xE_t/(1+xI_t)$, and $\int_0^tx_s\,ds=\log(1+xI_t)$. Put
+\[
+\begin{gathered}
+S_tf(x)=\E f(x_t),\qquad T_tf(x)=\E\frac{f(x_t)}{1+xI_t},\\
+v_k=\int_0^\infty e^{-kt}\,T_t1\,dt=(k+x-\mathcal L)^{-1}1\qquad(k=1,2,\dots).
+\end{gathered}
+\]
+
+\begin{lemma}\label{lem:exact}
+For every $k\ge1$,
+\begin{equation}\label{eq:exact}
+\int\Big(\frac{v'_{k+1}}2+\kappa x\,v'_kv'_{k+1}+v_kv'_{k+1}+\frac{v_kv_{k+1}}2\Big)d\pi=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $a=v_k$, $c=v_{k+1}$, $q=xa'$, $r=xc'$, and let
+\[
+F=-\frac a2-\frac{ar}2+\frac{k+1}2\,ac-\frac\kappa2\,qr+\frac x2\,(ac+ar).
+\]
+The equations $\kappa xq'=(k+x)a-1-(1+\kappa-x)q$ and $\kappa xr'=(k+1+x)c-1-(1+\kappa-x)r$ give, after expanding,
+\[
+\frac\beta2(1-x)F+xF'=\frac r2+\kappa\,qr+ar+\frac x2\,ac .
+\]
+This says that $(x^{\beta/2}e^{-\beta x/2}F)'$ is $x^{\beta/2}e^{-\beta x/2}$ times the integrand of \eqref{eq:exact}. The
+first term of that integrand is linear in the $v_k$ and comes from $r/2$, with $r=xv'_{k+1}$.
+Since $a,c,q,r$ are bounded and $\beta>0$, the function $x^{\beta/2}e^{-\beta x/2}F$ vanishes at $0$ and at infinity.
+\end{proof}
+
+Now let $w$ be $1/2$ or $1$, let $Y_\mu\in(0,1)$ be the variable with
+$\PP(Y_\mu>y)=\E\exp(-\int_{\mu(1-y)}^{\mu}(w+Q))$, so that $w=1$ is \eqref{eq:main} and $w=1/2$ is
+\eqref{eq:main2}, and put $H_k(\mu)=1-\E(1-Y_\mu)^k$.
+
+\begin{proposition}\label{prop:flat}
+For every integer $k\ge1$, as $\mu\to0$,
+\begin{equation}\label{eq:Hk}
+H_k(\mu)=k\int v_k\,d\pi+k\Big(\frac12-w\Big)\mu\int v_kv_{k+1}\,d\pi+o(\mu).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $X_\mu=\mu Q_\mu$. By \eqref{eq:Q} it is a diffusion with generator $\mathcal M+\mathcal L/\mu$ at time $\mu$.
+
+\emph{1. A lower bound for $X$.} For every $\mu$ and $x$, $\PP(X_\mu\le x)\le1-e^{-x/\kappa}$. Take $\varphi\ge0$
+smooth and decreasing and let $G(\nu,x)=\E[\varphi(X_\mu)\mid X_\nu=x]$ for $\nu<\mu$. Solutions keep their order, so
+$G$ decreases in $x$. Let $e(dx)=\kappa^{-1}e^{-x/\kappa}dx$, which is invariant for $\mathcal M$. Since
+$(\kappa x^2e^{-x/\kappa}G')'=e^{-x/\kappa}(\mathcal LG-xG')$, we have $\int\mathcal LG\,de=\int xG'\,de$. Hence
+\[
+\frac d{d\nu}\int G(\nu,\cdot)\,de=-\int\Big(\mathcal M+\frac{\mathcal L}\nu\Big)G\,de=-\frac1\nu\int xG'\,de\ge0 .
+\]
+At $\nu=\mu$ the integral is $\int\varphi\,de$. As $\nu\to0$, $G(\nu,x)$ tends to $\E\varphi(X_\mu)$ uniformly in $x$
+by \cref{lem:forget}. So $\E\varphi(X_\mu)\le\int\varphi\,de$.
+
+\emph{2. Bounds for derivatives.} Let $\delta=x\,d/dx$ and let $\mathcal F$ be the bounded $f$ for which $\delta f$ and
+$\delta^2f$ are bounded. With $q=(1+xI_t)^{-1}$ one has $\delta x_t=qx_t$ and $\delta q=-q(1-q)$. Differentiating under
+the expectation shows that $S_t$ and $T_t$ map $\mathcal F$ into itself, with bounds that do not depend on $t$. Also
+$\mathcal Mf=\kappa\,\delta^2f/x-\delta f$, so $|\mathcal Mf|\le C(1+1/x)$ on $\mathcal F$. The first two derivatives
+in $x$ of $S_sT_t1$ are bounded by $Ce^{C(s+t)}$, by the moments of $E$ and $I$. Hence
+$|\mathcal MS_sT_t1(x)|\le C\min(1+1/x,\,e^{C(s+t)})$, and step~1 gives
+\begin{equation}\label{eq:Mbound}
+\E\,\big|\mathcal M\,S_sT_t1(X_\mu)\big|\le C(1+s+t)\qquad\text{for all }\mu\le1,\ s,t\ge0 .
+\end{equation}
+
+\emph{3. The law of $X$ near $0$.} Let $f=T_t1$. By It\^o's formula the term with $\mathcal L/\nu$ cancels the time
+derivative in $\frac d{d\nu}\E\,S_{\log(\mu/\nu)}f(X_\nu)$, which leaves $\E\,\mathcal MS_{\log(\mu/\nu)}f(X_\nu)$. Now
+integrate from $\varepsilon$ to $\mu$ and let $\varepsilon\to0$. The function $S_{\log(\mu/\varepsilon)}f$ tends to
+$\int f\,d\pi$ uniformly on compact subsets of $(0,\infty)$, and the laws of $X_\varepsilon$ are tight there, by step~1
+and because $\E X_\varepsilon$ is bounded (\cref{lem:forget}). With $\nu=\mu e^{-s}$,
+\begin{equation}\label{eq:lawX}
+\E f(X_\mu)=\int f\,d\pi+\mu\int_0^\infty e^{-s}\,\E\,\mathcal MS_sf(X_{\mu e^{-s}})\,ds .
+\end{equation}
+The same holds for every $f\in\mathcal F$ with derivatives bounded near $0$, so $X_\mu\to\pi$ in law.
+
+\emph{4. An exact formula.} Let $J_\mu=\int_0^\mu\nu^{k-1}\exp(-\int_\nu^\mu(w+Q))\,d\nu$. The substitution
+$\nu=\mu(1-y)$ shows that $H_k(\mu)=k\,\E J_\mu/\mu^k$, and $J'_\mu=\mu^{k-1}-(w+X_\mu/\mu)J_\mu$. Let
+$f\in\mathcal F$ have derivatives bounded near $0$, and let $\nu<\mu$, $t=\log(\mu/\nu)$, $f_t=T_tf$. Since
+$\partial_\nu f_t=-(\mathcal L-x)f_t/\nu$, It\^o's formula gives
+\[
+\frac d{d\nu}\E\big[J_\nu f_t(X_\nu)\big]=\nu^{k-1}\E f_t(X_\nu)+\E\big[J_\nu(\mathcal M-w)f_t(X_\nu)\big].
+\]
+We integrate from $0$ to $\mu$ and write $\nu=\mu e^{-t}$:
+\begin{equation}\label{eq:Jf}
+\E\Big[\frac{J_\mu}{\mu^k} f(X_\mu)\Big]=\int_0^\infty e^{-kt}\,\E f_t(X_\nu)\,dt
++\mu\int_0^\infty e^{-(k+1)t}\,\E\Big[\frac{J_\nu}{\nu^k}(\mathcal M-w)f_t(X_\nu)\Big]dt .
+\end{equation}
+As $\mu\to0$ the last term vanishes, by \eqref{eq:Mbound} with $s=0$, and the first tends to
+$\int_0^\infty e^{-kt}\int T_tf\,d\pi\,dt=\int fv_k\,d\pi$, because $T_t$ is symmetric in $L^2(\pi)$. So the measures
+$\E[J_\mu/\mu^k;X_\mu\in dx]$ tend to $v_k\,d\pi$.
+
+\emph{5. The linear term.} Take $f=1$ in \eqref{eq:Jf} and use \eqref{eq:lawX} for $\E f_t(X_\nu)$. Since
+$\int_0^\infty e^{-kt}\int T_t1\,d\pi\,dt=\int v_k\,d\pi$,
+\begin{multline*}
+\frac{\E J_\mu/\mu^k-\int v_k\,d\pi}\mu=\int_0^\infty\!\!\int_0^\infty e^{-(k+1)t-s}\,\E\,\mathcal MS_sT_t1(X_{\mu e^{-t-s}})\,ds\,dt\\
++\int_0^\infty e^{-(k+1)t}\,\E\Big[\frac{J_\nu}{\nu^k}(\mathcal M-w)T_t1(X_\nu)\Big]dt .
+\end{multline*}
+By \eqref{eq:Mbound} we may pass to the limit under the integrals. With $\chi=(1-\mathcal L)^{-1}v_{k+1}$ the limit is
+\begin{equation}\label{eq:twoints}
+\int\mathcal M\chi\,d\pi+\int v_k(\mathcal M-w)\,v_{k+1}\,d\pi .
+\end{equation}
+
+\emph{6. Two integrations by parts.} For bounded $f,g$ with $\delta f,\delta g$ bounded,
+$\int g\,\mathcal Mf\,d\pi=-\kappa\int xf'g'\,d\pi-\int gf'\,d\pi$, and
+$\int\mathcal Mf\,d\pi=\frac\beta2\int(\frac1x-1)f\,d\pi$. Since $\frac1x-1=-\mathcal L(1/x)$ and
+$\mathcal L\chi=\chi-v_{k+1}$, symmetry of $\mathcal L$ gives $\int(\frac1x-1)\chi\,d\pi=\int(v_{k+1}-\chi)\,d\pi/x$. Also
+$\int\chi\,d\pi=\int v_{k+1}\,d\pi$. These two identities give
+$\int(\frac1x-1)\chi\,d\pi=\frac12\int(\frac1x-1)v_{k+1}\,d\pi$, so that
+$\int\mathcal M\chi\,d\pi=\frac12\int\mathcal Mv_{k+1}\,d\pi=-\frac12\int v'_{k+1}\,d\pi$. So \eqref{eq:twoints} is
+\[
+-\int\Big(\frac{v'_{k+1}}2+\kappa x\,v'_kv'_{k+1}+v_kv'_{k+1}+w\,v_kv_{k+1}\Big)d\pi
+=\Big(\frac12-w\Big)\int v_kv_{k+1}\,d\pi
+\]
+by \cref{lem:exact}.
+\end{proof}
+
+\subsubsection*{Hamiltonians}
+
+\begin{theorem}\label{thm:flat}
+Let $w=1/2$. Let $P_0(y)$ be the limit of $\PP(Y_\mu>y)$ as $\mu\to0$ (\cref{prop:late}). For every $h\in L^2(0,1)$,
+\[
+\int_0^1\big(\PP(Y_\mu>y)-P_0(y)\big)\,h(y)\,dy=o(\mu),\qquad P_0(y)=\int T_{-\log(1-y)}1\,d\pi .
+\]
+\end{theorem}
+
+\begin{proof}
+First, $|\PP(Y_\mu>y)-P_0(y)|\le C\mu(1+\tau)$ with $\tau=-\log(1-y)$. Put $\nu=\mu(1-y)$,
+$g_\eta=T_{\log(\mu/\eta)}1$ and $D_\eta=\exp(-\int_\nu^\eta(w+Q))$. As above,
+$\frac d{d\eta}\E[D_\eta g_\eta(X_\eta)]=\E[D_\eta(\mathcal M-w)g_\eta(X_\eta)]$. At $\eta=\mu$ the expectation
+$\E[D_\eta g_\eta(X_\eta)]$ is $\PP(Y_\mu>y)$, and at $\eta=\nu$ it is $\E\,T_\tau1(X_\nu)$, which is $P_0(y)+O(\nu(1+\tau))$ by
+\eqref{eq:lawX}. The integral of the derivative is at most $\int_0^\mu C(1+\log(\mu/\eta))\,d\eta=2C\mu$ by
+\eqref{eq:Mbound}.
+
+So $d_\mu(y)=(\PP(Y_\mu>y)-P_0(y))/\mu$ is bounded in $L^2(0,1)$. Since $H_k(\mu)=k\int_0^1(1-y)^{k-1}\PP(Y_\mu>y)\,dy$
+and the linear term of \eqref{eq:Hk} vanishes, $\int_0^1(1-y)^{k-1}d_\mu(y)\,dy\to0$ for every $k\ge1$. Polynomials
+are dense, so $d_\mu\to0$ weakly.
+\end{proof}
+
+\begin{theorem}\label{thm:rise}
+\phantomsection\label{nt:cV}Let either $V=x^2/2$ and $\beta>0$, or $V$ be a potential of \cref{thm:universal} and $\beta\ge1$, and let $c_V$ be the long time value of $g_V$, the limit of
+$\lambda\int_0^\infty e^{-\lambda\tau}g_V(\tau)\,d\tau$ as $\lambda\to0$. Then
+\[
+\operatorname{ess\,sup}g_V>c_V .
+\]
+In particular $\operatorname{ess\,sup}g_{\rm H}>c_{\rm H}=\frac32\int v_2\,d\pi$ for the Gaussian ensembles.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:universal}, or by \cref{thm:gauss} for $V=x^2/2$, and the substitution $y=F_E(x)$,
+\[
+\lambda\int_0^\infty e^{-\lambda\tau}g_V(\tau)\,d\tau=\int\rho(E)\int_0^1\PP\big(Y_{2\pi\rho(E)\lambda}>y\big)\,
+\frac{dF_E^{-1}}{dy}\,dy\,dE .
+\]
+Since $\partial_s\varrho_s=1/(\pi\sqrt{4b_s^2-(E-c_s)^2})$, the derivative of $F_E^{-1}$ is at most
+$2\pi b_{\max}\rho(E)$. So \cref{thm:flat} and dominated convergence give $c_V+o(\lambda)$, that is,
+$\int_0^\infty e^{-\lambda\tau}\big(g_V(\tau)-c_V\big)d\tau\to0$. This is what is meant by saying that the area between
+$g_V$ and $c_V$ is $0$. Note that $c_V>0$, because $P_0>0$.
+
+On the other side $|dK/dt|=|\langle[H,n]\rangle|\le2\|H\|$, and $\|H\|$ stays bounded in probability \cite{KRV}, so $g_V(\tau)\le C\tau$. Suppose
+$g_V\le c_V$ almost everywhere. Then $g_V\le\min(C\tau,c_V)$, so
+\[
+\lambda\int_0^\infty e^{-\lambda\tau}g_V(\tau)\,d\tau\le C\,\frac{1-e^{-\lambda c_V/C}}\lambda
+=c_V-\frac{c_V^2}{2C}\,\lambda+O(\lambda^2),
+\]
+which contradicts $c_V+o(\lambda)$. For $V=x^2/2$ the substitution gives $H_2$ in place of the inner integral,
+$\int\rho\,x_E=3/4$, and $c_{\rm H}=\frac34\cdot2\int v_2\,d\pi$.
+\end{proof}
+
+So the curve of a random state rises above its long time value for every Gaussian ensemble, the orthogonal, unitary
+and symplectic ones among them, and for every potential covered by \cref{thm:universal} when $\beta\ge1$. The argument gives no size
+for the rise; \cref{thm:peakH,thm:cold} give numbers where they apply.
+
+For one matrix of finite size with simple eigenvalues there is nothing to prove: $K(t)$ is its mean plus a finite sum
+of cosines and $K(0)=0$, so $K$ exceeds its mean at some time, which could be as late as the recurrences. The theorem
+says that the rise happens at times of order $N$. In the same terms, each cosine has area $0$, and the point of
+\cref{thm:flat} is that no area moves out to later times in the limit. Level repulsion is what one expects to need
+here: a pair of levels at distance $\omega$ contributes a multiple of $\lambda^2/(\lambda^2+\omega^2)$ to the
+transform at $\lambda$, and if the distances of neighbouring levels, measured in $\lambda$'s unit $1/N$, had a
+positive density at $0$, such terms could add up to one of order $\lambda$.
+
+The same bookkeeping applies to the probability of return $|\langle\psi|e^{-iHt}\psi\rangle|^2$, which for such a
+matrix is also its mean plus cosines, so that its area over the mean vanishes. It starts above the mean, at $1$, and
+what it has too much at early times is given back in the dip which for spectra with level repulsion precedes the
+final value. This dip, the correlation hole, has long been used to detect level correlations in molecular spectra
+\cite{LLJP}. The Krylov curve starts below its mean, and its counterpart of the hole is the peak.
+
+\subsubsection*{Exponential windows do not see the rise}
+The rise is lost when the time is random with a broad enough law. An apparatus that integrates over an exponentially
+distributed time, such as one that records the power absorbed at each site of a uniformly lossy copy of the chain,
+receives a signal that grows steadily with the mean time.
+
+\begin{theorem}\label{thm:window}
+For every $\beta>0$ and every $0<y<1$, the probability $\PP(Y_\lambda>y)$ of \eqref{eq:main}, and that of
+\eqref{eq:main2}, decreases strictly as $\lambda>0$ grows.
+\end{theorem}
+
+\begin{proof}
+Take $\lambda<\lambda'$, put $\delta=\log(\lambda'/\lambda)$, and let $\theta$ and $\theta'$ solve \eqref{eq:theta} for
+$\lambda$ and $\lambda'$ from the value $0$ at a time $\tau_0<0$, with the same $W$. Set $D=\theta'+\delta-\theta$,
+which starts at $\delta>0$. The noise cancels in $dD$. At a time $\tau>\tau_0$ with $D=0$ one has
+$\theta'=\theta-\delta<\theta$, so $\coth\theta'>\coth\theta$, and with $\mu=\lambda e^\tau$,
+\[
+\lambda'e^\tau\sinh\theta'=\mu e^{\delta}\sinh(\theta-\delta)=\frac\mu2\big(e^\theta-e^{2\delta-\theta}\big)<\mu\sinh\theta .
+\]
+Hence $dD/d\tau>0$ there, and $D$ stays positive. Letting $\tau_0\to-\infty$ (\cref{lem:forget}) gives
+$\theta'_\tau\ge\theta_\tau-\delta$ for all $\tau\le0$ for the two solutions that enter from zero, and $\theta'_\tau\ge0$.
+If $\theta\ge\delta$, then $e^{\delta}\cosh^2\frac{\theta-\delta}2\ge\frac14\big(e^{\theta/2}+e^{\delta-\theta/2}\big)^2
+>\cosh^2\frac\theta2$ and $e^{\delta}\cosh(\theta-\delta)=\frac12\big(e^\theta+e^{2\delta-\theta}\big)>\cosh\theta$.
+If $\theta<\delta$, then $e^\delta>e^\theta$, which is at least $\cosh\theta$ and $\cosh^2\frac\theta2$. In both cases
+\[
+\lambda'e^\tau\cosh^2\frac{\theta'_\tau}2>\lambda e^\tau\cosh^2\frac{\theta_\tau}2,\qquad
+\lambda'e^\tau\cosh\theta'_\tau>\lambda e^\tau\cosh\theta_\tau .
+\]
+Now $1+Q=\cosh^2\frac\theta2$ and $\frac12+Q=\frac12\cosh\theta$, and in the variable $\tau$ the integral in
+\eqref{eq:main} is that of $\mu(1+Q)$ over $\log(1-y)\le\tau\le0$. So it is larger for $\lambda'$ at every time, and
+the same holds for \eqref{eq:main2}.
+\end{proof}
+
+It follows that $\lambda\int_0^\infty e^{-\lambda\tau}g(\tau)\,d\tau$ decreases strictly in $\lambda$ for $g=g_\beta$,
+$g_{\rm two}$, $g_{\rm H}$ and the curves $g_V$ of \cref{thm:universal}, in the ranges of $\beta$ of the respective
+theorems: it is $\E Y_\lambda$ for $g_\beta$ and, by \cref{thm:onelaw}, for $g_{\rm two}$, and \eqref{eq:laplace} and the formula of \cref{thm:universal} write it for the others
+as an average of $\PP(Y_\lambda>y)$ with weights which are not negative. It therefore lies below its limit at
+$\lambda\to0$, the long time value $c$, for every $\lambda>0$. By Bernstein's theorem a probability density on
+$(0,\infty)$ which is completely monotone is a mixture of exponential densities. So $\int_0^\infty g\,k\,d\tau<c$ for
+every such density $k$, although $g$ exceeds $c$ on a set of positive measure (\cref{thm:rise}). This is why the
+densities used to prove \cref{thm:peak} have weights of both signs.
+
+\subsubsection*{Unitaries in the two sided basis}\phantomsection\label{nt:two}
+
+A unitary $U$ also has the basis obtained from $\psi,U\psi,U^{-1}\psi,U^2\psi,\dots$, in which its matrix is the CMV
+matrix. Let $g_{\rm two}(\tau)=\lim\E Z_N(\tau N)/N$, where $Z_N(t)$ is the position in that basis after $t$ steps. The
+limit exists: the CMV matrix has band width two, so these curves are uniformly Lipschitz, and they are determined by
+their values at a geometric time, which converge by \cref{thm:onelaw}. By the long time value we mean the limit of
+$\lambda\int_0^\infty e^{-\lambda\tau}g_{\rm two}(\tau)\,d\tau$ as $\lambda\to0$.
+
+\begin{theorem}\label{thm:risetwo}
+For the circular $\beta$-ensemble and every $\beta>0$, $\operatorname{ess\,sup}g_{\rm two}>c_\beta$, and $c_\beta$ is
+the long time value of $g_{\rm two}$.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:onelaw}, $\lambda\int_0^\infty e^{-\lambda\tau}g_{\rm two}(\tau)\,d\tau=\int_0^1\PP(Y_\lambda>y)\,dy$
+with $w=1/2$. By \cref{thm:flat} with $h=1$ this is $c_\beta+o(\lambda)$, where $c_\beta=\int_0^1P_0=\int v_1\,d\pi$.
+The CMV matrix vanishes beyond the second diagonal, so $g_{\rm two}(\tau)\le2\tau$, and the argument of
+\cref{thm:rise} applies with $C=2$.
+\end{proof}
+
+\subsubsection*{Unitaries in the one sided basis}
+
+In the Krylov basis of $\psi,U\psi,U^2\psi,\dots$ the weight is $w=1$, and the area is not $0$.
+
+\begin{theorem}\label{thm:area}
+As $\lambda\to0$,
+\[
+\E Y_\lambda=c_\beta-\frac\lambda2\int v_1v_2\,d\pi+o(\lambda),\qquad c_\beta=\int v_1\,d\pi .
+\]
+\end{theorem}
+
+\begin{proof}
+This is \eqref{eq:Hk} with $k=1$ and $w=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:area}
+If $c_\beta^2>\int v_1v_2\,d\pi$, then $\operatorname{ess\,sup}g_\beta>c_\beta$.
+\end{corollary}
+
+\begin{proof}
+A walker moves at most one site in one step, so $g_\beta(\tau)\le\tau$. If $g_\beta\le c_\beta$ almost everywhere
+then $\E Y_\lambda\le(1-e^{-\lambda c_\beta})/\lambda=c_\beta-\frac{c_\beta^2}2\lambda+O(\lambda^2)$.
+\end{proof}
+
+\begin{theorem}\label{thm:unit2}
+For every $\beta\ge2$, $\operatorname{ess\,sup}g_\beta>c_\beta$.
+\end{theorem}
+
+\begin{proof}
+Write $c=c_\beta$ and $d=\int v_2\,d\pi$. Since $v_1-v_2=(1+x-\mathcal L)^{-1}v_2$ and this operator is symmetric in
+$L^2(\pi)$, we have $\int v_1v_2\,d\pi=c-d$. Now $\int T_t1\,d\pi=\E\exp(-\int_0^tx_s\,ds)$ for the stationary
+diffusion, whose mean is $1+\kappa$. By Jensen's inequality, which is strict here, $\int T_t1\,d\pi>e^{-(1+\kappa)t}$,
+and therefore $d>1/(3+\kappa)$. For $\beta\ge2$ we have $\kappa\le1$, so $d>1/4\ge c\,(1-c)$. This says
+$c^2>c-d=\int v_1v_2\,d\pi$, and \cref{cor:area} applies.
+\end{proof}
+
+\phantomsection\label{nt:trial}To reach $\beta<2$ we bound $d$ from below and $c$ from above by trial functions. For smooth $h$ put
+$\mathcal Dh=\kappa x^2h'+x(1+2\kappa-x)h$, so that $\mathcal Lf=\mathcal Df'$.
+
+\begin{lemma}\label{lem:duality}
+For all polynomials $f$ and $h$, $\int v_2\,d\pi\ge\Psi(f)$ and $\int v_1\,d\pi\le\Phi(h)$, where
+\[
+\Psi(f)=2\int f\,d\pi-\int(2+x)f^2\,d\pi-\kappa\int x^2f'^2\,d\pi,\qquad
+\Phi(h)=\int\frac{(1+\mathcal Dh)^2}{1+x}\,d\pi+\kappa\int x^2h^2\,d\pi .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\int g(-\mathcal L)f\,d\pi=\kappa\int x^2f'g'\,d\pi$, the functions $v=v_k$ satisfy
+$\int(k+x)vg\,d\pi+\kappa\int x^2v'g'\,d\pi=\int g\,d\pi$. Apply this with $k=2$ to $g=v_2$ and $g=f$:
+\[
+0\le\int(2+x)(v_2-f)^2\,d\pi+\kappa\int x^2(v_2'-f')^2\,d\pi=\int v_2\,d\pi-\Psi(f).
+\]
+For the second bound let $v=v_1$. Integrating by parts, $\int v\,\mathcal Dh\,d\pi=-\kappa\int x^2v'h\,d\pi$, and hence
+$\int v\,d\pi=\int v\,(1+\mathcal Dh)\,d\pi+\kappa\int x^2v'h\,d\pi$. By the Cauchy--Schwarz inequality the right
+side is at most $\big(\int(1+x)v^2d\pi+\kappa\int x^2v'^2d\pi\big)^{1/2}\Phi(h)^{1/2}$, and the first factor is
+$(\int v\,d\pi)^{1/2}$ by the identity with $g=v$.
+\end{proof}
+
+\begin{theorem}\label{thm:unitcert}
+For $\frac23\le\beta\le2$, $\operatorname{ess\,sup}g_\beta>c_\beta$.
+\end{theorem}
+
+\begin{proof}
+This proof uses an exact computation. It is enough to find $f$ and $h$ with $\Phi(h)<\frac12$ and
+$\Psi(f)>\Phi(h)(1-\Phi(h))$: then $c\le\Phi(h)<\frac12$, so that $c\,(1-c)\le\Phi(h)(1-\Phi(h))<\Psi(f)\le d$, and we
+conclude as in \cref{thm:unit2}. We cut $1\le\kappa\le3$ into eight intervals of length $\frac14$. On each we take
+polynomials $f$ and $h$, of degrees at most $8$ and $15$, whose coefficients are linear in $\kappa$, except the
+constant term of $h$, which is fixed by asking that $1+x$ divide $1+\mathcal Dh$. The moments of $\pi$ are
+polynomials, $\int x^n\,d\pi=\prod_{j=1}^n(1+j\kappa)$. So $\Psi(f)$ is a polynomial in $\kappa$, and
+$\Phi(h)=P/(2+2\kappa)^2$ with a polynomial $P$. The two inequalities say that
+\[
+\Psi(f)\,(2+2\kappa)^4-P\,(2+2\kappa)^2+P^2\qquad\text{and}\qquad2\,(1+\kappa)^2-P
+\]
+are positive on the interval. In each case all the Bernstein coefficients of the polynomial on the interval are
+positive, as the program \texttt{unit\_certify.py} verifies in rational arithmetic.
+\end{proof}
+
+With \cref{thm:unit2} this gives the rise for unitaries at every $\beta\ge\frac23$.
+
+Without noise $v_k=1/(k+1)$ at $x=1$, so $c=1/2$ and $c^2-\int v_1v_2\,d\pi=1/4-1/6>0$. For finite $\beta$ we solved
+the two boundary value problems for $v_1,v_2$ by finite differences in $\log x$. An expansion in Laguerre polynomials,
+which turns them into two tridiagonal systems, gives the same values to nine digits for $\beta=1,2,4,8$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\beta$ & $c_\beta$ & $\int v_1v_2\,d\pi$ & $(c_\beta^2-\int v_1v_2\,d\pi)/2$\\
+\midrule
+$0.2$ & $0.121284$ & $0.015610$ & $-0.000450$\\
+$0.3$ & $0.161280$ & $0.025925$ & $+0.000043$\\
+$0.5$ & $0.219657$ & $0.044233$ & $+0.002008$\\
+$1$ & $0.303146$ & $0.075735$ & $+0.008081$\\
+$2$ & $0.376186$ & $0.107272$ & $+0.017122$\\
+$4$ & $0.428872$ & $0.131809$ & $+0.026061$\\
+$7$ & $0.456601$ & $0.145204$ & $+0.031641$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The margin changes sign near $\beta=0.294$ and is positive at all the larger $\beta$ that we computed
+(\cref{fig:area}). So numerically the curve rises above its late value for $\beta\ge0.3$; for $\beta\ge\frac23$ this is proved above.
+Between $0.3$ and $\frac23$ these are computations in double precision without error bounds at finitely many $\beta$,
+not a proof for the values in between. Below the sign change the test says nothing.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.8\linewidth]{figs/f28.pdf}
+\caption{The margin $(c_\beta^2-\int v_1v_2\,d\pi)/2$ of \cref{cor:area}. Where it is positive the curve $g_\beta$
+must go above $c_\beta$.}\label{fig:area}
+\end{figure}
+
+\subsection{Small $\beta$: a limit without a rise}\label{sec:hot}
+
+At the other end, as $\beta\to0$, the eigenvalues lose their repulsion, and time and position are both of order
+$\beta$. \phantomsection\label{nt:hot}Put $\mathcal G_\beta(s)=\frac2\beta\,g_\beta(\beta s/2)$. Consider the birth and
+death chain on $\{1,2,\dots\}$ which goes from $m$ to $m+1$ at rate $m$ and from $m$ to $m-1$ at rate $(m-1)^2/m$, and
+let $P_1(r)$ be the probability that it is at $1$ at time $r$ when it starts at $1$.
+
+\begin{theorem}\label{thm:hot}
+As $\beta\to0$, $\mathcal G_\beta$ tends, uniformly on bounded sets, to $\mathcal G(s)=\int_0^sP_1(r)\,dr$. This
+function is increasing and concave, and it increases to $\pi^2/6$. Its Laplace transform is a continued fraction: for
+$\Lambda>0$,
+\[
+\Lambda\int_0^\infty e^{-\Lambda s}\,\mathcal G(s)\,ds=
+\cfrac1{\Lambda+1-\cfrac{1^4}{2\Lambda+5-\cfrac{2^4}{3\Lambda+13-\cfrac{3^4}{4\Lambda+25-\dotsb}}}} .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\kappa=2/\beta$ and $\lambda=\kappa\Lambda$. Then
+\[
+\Lambda\int_0^\infty e^{-\Lambda s}\,\mathcal G_\beta(s)\,ds=\kappa\,\E Y_\lambda
+=\int_0^\kappa\PP\Big(Y_\lambda>\frac\eta\kappa\Big)d\eta .
+\]
+In \eqref{eq:main} put $\mu=\lambda-\Lambda(\eta-t)$ and $Z_t=\Lambda Q_\mu$. This gives
+\[
+\PP\Big(Y_\lambda>\frac\eta\kappa\Big)=\E\exp\Big(-\int_0^\eta(\Lambda+Z_t)\,dt\Big).
+\]
+For bounded $t$ of either sign $\kappa/\mu\to1/\Lambda$, so by \eqref{eq:Q} the limit of $Z$ solves
+\[
+dZ=\big(\Lambda+2Z-Z(\Lambda+Z)\big)\,dt+\sqrt{2Z(\Lambda+Z)}\;dW .
+\]
+The stationary law of this diffusion has density $e^{-z}$. By the moment bound of \cref{sec:peakH},
+$\E Q_\mu\le(1+2\kappa)/\mu$, so $\limsup_{\kappa\to\infty}\E Z_t\le2$ for every $t$. Start the diffusion at a time
+$-T$: the laws there are tight, and the limit diffusion forgets its start as $T$ grows. So the limit of $Z$ on
+$[0,\eta]$ is the stationary process. The probability above is at most $e^{-\Lambda\eta}$, and by dominated
+convergence
+\[
+\Lambda\int_0^\infty e^{-\Lambda s}\,\mathcal G_\beta(s)\,ds\to F(\Lambda)
+=\int_0^\infty e^{-\Lambda\eta}\,\E\,e^{-\int_0^\eta Z_t\,dt}\,d\eta .
+\]
+
+Now $F(\Lambda)=\int_0^\infty u\,e^{-z}dz$, where $(\Lambda+z)u-e^z\big(z(\Lambda+z)e^{-z}u'\big)'=1$. This is the
+equation of the maximiser in
+\[
+F(\Lambda)=\sup_u\int_0^\infty\big(2u-(\Lambda+z)u^2-z(\Lambda+z)u'^2\big)\,e^{-z}\,dz .
+\]
+Expand $u=\sum_{m\ge1}v_mL_{m-1}$ in Laguerre polynomials. By $zL_n=-(n+1)L_{n+1}+(2n+1)L_n-nL_{n-1}$ and
+$zL_n'=n(L_n-L_{n-1})$ this becomes
+\begin{equation}\label{eq:hot}
+F(\Lambda)=\sup_v\Big\{2v_1-\sum_{m\ge1}\big(m^2(v_m-v_{m+1})^2+\Lambda m\,v_m^2\big)\Big\}.
+\end{equation}
+The maximiser solves
+\[
+\Lambda mv_m-m^2(v_{m+1}-v_m)+(m-1)^2(v_m-v_{m-1})=\delta_{m1}.
+\]
+This three term recursion gives the continued fraction. Divided by $m$ it says that
+$v_m=\int_0^\infty e^{-\Lambda r}\,\PP_m(X_r=1)\,dr$ for the chain $X$ above, which does not explode. So
+$F(\Lambda)=\int_0^\infty e^{-\Lambda r}P_1(r)\,dr=\Lambda\int_0^\infty e^{-\Lambda s}\mathcal G(s)\,ds$. Hence the
+measures $\mathcal G_\beta(s)\,ds$ tend to $\mathcal G(s)\,ds$. By \cref{thm:typical}
+$\mathcal G_\beta(s+h)\le\mathcal G_\beta(s)+h$, and $\mathcal G$ is continuous, so the convergence is uniform on bounded
+sets.
+
+The chain is reversible, so $P_1$ decreases and $\mathcal G$ is concave. Finally $\mathcal G(\infty)=F(0+)$. At
+$\Lambda=0$ \eqref{eq:hot} is the effective resistance from site $1$ to infinity of a line whose bond $m$ has resistance
+$m^{-2}$, which is $\sum_mm^{-2}=\pi^2/6$.
+\end{proof}
+
+At times of order $\beta$ the curve therefore climbs to its long time value and does not pass it. That value,
+$\pi^2\beta/12$, agrees with the form of the long time average at small $\beta$ given in \cite{MGG}. So the rise of
+\cref{thm:peak,thm:front} fades with the repulsion: at times of order $\beta$ any rise is smaller than the curve
+itself. The sum in \eqref{eq:hot} has the weights $m^2$ of Berezinskii's equations for a particle in a weakly
+disordered line \cite{Berezinskii}. In the bulk of such a line a launched wave packet turns back \cite{PDC}. Here the
+start is the end of a half line, and the mean position only increases. The curve is close to $\mathcal G$ already at
+$\beta=0.01$ (\cref{fig:hot}).
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.8\linewidth]{figs/f27.pdf}
+\caption{The limit $\mathcal G$ of \cref{thm:hot}, the line $s$, the value $\pi^2/6$, and $2g_\beta/\beta$ from $600$
+draws of the circuit of \cref{sec:experiment}. The approach to $\pi^2/6$ is slow.}
+\label{fig:hot}
+\end{figure}
+
+The Gaussian ensembles behave in the same way. Let $\mathcal G_{1/2}(x)=2\int_0^xP_1(r)\,dr$, where $P_1$ now
+belongs to the chain which goes from $m$ to $m+1$ at rate $m^2/(m-\frac12)$ and from $m$ to $m-1$ at rate
+$(m-1)^2/(m-\frac12)$.
+
+\begin{theorem}\label{thm:hotH}
+As $\beta\to0$, uniformly on bounded sets,
+\[
+\frac2\beta\,g_{\rm H}\Big(\frac{\beta s}2\Big)\to\mathcal G_{\rm H}(s)
+=\frac4\pi\int_0^\pi\sin^4\theta\;\mathcal G_{1/2}\Big(\frac s{2\sin\theta}\Big)\,d\theta .
+\]
+The function $\mathcal G_{\rm H}$ is increasing and concave, and it increases to $\pi^2/4$.
+\end{theorem}
+
+\begin{proof}
+In \eqref{eq:main2} the exponent has $\frac12+Q$, so the substitution of the last proof gives
+$\int_0^\eta(\frac\Lambda2+Z_t)\,dt$. With $\kappa=2/\beta$ it follows that
+\[
+\kappa\,\bar h(\kappa\Lambda)=\int_0^\kappa2\Big(1-\frac\eta\kappa\Big)\PP\Big(Y_{\kappa\Lambda}>\frac\eta\kappa\Big)d\eta
+\to2F_{1/2}(\Lambda),\qquad F_{1/2}(\Lambda)=\int_0^\infty e^{-\Lambda\eta/2}\,\E\,e^{-\int_0^\eta Z_t\,dt}\,d\eta ,
+\]
+and that $\kappa\,\bar h(\kappa\Lambda)\le4/\Lambda$. In \eqref{eq:hot} the weight $\Lambda m$ becomes
+$\Lambda(m-\frac12)$. Hence $F_{1/2}(\Lambda)=\Lambda\int_0^\infty e^{-\Lambda s}\,\mathcal G_{1/2}(s)\,ds$, the factor
+$2$ in $\mathcal G_{1/2}$ being the inverse of the weight of site $1$. By the formula for $\bar g$ above,
+\[
+r\int_0^\infty e^{-rs}\,\frac2\beta\,g_{\rm H}\Big(\frac{\beta s}2\Big)\,ds
+=\frac2\pi\int_0^\pi\sin^4\theta\;\kappa\,\bar h(2\kappa r\sin\theta)\,d\theta
+\to\frac4\pi\int_0^\pi\sin^4\theta\;F_{1/2}(2r\sin\theta)\,d\theta ,
+\]
+by dominated convergence, and the limit is $r\int_0^\infty e^{-rs}\mathcal G_{\rm H}(s)\,ds$. The curves $g_{\rm H}$
+are $4$-Lipschitz, so the convergence is uniform on bounded sets. The properties of $\mathcal G_{1/2}$ are those of
+\cref{thm:hot}, and $\frac4\pi\int_0^\pi\sin^4\theta\,d\theta=\frac32$.
+\end{proof}
+
+So $g_{\rm H}$ climbs to $\pi^2\beta/8$ at times of order $\beta$ and does not pass that value there. By
+\cref{thm:rise} it does pass $c_{\rm H}$ at later times, by an amount which is $o(\beta)$. The first derivative at
+$0$ is $\mathcal G_{\rm H}'(0)=16/3\pi$, which is the speed of the clean chain with a semicircle spectrum.
+
+\subsection{How to see it in an experiment}\label{sec:experiment}
+
+The circular ensemble can be built as a circuit with few parts. \phantomsection\label{nt:gate}Let $\Theta_k$ act on
+the modes $k,k+1$ of an interferometer with $N$ modes by
+\[
+\begin{pmatrix}\bar\alpha_k&\rho_k\\ \rho_k&-\alpha_k\end{pmatrix},\qquad\rho_k^2=1-|\alpha_k|^2 ,
+\]
+and let $\Theta_{N-1}$ multiply mode $N-1$ by $\bar\alpha_{N-1}$. The product
+$U=\Theta_0\Theta_1\cdots\Theta_{N-1}$ is a staircase of $N-1$ two mode gates and one phase. It has a positive first
+subdiagonal, and its Verblunsky coefficients at mode $0$ are the $\alpha_k$ \cite{Simon}. So the Krylov basis of an
+excitation which starts in mode $0$ is the basis of modes, and $K(n)$ is its mean mode number after $n$ steps. With
+$|\alpha_k|^2$ drawn from ${\rm Beta}(1,\beta(N-1-k)/2)$ and uniform phases, this is the circular $\beta$-ensemble with
+a random state \cite{KN}, for every $\beta>0$. A loop of time bins with a programmable coupler would apply the same
+staircase on every round.
+
+Only one path reaches mode $n$ in $n$ steps. Its probability is $h_n=\prod_{k<n}\rho_k^2$, a product of
+transmissions, whatever the phases are, also if they are drawn anew at every step. So the bound $K(n)\ge nh_n$, and
+with it the rise above $(N-1)/2$ in \cref{thm:front}, survives arbitrary dephasing in the mode basis (\cref{fig:circuit}). The rise is
+therefore no test of coherence. The late time value is such a test. With complete dephasing the step is the doubly stochastic
+matrix with entries $|U_{jk}|^2$, and $K(n)$ tends to $(N-1)/2$. In the coherent circuit the average over the draws
+and over all times lies below $(N-1)/2$ \cite{MGG}. A loss which is the same in all modes drops out if one keeps only
+the runs in which the excitation arrives.
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f26.pdf}
+\caption{$\E K(n)$ for $N=24$ modes and $1500$ draws: the coherent circuit, the circuit with complete dephasing after
+every step, and the bound $n\,\E h_n$. The grey line is $(N-1)/2$. At $\beta=8$ both circuits rise above it, and the
+late values are $10.6$ for the coherent one and $11.5$ for the dephased one. At $\beta=2$ neither rises above it.}
+\label{fig:circuit}
+\end{figure}

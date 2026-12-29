@@ -1,0 +1,13 @@
+zeta(2) = 1.644934
+beta 0.2  c/(beta/2) = 1.212839
+beta 0.05  c/(beta/2) = 1.508231
+beta 0.01  c/(beta/2) = 1.615470
+beta 0.002  c/(beta/2) = 1.638948
+continued fraction, cut 20000: F(0.1) = 1.28458 F(1) = 0.54822 F(4) = 0.20331
+continued fraction, cut 200000: F(0.1) = 1.28458 F(1) = 0.54822 F(4) = 0.20331
+L 1 beta 0.04 N 2000: sampled 0.5353 +- 0.0038, continued fraction 0.5482
+L 1 beta 0.01 N 16000: sampled 0.5390 +- 0.0015, continued fraction 0.5482
+L 4 beta 0.04 N 2000: sampled 0.1915 +- 0.0006, continued fraction 0.2033
+L 4 beta 0.01 N 16000: sampled 0.1963 +- 0.0003, continued fraction 0.2033
+L 1 beta 0.002 N 200000: sampled 0.5471 +- 0.0097, continued fraction 0.5482
+L 4 beta 0.002 N 200000: sampled 0.2013 +- 0.0027, continued fraction 0.2033

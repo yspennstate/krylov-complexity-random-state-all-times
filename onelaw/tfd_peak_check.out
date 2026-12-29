@@ -1,0 +1,18 @@
+N 12 beta 1: smallest K(n)-bound 1.90e-32; E log D -7.628 exact -7.783; max E K(n) 6.21, (N-1)/2 5.5, long time mean 5.50; single matrices above: 387/400; eps 0.7296 (threshold 0.1931)
+N 12 beta 5: smallest K(n)-bound 1.95e-32; E log D -2.143 exact -2.044; max E K(n) 7.76, (N-1)/2 5.5, long time mean 5.50; single matrices above: 400/400; eps 0.1869 (threshold 0.1931)
+N 60 beta 2: smallest K(n)-bound 5.82e-31; E log D -24.588 exact -24.868; max E K(n) 36.01, (N-1)/2 29.5, long time mean 29.49; single matrices above: 60/60; eps 0.4228 (threshold 0.1931)
+N 60 beta 5: smallest K(n)-bound 5.54e-31; E log D -11.292 exact -11.012; max E K(n) 41.10, (N-1)/2 29.5, long time mean 29.49; single matrices above: 60/60; eps 0.1869 (threshold 0.1931)
+N 60 beta 12: smallest K(n)-bound 5.45e-31; E log D -4.727 exact -4.778; max E K(n) 46.13, (N-1)/2 29.5, long time mean 29.49; single matrices above: 60/60; eps 0.0810 (threshold 0.1931)
+N 2: sum of log+(2n/(N-1)) - N (log 2 - 1/2) = 0.3069
+N 3: sum of log+(2n/(N-1)) - N (log 2 - 1/2) = 0.1137
+N 4: sum of log+(2n/(N-1)) - N (log 2 - 1/2) = 0.2082
+N 5: sum of log+(2n/(N-1)) - N (log 2 - 1/2) = 0.1329
+N 10: sum of log+(2n/(N-1)) - N (log 2 - 1/2) = 0.1719
+N 11: sum of log+(2n/(N-1)) - N (log 2 - 1/2) = 0.1451
+N 1000: sum of log+(2n/(N-1)) - N (log 2 - 1/2) = 0.1536
+N 100001: sum of log+(2n/(N-1)) - N (log 2 - 1/2) = 0.1534
+beta 4 eps 0.22964
+beta 4.8 eps 0.19410
+beta 4.85 eps 0.19224
+beta 5 eps 0.18687
+beta 6 eps 0.15751

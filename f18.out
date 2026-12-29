@@ -1,0 +1,5 @@
+N 100 mean 0.36195 std 0.01818 std*sqrt(N) 0.1818
+N 200 mean 0.36656 std 0.01138 std*sqrt(N) 0.1609
+N 400 mean 0.36941 std 0.01042 std*sqrt(N) 0.2084
+N 800 mean 0.37057 std 0.00647 std*sqrt(N) 0.1829
+f18

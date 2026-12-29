@@ -1,0 +1,89 @@
+\section{One matrix is enough}\label{sec:typical}
+
+So far the position was averaged over the matrix. It need not be. In this section $K(t)$ is the complexity of one
+matrix. By \cref{thm:circle} and because $\E\,K(\lfloor N\tau\rfloor)/N$ lies in $[0,1]$, these functions converge,
+when integrated against any integrable function of $\tau$, to a function $g_\beta$ determined by
+\[
+\lambda\int_0^\infty e^{-\lambda\tau}g_\beta(\tau)\,d\tau=\E\,Y_\lambda ,
+\]
+since $\lfloor N\tau\rfloor$, with $\tau$ exponential of rate $\lambda$, is geometric of parameter $e^{-\lambda/N}$.
+
+\begin{theorem}\label{thm:typical}
+\emph{(Circular ensembles.)} One may take $g_\beta(\tau+h)\le g_\beta(\tau)+h$ for $h\ge0$, and at every point of
+continuity of $g_\beta$, hence at all but countably many $\tau$,
+\[
+K(\lfloor N\tau\rfloor)/N\to g_\beta(\tau)\quad\text{in probability, and therefore }\ \E\,K(\lfloor N\tau\rfloor)/N\to g_\beta(\tau).
+\]
+\emph{(Gaussian ensembles.)} For every $T$, $\sup_{\tau\le T}|K(N\tau)/N-g_{\rm H}(\tau)|\to0$ in probability.
+\end{theorem}
+
+\subsection*{Proof}
+
+\phantomsection\label{nt:span}\emph{The complexity grows at most at unit speed.} Let $V_n$ be the span of $\phi_0,U\phi_0,\dots,U^{n-1}\phi_0$. Then
+$UV_n\subset V_{n+1}$, so the distance of $U\psi$ from $V_{n+1}$ is at most the distance of $\psi$ from $V_n$. In
+terms of the position $X_t$ at time $t$ this says $\PP(X_{t+1}\ge n+1)\le\PP(X_t\ge n)$. Summing over $n$ gives
+\[
+K(t+1)\le K(t)+1 .
+\]
+(\Cref{fig:speed} shows this for one matrix.)
+
+\emph{Concentration.} Fix $\lambda$ and $x\in(0,1)$, let $A=\PP(X_N\ge xN)$ for the given matrix, and let
+$a=\PP(Y_\lambda>x)=\lim\E A$. By \cref{thm:unitary}, $A=\int w_\theta S_\theta\,d\theta/2\pi$, where
+$w_\theta=\Re F\big(e^{-\lambda/2N}e^{i\theta}\big)\ge0$ and $S_\theta=\prod_{k<xN}(1-p_k)\in[0,1]$. Since
+$\int w_\theta\,d\theta/2\pi=1$, also $1-A=\int w_\theta(1-S_\theta)\,d\theta/2\pi$, and so
+\begin{equation}\label{eq:pair}
+\E\,A(1-A)=\iint\E\big[w_\theta S_\theta\;w_{\theta'}(1-S_{\theta'})\big]\frac{d\theta\,d\theta'}{4\pi^2}.
+\end{equation}
+Take $\theta\ne\theta'$. The two reflection coefficients are built from the same $\alpha_k$, but $h_k(\theta)$ turns
+by the angle $\theta$ and $h_k(\theta')$ by $\theta'$ at each step. So the covariances between the increments of the
+two chains, in the radius and in the angle, carry the factors $e^{\pm i(N-k)(\theta-\theta')}$, whose sums over blocks
+of $1\ll\ell\ll N$ sites stay bounded; covariances which would need $\E\alpha_k^2$ vanish. In the limit the two
+chains therefore solve the martingale problem of two independent copies of the diffusion (compare \cref{fig:decouple}), and their angles at site
+$0$ are independent and uniform, by the argument used for one angle in \cref{sec:gauss}. The integrand of
+\eqref{eq:pair} is non-negative, so we cut $w$ at a level, pass to the limit and remove the level:
+\[
+\liminf\E\,A(1-A)\ge a(1-a).
+\]
+Now $\E A(1-A)=\E A-\E A^2$ and $\E A\to a$, so $\limsup\E A^2\le a^2$. Hence $A\to a$ in mean square.
+
+For the Gaussian ensembles the same computation is made with two energies, $|E|\ne|E'|$. The one step maps of
+\cref{sec:gauss} have noises $c_k(E)$, $c_k(E')$ built from the same $a_k$, $b_k$. Their covariances are multiplied by
+$e^{\pm i(\Phi\mp\Phi')}$, and $\Phi\mp\Phi'$ turns by $2(q\mp q')$ per step, which is not a multiple of $2\pi$ because
+$q\ne q'$ and $q+q'\ne\pi$. Again the two limits are independent, and $\int\Im m_0\,dE/\pi=1$ plays the role of
+$\int w_\theta\,d\theta/2\pi=1$.
+
+\emph{Conclusion.} Since $A\to a$ in mean square for every $x$, the mean of $X_N/N$ for the given matrix converges in
+probability to $\E Y_\lambda$. Thus the Laplace transforms of $\tau\mapsto K(\lfloor N\tau\rfloor)/N$ converge in
+probability for every $\lambda$. Take a subsequence along which they converge with probability one for all rational
+$\lambda$; along it the functions $f_N(\tau)=K(\lfloor N\tau\rfloor)/N$ converge weakly to $g_\beta$. By the first
+step $f_N(\tau+h)\le f_N(\tau)+h+1/N$. Hence
+\[
+\frac1h\int_\tau^{\tau+h}\big(f_N(s)-(s-\tau)\big)ds-\frac1N\le f_N(\tau)\le\frac1h\int_{\tau-h}^{\tau}\big(f_N(s)+(\tau-s)\big)ds+\frac1N .
+\]
+Let $N\to\infty$ and then $h\to0$. This gives convergence at every point of continuity. For Hamiltonians
+$|\frac d{dt}K|\le2\max_nb_n$, which tends to $2$ in probability, so the functions are uniformly Lipschitz and the
+convergence is uniform. \qed
+
+\Cref{fig:typical} shows it: single matrices of size $400$ lie on the curve, and the spread between matrices shrinks
+roughly like $N^{-1/2}$. For circular matrices the spread behaves in the same way: for $\beta=2$ and $\lambda=4$ the
+standard deviation of the mean position over matrices, times $N^{1/2}$, is $0.041$, $0.045$, $0.051$ and $0.046$ at
+$N=100,200,400,800$.
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f18.pdf}
+\caption{Left: $K(t)/N$ for five single GUE matrices of size $400$ (thin) and the limit $g_{\rm H}$ (dashed). Right:
+the standard deviation, over matrices, of the mean position at an exponential time of rate $1/N$; dashed, the slope
+$N^{-1/2}$.}
+\label{fig:typical}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{figs/f21.pdf}
+\caption{Correlation, over $1200$ Gaussian unitary matrices, between the mean stopping place of the walk at energy $0.5$ and at a second energy, $\lambda_0=1$. A few level spacings apart they are uncorrelated. The proof of \cref{thm:typical} uses this for two fixed energies.}
+\label{fig:decouple}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f23.pdf}
+\caption{One unitary matrix of size $200$, $\beta=2$. Left: $K(t)$ and the line of unit speed. Right: the increments never exceed $1$, although they can be as low as $-3$.}
+\label{fig:speed}
+\end{figure}

@@ -1,0 +1,7 @@
+beta 0.04 N 2000 s 1: circuit 0.6556, G 0.6641
+beta 0.04 N 2000 s 2: circuit 0.9641, G 0.9853
+beta 0.04 N 2000 s 4: circuit 1.2325, G 1.2789
+beta 0.01 N 16000 s 1: circuit 0.6608, G 0.6641
+beta 0.01 N 16000 s 2: circuit 0.9824, G 0.9853
+beta 0.01 N 16000 s 4: circuit 1.2658, G 1.2789
+G(6) = 1.4054, G(40) = 1.6170, zeta(2) = 1.6449

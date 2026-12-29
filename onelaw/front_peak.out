@@ -1,0 +1,17 @@
+beta 7: smallest ratio over N=2..2000: 0.50625
+beta 7: g = 0.506085; hand bound needs M >= 65.8
+N 2: smallest E h_n - ((N-n-1/2)/(N-1/2))^kap = 4.72e-02
+N 10: smallest E h_n - ((N-n-1/2)/(N-1/2))^kap = 5.10e-04
+N 100: smallest E h_n - ((N-n-1/2)/(N-1/2))^kap = 4.17e-06
+N 2000: smallest E h_n - ((N-n-1/2)/(N-1/2))^kap = 1.02e-08
+large N threshold: beta* = 5.2646 (g = c = 0.4440)
+beta 6: g 0.4725, c 0.4501
+beta 7: g 0.5061, c 0.4566
+beta 8: g 0.5350, c 0.4616
+beta 12: g 0.6197, c 0.4737
+exact, N = 2..66: every max_n n E h_n exceeds (N-1)/2, smallest ratio 0.51111
+beta 1: c <= 0.3443 (value 0.3031), c_H <= 0.3632
+beta 2: c <= 0.4037 (value 0.3762), c_H <= 0.4160
+beta 4: c <= 0.4453 (value 0.4289), c_H <= 0.4523
+beta 7: c <= 0.4669 (value 0.4566), c_H <= 0.4710
+beta 50: c <= 0.4951 (value 0.4934), c_H <= 0.4956

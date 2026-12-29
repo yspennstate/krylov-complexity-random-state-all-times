@@ -1,0 +1,10 @@
+beta 0.05  late 0.0377057404 area -0.0036821853   changes with size: 3.4e-07 1.4e-04   late/(pi^2 beta/12) 0.9169
+beta 0.2   late 0.1212838832 area -0.0114519691   changes with size: 1.9e-07 1.5e-03   late/(pi^2 beta/12) 0.7373
+beta 0.5   late 0.2196571845 area -0.0225168781   changes with size: 9.6e-08 6.6e-04   late/(pi^2 beta/12) 0.5341
+beta 1     late 0.3031460062 area -0.0378731496   changes with size: 4.3e-09 3.0e-05   late/(pi^2 beta/12) 0.3686
+beta 1.5   late 0.3480277026 area -0.0473685509   changes with size: 1.2e-10 8.0e-07   late/(pi^2 beta/12) 0.2821
+beta 2     late 0.3761861715 area -0.0536360864   changes with size: 1.6e-13 7.0e-11   late/(pi^2 beta/12) 0.2287
+beta 3     late 0.4096451110 area -0.0613526222   changes with size: 2.5e-14 1.7e-10   late/(pi^2 beta/12) 0.1660
+beta 4     late 0.4288715414 area -0.0659046379   changes with size: 0.0e+00 1.9e-16   late/(pi^2 beta/12) 0.1304
+beta 6     late 0.4501159820 area -0.0710226027   changes with size: 0.0e+00 0.0e+00   late/(pi^2 beta/12) 0.0912
+beta 8     late 0.4615946755 area -0.0738224119   changes with size: 0.0e+00 0.0e+00   late/(pi^2 beta/12) 0.0702

@@ -1,0 +1,206 @@
+\subsection{Below the transition}\label{sec:below}
+
+Let now $0<t<1$. The sites with $s<t$ are as above: \cref{lem:moduli} uses only $s<t$, and $P(\varphi)$ stays positive.
+The sites with $s>t$ have no condensate, and at $s=t$ the chain of coefficients is critical. We write
+$\alpha_k$ for the coefficients and put $s_k=1-\frac{k+1}N-\frac2{\beta N}$, so that their density is proportional to
+$e^{-\beta NV/2}$ with
+\[
+V=-\sum_ks_k\log(1-|\alpha_k|^2)-t\sum_k\Re(\alpha_k\bar\alpha_{k-1}),\qquad
+G_k=\frac{\partial V}{\partial\bar\alpha_k}=\frac{s_k\alpha_k}{1-|\alpha_k|^2}-\frac t2(\alpha_{k-1}+\alpha_{k+1}).
+\]
+Fix $\theta\ne0$ and a small $\eta>0$, and put $\epsilon=N^{-9/20}$. We cut the sites into four ranges:
+$J_1$ where $s_k-t\ge\eta$, $J_2$ where $-\epsilon\le s_k-t<\eta$, $J_3$ where $-\eta\le s_k-t<-\epsilon$, and $J_4$ where
+$s_k-t<-\eta$. Below, $C$ and $c$ are positive constants whose value may change from line
+to line.
+
+\emph{The ranges $J_4$ and $J_1$.} On $J_4$ the proof above applies. On $J_1$, given the coefficients of larger index, the
+chain is uniformly log-concave: the Hessian of $V$ is at least $2(s-t)$, and $V$ couples only neighbours. So
+\cref{lem:chain}(1) and (2) hold for this complex chain too, with the same proofs. With $0$ at both ends of the stretch
+the density does not change under $\alpha\to-\alpha$, so all means vanish. By (2) the value $\alpha_{-1}=-1$ then moves the
+mean of $\alpha_k$ by only $O(e^{-\delta k})$, which may be dropped beyond the first $C\log N$ sites; the value on the
+right is treated as in \cref{thm:universal}. Integration by parts gives, for a block of $\ell$ such sites,
+\[
+\E\Big|\sum\alpha_ke^{ik\theta}\Big|^2=\frac{2\ell}{\beta N(s-t\cos\theta)}(1+o(1)),\qquad
+\E\Big(\sum\alpha_ke^{ik\theta}\Big)^2=o(\ell/N).
+\]
+Here $s-t\cos\theta=2\pi\varrho_s(\theta)$, and one step has length $1/(2\pi N\varrho_s)$ in $\tau=\log(\varrho_s/\rho)$.
+So the variance per unit of $\tau$ is again $2/\beta$, and the average of the loss is that of \cref{thm:gww} with
+$S/R=1$. The first $C\log N$ coefficients are within $O(N^{-1/2}\log N)$ of those of $\rho$, by the same convexity, so the
+product of their transfer matrices converges to that of $\rho$. It remains to show that the ranges $J_2$ and $J_3$ only
+rotate the reflection coefficient, up to an error which vanishes with $\eta$. Their length in $\tau$ is $O(\eta)$, so the
+loss in them is $O(\eta)$.
+
+\begin{lemma}\label{lem:isometry}
+Let $c>0$, and let $u_k$ be bounded functions of the $\alpha_j$ with $j>k$ only, which vanish when $N-1-k<cN$. Then
+\[
+\E\Big|\sum_ku_kG_k\Big|^2=\frac2{\beta N}\E\sum_{j,k}u_k\bar u_j\,
+\frac{\partial^2V}{\partial\alpha_j\,\partial\bar\alpha_k}\le\frac CN\sum_k\sup|u_k|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $Z=\sum u_kG_k$. Integration by parts in $\bar\alpha_k$ gives
+$\E|Z|^2=\frac2{\beta N}\sum_k\E[u_k\,\partial_{\bar\alpha_k}\bar Z]$. In $\partial_{\bar\alpha_k}\bar Z$ there are the
+second derivatives of $V$, which give the formula, and the terms
+$(\partial_{\bar\alpha_k}\bar u_j)\,\partial_{\alpha_j}V$. These vanish unless $j<k$. In that case a second integration
+by parts, in $\alpha_j$, gives zero, because neither $u_k$ nor $\partial_{\bar\alpha_k}\bar u_j$ depends on
+$\alpha_j$. It suffices to take $u_k$ smooth.
+\end{proof}
+
+This is the isometry of It\^o's integral. No convexity is used, only that the second derivatives are bounded.
+
+\begin{lemma}\label{lem:near}
+Outside an event of probability at most $e^{-N^c}$, one has $|\alpha_k|^2\le C\epsilon$ whenever
+$t-2\epsilon\le s_k\le t+3\eta$, and $\big||\alpha_k|-a_k\big|\le a_k/10$, where $a_k^2=(t-s_k)/t$, whenever
+$t-2\eta\le s_k\le t-\epsilon/2$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:squares}Write $y_j=r_j^2$. As in \cref{lem:moduli} the moduli increase when the weights $s_j$ decrease or the values outside a
+window increase. \emph{Upper bound.} Since $I_0(\omega)e^{-\omega}$ decreases, the moduli in a window are dominated by
+those of the chain in which $I_0(\omega)$ is replaced by $e^\omega$. In the variables $y_j$ that chain has the energy
+$\frac{\beta N}2\big(-\sum s\log(1-y_j)-t\sum\sqrt{y_jy_{j+1}}\big)$, which is uniformly convex. Take constant $s$,
+boundary values $1$ and half width $\Lambda$, and let $y^*$ be the minimiser. Integration by parts gives
+$\E|y-y^*|^2\le C\Lambda/N$. The value at the centre of the window of half width $2\Lambda$ is dominated by each value
+in the middle half of the window of half width $\Lambda$, hence its mean is at most $\max y^*+CN^{-1/2}$, the maximum
+over the middle half; and it has Gaussian fluctuations of size $N^{-1/2}$. The minimiser solves
+$\Delta r_j=2r_j\big(s/(t(1-r_j^2))-1\big)$, where now $a^2=1-s/t$, so $r^*$ is convex where $r^{*2}\ge4a^2$, and
+there $\Delta r^*\ge r^{*3}$; hence $r^*\le C(a+1/\Lambda)$ in the middle half. With $\Lambda=N^{1/4}$ and
+$a^2=3\epsilon/t$ this gives the first claim. For the second range take $\Lambda=N^{1/50}/a$; then $r^*-a$ decays
+away from the ends at the rate $ca$, so $r^*\le(1+1/100)a$ in the middle half, and $r_k\le(1+1/10)a_k$. \emph{Lower bound.} Take boundary values $0$,
+half width $\Lambda=N^{1/50}/a$, the energy $\mathcal E(y)=-s\sum\log(1-y_j)-t\sum\sqrt{y_jy_{j+1}}$, which is convex,
+and its minimiser $y^*$. Then $r^*$ is concave where $r^*<a$, and therefore $r^{*}\ge(1-1/100)a$ in the middle half. Let
+$y^b$ minimise $\mathcal E$ under $y_0\le0.81a^2$, where $0$ is the centre. Then $y^b\le y^*$, and along the first half
+of the segment from $y^*$ to $y^b$ the coordinates lie in $[y^*/2,y^*]$. At a point $y$ of that half put
+$z_j=(y^*_j-y^b_j)/y_j$. The Hessian form of $\mathcal E$ in the direction $y^*-y^b$ is at least
+$c\,a^2\sum\big((z_{j+1}-z_j)^2+a^2z_j^2\big)$ over the middle half, and $z_0\ge c$. Hence
+$\mathcal E(y^b)-\mathcal E(y^*)\ge ca^3$. Since $I_0(\omega)\le e^\omega\le C(1+\omega)I_0(\omega)$, the probability of
+$y_0\le0.81a^2$ is at most $\exp(-cNa^3+C\Lambda\log N)$, and $Na^4\ge cN^{1/10}$.
+\end{proof}
+
+\emph{The range $J_2$.} Put $D={\rm diag}(z^{1/2},z^{-1/2})$, $z=\sqrt x\,e^{i\theta}$, let $b$ be the last site of $J_2$,
+and define $\Gamma_{b+1}=I$ and
+\[
+\Gamma_k=(I+F_k)\Gamma_{k+1}/\sqrt{1-|\alpha_k|^2},\qquad F_k=\alpha_kz^{-(b-k)}E_{12}+\bar\alpha_kz^{b-k}E_{21},
+\]
+with $E_{ij}$ the matrix units. This is the transfer matrix of the Schur recursion with the free rotation removed. Put
+$\nu=\sin\theta/(2(1-\cos\theta))$, $U_k=\exp\big(i\nu\sigma_z\sum_{k\le j\le b}|\alpha_j|^2\big)$ with
+$\sigma_z=E_{11}-E_{22}$, and $W_k=U_k\Gamma_k$.
+
+\begin{lemma}\label{lem:rangeB}
+For every $\delta>0$,
+$\limsup_{N\to\infty}\PP\big(\max_{k\in J_2}\|W_k-I\|>\delta\big)\le C\eta/\delta^2+C\sqrt\eta/\delta$.
+\end{lemma}
+
+\begin{proof}
+First two sums. Integration by parts of $\sum w_k\bar\alpha_kG_k$, with weights $w_k\ge0$, gives exactly
+\begin{equation}\label{eq:energy}
+\E\sum w_k\Big[(s_k-t)r_k^2+\frac{s_kr_k^4}{1-r_k^2}\Big]+\frac t4\E\sum(w_k+w_{k+1})|\alpha_{k+1}-\alpha_k|^2
+=\frac2{\beta N}\sum w_k+\frac t4\E\sum(\Delta w)_kr_k^2,
+\end{equation}
+where $\Delta w$ is the second difference. Let $B_v=\{v\le s_k-t<2v\}$ for $v\ge\epsilon$, and let $w$ be $1$ on $B_v$
+and fall linearly to $0$ at $s-t=v/2$ and $3v$. By \cref{lem:near} and \eqref{eq:energy},
+$\sum_{B_v}\E r_k^2\le C$ and $\sum_{B_v}\E|\alpha_{k+1}-\alpha_k|^2\le Cv$. The same with the plateau on
+$B_0=\{|s_k-t|\le\epsilon\}$, ramps of width $\epsilon$, and the term $(t-s)r^2$ moved to the right, gives
+$\sum_{B_0}\E|\alpha_{k+1}-\alpha_k|^2\le C(\epsilon+N\epsilon^3)$, and \cref{lem:near} gives
+$\sum_{B_0}r_k^2\le CN\epsilon^2$. Adding over the dyadic values of $v$ up to $\eta$,
+\begin{equation}\label{eq:Rsum}
+\sum_{k\in J_2}\E\big[r_k^3+r_k|\alpha_{k+1}-\alpha_k|+|s_k-t|r_k^2\big]\le C\sqrt\eta+o(1).
+\end{equation}
+Now let $d_k=1/(s_k-t\cos\theta)$, which is bounded on $J_2$ since $\theta\ne0$. Let $\chi_k=1$ if
+$\|W_j-I\|\le\delta$ for all $j>k$, and $0$ otherwise, and put
+\[
+u_k=\chi_kd_kU_{k+1}z^{-(b-k)}E_{12}\Gamma_{k+1},\qquad v_k=\chi_kd_kU_{k+1}z^{b-k}E_{21}\Gamma_{k+1}.
+\]
+These depend only on the $\alpha_j$ with $j>k$. Sum $u_kG_k+v_k\bar G_k$ and move the differences from $\alpha$ to $u$
+and $v$. In $u_{k+1}$ and $u_{k-1}$ use $\Gamma_{k+2}=(I-F_{k+1}+O(r^2))\Gamma_{k+1}$, $\Gamma_k=(I+F_k+O(r^2))\Gamma_{k+1}$ and
+$z+z^{-1}=2\cos\theta+O(N^{-1})$. Since $E_{12}F_j=\bar\alpha_jz^{b-j}E_{11}$,
+\[
+\frac{s_ku_k}{1-r_k^2}-\frac t2(u_{k+1}+u_{k-1})=\chi_kU_{k+1}\Big(z^{-(b-k)}E_{12}
+-\frac{td_k}2\big(z^{-1}\bar\alpha_k-\bar\alpha_{k+1}\big)E_{11}\Big)\Gamma_{k+1}+\vartheta_k,
+\]
+with $\|\vartheta_k\|\le C(r_k^2+r_{k+1}^2+N^{-1})$ apart from the two sites where $\chi$ changes. After multiplication by
+$\alpha_k$ the second term is $|\alpha_k|^2(\frac12+i\nu)E_{11}$, up to
+$O(r_k|\alpha_{k+1}-\alpha_k|+|s_k-t|r_k^2+r_k^2/N)$, because $td_k(1-\cos\theta)=1+O(s_k-t)$. With the conjugate term,
+which gives $|\alpha_k|^2(\frac12-i\nu)E_{22}$,
+\[
+\sum_k(u_kG_k+v_k\bar G_k)=\sum_k\chi_kU_{k+1}\big(F_k+|\alpha_k|^2(\tfrac12+i\nu\sigma_z)\big)\Gamma_{k+1}+{\rm err}.
+\]
+But the terms on the right are $\chi_k(W_k-W_{k+1})$ up to $O(r_k^3)$: the $\frac12$ comes from the normalisation and
+the $i\nu\sigma_z$ from $U_k$. So the sum on the right is $W_{m}-I$, where $m$ is the largest site with
+$\|W_m-I\|>\delta$, or the first site of $J_2$ if there is none. By \eqref{eq:Rsum} and \cref{lem:near},
+$\E\|{\rm err}\|\le C\sqrt\eta+o(1)$. By \cref{lem:isometry} the left side has mean square at most
+$C(\eta+\epsilon)$. Chebyshev's inequality gives the claim.
+\end{proof}
+
+\phantomsection\label{nt:rot}\emph{The range $J_3$.} Here we use $g_k$ and $a=a_k$ as above. Let $V_k$ diagonalise $DH(a_k)$, smoothly in $a_k$ with
+$V=I$ at $a=0$, so that $V_k^{-1}DH(a_k)V_k$ is, up to a scalar, $\Lambda_k={\rm diag}(e^{iq_k},e^{-iq_k})$. Put
+$b_k=(r_k-a_k)/(1-a_kr_k)$, so that $H(r_k)$ is a multiple of $H(a_k)H(b_k)$. Then, up to a scalar,
+$V_k^{-1}DH(r_k){\rm diag}(e^{i\psi_{k+1}/2},e^{-i\psi_{k+1}/2})V_{k+1}$ is $P_k(I+F_k)$, where $P_k$ is a diagonal
+unitary with angle $q_k+\psi_{k+1}/2+O(a_k|b_k|+a_k^2|\psi_{k+1}|)$, and $F_k$ is off diagonal up to terms of higher
+order,
+\[
+(F_k)_{12}=c_1(a_k)\,b_k+i\,c_2(a_k)\,a_k\sin(\psi_{k+1}/2)+\text{rest}_k,\qquad c_1(0)=1,
+\]
+with smooth $c_1,c_2$. Let $R$ be the sites with $t-2\eta\le s_k\le t-\epsilon/2$, and
+condition on the coefficients outside $R$. By \cref{lem:near}, outside an event which we discard, the moduli on $R$ stay
+where minus the logarithm of their density has Hessian at least $cN(a^2-c\Delta)$. A site of $J_3$ is at distance at
+least $\epsilon N/2$ from the ends of $R$, far more than the decay length $1/a_k$, so the values outside do not matter.
+The Brascamp--Lieb inequality \cite{BL} gives ${\rm Var}\,r_k\le C/(Na_k)$, and $\E\psi_k^2\le C/(Na_k^2)$. For the mean,
+integrate the phases out. Since $I_1(\omega)/I_0(\omega)=1-\frac1{2\omega}+O(\omega^{-2})$, the two bonds at a site
+contribute $2/(\beta Nr_k)$, which cancels the Jacobian: the derivative for the moduli alone is
+\[
+\frac{2s_kr_k}{1-r_k^2}-t(r_{k-1}+r_{k+1})+O\Big(\frac1{N^2a_k^3}\Big).
+\]
+Its mean vanishes. For $\E(r_k-a_k)$ this is a linear equation with the operator $a^2-c\Delta$ and a right side
+$O(1/N)$, so that $|\E(r_k-a_k)|\le C/(Na_k^2)$. Hence $\E(r_k-a_k)^2\le C/(Na_k)$, because $Na_k^3\to\infty$. The rest is of the order of
+$b_k^2+|b_k\psi_{k+1}|+a_k\psi_{k+1}^2+|a_{k+1}-a_k|$, and its sum over $J_3$ has mean at most $C\eta^{1/4}$.
+Define $M_k$ by $R_kM_k=$ the product of the $P_j(I+F_j)$, $j\ge k$ in $J_3$, where $R_k=\prod_{j\ge k}P_j$. Then
+$M_k-M_{k+1}=R_{k+1}^{-1}F_kR_{k+1}M_{k+1}$, and the phase $e^{-i\Theta_{k+1}}$ in the $12$ entry depends only on sites
+of larger index.
+
+\begin{lemma}\label{lem:rangeC}
+For every $\delta>0$,
+$\limsup_{N\to\infty}\PP\big(\max_{k\in J_3}\|M_k-I\|>\delta\big)\le C\eta/\delta^2+C\eta^{1/4}/\delta$.
+\end{lemma}
+
+\begin{proof}
+Stop as in the last proof. The sum of the terms with $\sin(\psi_{k+1}/2)$ is a martingale given the moduli, by
+\cref{lem:phases}, and its mean square is at most $C\sum_{J_3}a_k^2/(Na_k^2)\le C\eta$. There remain the terms with
+$b_k=(r_k-a_k)/(1-a_k^2)+O(a_k(r_k-a_k)^2)$. Keep the increments $\psi$ fixed and integrate by parts in the moduli.
+The derivative of minus the logarithm of the joint density of $(r,\psi)$ in $r_k$, divided by $\beta N/2$, is
+\[
+G_k'=2m_k\delta_k-t(\delta_{k-1}+\delta_{k+1})+e_k,\qquad\delta_k=r_k-a_k,\qquad
+m_k=t\,\frac{1+a_k^2}{1-a_k^2},
+\]
+where $e_k$ collects $t(1-\cos\psi)r$ for the two neighbouring bonds, $-2/(\beta Nr_k)$, the second difference of
+$a_k$ and $O(a_k\delta_k^2)$; so $\sum_{J_3}\E|e_k|\le C\sqrt\eta+o(1)$. The term
+$-2/(\beta Nr_k)$ has no second moment, so we cut it off. Let $\varphi$ be smooth, equal to $1$ on $[1/2,3/2]$ and to $0$
+outside $[1/4,2]$, and put $\varphi_k=\varphi(r_k/a_k)$. Let $u_k$ be bounded, depending only on the $r_j$ with $j>k$ and
+on $\psi$. The two integrations by parts of \cref{lem:isometry} give
+\[
+\E\Big|\sum u_k\varphi_kG'_k\Big|^2=\frac2{\beta N}\E\sum_{j,k}u_k\bar u_j\,\varphi_j\varphi_k\,
+\frac{\partial G'_k}{\partial r_j}+o(1),
+\]
+where $o(1)$ collects the terms with $\varphi'$. These vanish unless some $r_j$ differs from $a_j$ by at least $a_j/2$,
+which by \cref{lem:near} is very unlikely. The derivatives are bounded where $\varphi_j\varphi_k\ne0$, so the mean square
+is at most $\frac CN\sum\sup|u_k|^2+o(1)$, and $\varphi_k=1$ for all $k\in J_3$ with probability tending to one. Apply this
+to
+\[
+u_k=\chi_k\frac{c_1(a_k)}{1-a_k^2}\,\frac{e^{-i\Theta_{k+1}}E_{12}M_{k+1}}{2m_k-2t\cos2q_k}.
+\]
+The denominator tends to $2t(1-\cos\theta)$ as $a_k\to0$. Moving the differences to $u$,
+$2m_ku_k-t(u_{k+1}+u_{k-1})$ is $\chi_kc_1(a_k)(1-a_k^2)^{-1}e^{-i\Theta_{k+1}}E_{12}M_{k+1}$ up to
+$O(|\psi_{k+1}|+|\psi_{k+2}|+|b_k|+|b_{k+1}|+a_k|\psi|+|a_{k+1}-a_k|)$. Multiplied by $\delta_k$ and summed this has mean
+at most $C\eta^{1/4}+o(1)$, the largest part being $\sum_{J_3}\E|\delta_k\psi_k|\le C\sum_{J_3}1/(Na_k^{3/2})$. So the sum in
+question is $\sum u_kG'_k$ up to an error of that size, and its mean square is at most $C\eta$ by the isometry.
+\end{proof}
+
+\emph{Conclusion.} At the junctions the changes of frame are rotations up to $O(a)$: between $J_4$ and $J_3$ the frame
+$V_k$ is that of the case $t>1$, and at $s=t-\epsilon$ it is within $C\sqrt\epsilon$ of the identity, while $h_k$ and
+$g_k$ differ by a phase. So by \cref{lem:rangeB,lem:rangeC} the modulus of the reflection coefficient at $s=t+\eta$
+differs from its value at $s=t-\eta$ by a quantity which tends to zero in probability, first as $N\to\infty$ and then as
+$\eta\to0$. Both ends have the same limit in $\tau$, so the diffusion goes on as if there were no transition. At the near end, on
+$J_1$, the first coefficients converge to those of $\rho$, which gives the weight $\rho(\theta)$ as before. For
+single matrices the two points $\theta$, $\theta'$ are treated at once, since \cref{lem:rangeB,lem:rangeC} hold for each of them. This
+proves \cref{thm:gww} for $0<t<1$. \qed

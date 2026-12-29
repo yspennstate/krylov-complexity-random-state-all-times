@@ -1,0 +1,220 @@
+\section{A unitary ensemble with a gap}\label{sec:gww}\phantomsection\label{nt:gww}
+
+The Gross--Witten--Wadia model \cite{GW,Wadia} is a random unitary with a preferred direction. Its eigenvalue density is
+proportional to
+\[
+\prod_{j<l}|e^{i\theta_j}-e^{i\theta_l}|^\beta\,\exp\Big(-\frac{\beta Nt}2\sum_j\cos\theta_j\Big),\qquad t\ge0,
+\]
+and the start state has Dirichlet$(\beta/2)$ weights on the eigenvectors, as for a random vector. At $t=0$ this is the
+circular ensemble. In the limit the density of states has no gap for $t\le1$ and a gap around $\theta=0$ for $t>1$,
+and the free energy has a third order transition at $t=1$. For $0<s\le1$ the equilibrium measure of mass $s$ \cite{GNR} on
+$\theta\in(0,2\pi)$ is
+\[
+\varrho_s(\theta)=\frac{s-t\cos\theta}{2\pi}\quad(s\ge t),\qquad
+\varrho_s(\theta)=\frac t\pi\sin\frac\theta2\sqrt{\frac st-\cos^2\frac\theta2}\quad(s<t),
+\]
+the second on the arc $\cos^2(\theta/2)<s/t$. Put $\rho=\varrho_1$, $F_\theta(y)=1-\varrho_{1-y}(\theta)/\rho(\theta)$
+and $y_\theta=1-\min(1,t\cos^2(\theta/2))$, the point at which $\theta$ leaves the support of $\varrho_{1-y}$. As in
+\cref{thm:unitary}, let $X_N$ be the Krylov position at a geometric time of parameter $x=1-\lambda_0/N$.
+
+\begin{theorem}\label{thm:gww}
+Let $\beta>0$, $t>0$ and $t\ne1$. Then for $0<y<1$
+\[
+\lim_{N\to\infty}\PP(X_N\ge yN)=e^{-\lambda_0y/2}\int_0^{2\pi}\rho(\theta)\,
+\PP\big(Y_{2\pi\rho(\theta)\lambda_0}>F_\theta(y)\big)\,1_{y<y_\theta}\,d\theta,
+\]
+with $Y_\lambda$ as in \eqref{eq:main2}. The same holds for single matrices, in probability.
+\end{theorem}
+
+So the diffusion is that of the Hermitian Gaussian ensembles. The gap enters only through the density of states. The
+new factor $e^{-\lambda_0y/2}$ does not depend on the matrix at all: it comes from the fact that the Krylov basis of a
+unitary is built forwards in time only.
+
+\subsection{The phases are independent}
+
+\phantomsection\label{nt:moduli}Write the Verblunsky coefficients as $\alpha_k=r_ke^{i\phi_k}$ and put $\psi_k=\phi_k-\phi_{k-1}$, with $\alpha_{-1}=-1$.
+Set $r_{-1}=r_{N-1}=1$ and $\omega_k=\frac{\beta Nt}2r_kr_{k-1}$.
+
+\begin{lemma}\label{lem:phases}
+The moduli have density proportional to
+\[
+\prod_{k\le N-2}r_k(1-r_k^2)^{\beta(N-1-k)/2-1}\prod_{k\le N-1}I_0(\omega_k),
+\]
+and given the moduli the increments $\psi_0,\dots,\psi_{N-1}$ are independent, $\psi_k$ having the von Mises density
+proportional to $e^{\omega_k\cos\psi}$.
+\end{lemma}
+
+\begin{proof}
+At $t=0$ the $\alpha_k$ are independent, $\alpha_k$ with density proportional to $(1-|\alpha|^2)^{\beta(N-1-k)/2-1}$
+on the disc and $\alpha_{N-1}$ uniform on the circle \cite{KN}. The factor added for $t>0$ is
+$\exp(-\frac{\beta Nt}2\Re{\rm tr}\,U)$, and for the matrix with these coefficients
+${\rm tr}\,U=-\sum_{k<N}\bar\alpha_k\alpha_{k-1}$ \cite{Simon}. So the factor is
+$\prod_k\exp(\omega_k\cos\psi_k)$. The change of variables from $\phi$ to $\psi$ has Jacobian one.
+\end{proof}
+
+The functions $g_k=e^{-i\phi_k}zf_k(z)$ obey $g_k=zM_{r_k}\big(e^{i\psi_{k+1}}g_{k+1}\big)$ with
+$M_r(w)=(r+w)/(1+rw)$, and $|g_k|=|h_k|$. So the $p_k$ of \cref{thm:unitary} depend on the moduli and the increments
+only, and the increments are exactly independent noise.
+
+\subsection{The moduli}
+
+We first take $t>1$; the case $t<1$ is in \cref{sec:below}. Put $s=1-k/N$ and $a(u)=\sqrt{1-(1-u)/t}$.
+
+\begin{lemma}\label{lem:moduli}
+For every $\delta>0$ and $\eps>0$ there are $L$ and $c>0$ with $\PP(|r_k-a(k/N)|>\delta)\le e^{-cN}$ for all
+$L\le k\le(1-\eps)N$. For fixed $k$, $r_k$ converges in probability to a constant.
+\end{lemma}
+
+\begin{proof}
+Since $\partial_x\partial_y\log I_0(\omega xy)\ge0$, the law of the moduli satisfies the lattice condition of Fortuna,
+Kasteleyn and Ginibre. Hence the law inside a window, given the values outside, increases with these values
+\cite{Holley}, and the law of $r_k$ lies between the laws in a window around $k$ with boundary values $0$ and $1$. For a
+window of fixed length and $N\to\infty$ these concentrate, exponentially fast and uniformly in $s\in[\eps,1]$, on the
+minimisers of
+\[
+\mathcal E(r)=-s\sum_j\log(1-r_j^2)-t\sum_jr_jr_{j-1},
+\]
+where the second sum includes the two bonds to the boundary. Minimisers satisfy
+$2sr_j/(1-r_j^2)=t(r_{j-1}+r_{j+1})$. With boundary value $1$ the largest minimiser decreases as the window grows, to a
+solution on the whole line whose supremum $m$ satisfies $2sm/(1-m^2)\le2tm$, so that $m\le a$. With boundary value $0$,
+a long window has configurations of negative energy, because $s<t$; so the minimisers are not zero, hence positive. The
+smallest one increases with the window, to a positive solution which is the same for all centres, hence constant, hence
+equal to $a$. For small $k$ the left boundary value $r_{-1}=1$ is exact and $s=1$ in the limit. The same monotonicity
+gives a smallest and a largest solution $u\le v$ on the half line, both tending to $a(0)$, and they are equal: with
+$W_j=v_ju_{j+1}-u_jv_{j+1}$ and $\gamma(r)=2/(1-r^2)$ one has $t(W_j-W_{j-1})=u_jv_j(\gamma(u_j)-\gamma(v_j))\le0$,
+while $W_{-1}=u_0-v_0\le0$ and $W_j\to0$. Hence $W=0$, and then $u=v=r^*$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:gww}}{the theorem}}
+
+\emph{The chain near a site.} By \cref{lem:moduli} we may condition on $|r_k-a(k/N)|\le\delta$ for
+$L\le k\le(1-\eps)N$. There minus the logarithm of the density of the moduli, divided by $\beta N/2$, has second
+derivatives $2s(1+a^2)/(1-a^2)^2=2t(2t-s)/s$ on the diagonal and $-t$ next to it, up to $O(\delta)$. So it is at least
+$4t(t-s)/s-C\delta$, which is positive because $s\le1<t$. The moduli are therefore a uniformly log-concave chain with
+nearest neighbour coupling, and \cref{lem:chain}(2) applies: their covariances decay exponentially, and at wave number
+$\varphi$ their variance per site is $2/(\beta NP(\varphi))$ with $P(\varphi)=2t(2t-s)/s-2t\cos\varphi$. As in \cref{lem:chain}(3), integration by parts and
+expansion about $a(k/N)$, at which the gradient is of order one because $a$ solves the equation for minimisers and its
+second differences are $O(N^{-2})$, give $\E r_k=a(k/N)+g(k/N)/N+o(1/N)$ with a continuous $g$, for
+$C\log N\le k\le(1-\eps)N$, the expectation being restricted to the event above. The increments
+$\psi_k$ have mean zero and variance $2/(\beta Nta^2)$ to leading order, and since their mean given the moduli is zero
+they are uncorrelated with the moduli.
+
+\emph{The noise.} For $r_k=a$ and $\psi_k=0$ the one step map is $H(a)D$, where $D={\rm diag}(z^{1/2},z^{-1/2})$ and
+$H(a)$ has entries $1$, $a$; $a$, $1$, divided by $\sigma=\sqrt{1-a^2}=\sqrt{s/t}$. On $|z|=1$ it is elliptic if
+$|\cos(\theta/2)|<\sigma$, with multipliers $e^{\pm iq}$, $\sigma\cos q=\cos(\theta/2)$. Its traceless part is
+\[
+X_0=\frac1\sigma\begin{pmatrix}i\sin(\theta/2)&az^{-1/2}\\az^{1/2}&-i\sin(\theta/2)\end{pmatrix}.
+\]
+A perturbation of the map has the form $H(a)D(1+F)$ with $F$ in the Lie algebra of $SU(1,1)$. Write $F$ with diagonal
+$\pm iw$ and off diagonal $b$, $\bar b$, and put $\langle F,F'\rangle=ww'-\Re(b\bar b')$. In a basis which
+diagonalises $H(a)D$ the off diagonal entry $c$ of $F$, which is the reflection noise, satisfies
+\[
+|c|^2=\frac{\langle F,X_0\rangle^2}{\sin^2q}-\langle F,F\rangle,
+\]
+since $\langle\cdot,\cdot\rangle$ is invariant and $\langle X_0,X_0\rangle=\sin^2q$. A change $\delta r$ of the modulus
+gives $w=0$, $b=\delta r\,z^{-1}/\sigma^2$, and an increment $\psi$ gives $w=\psi/2$, $b=0$. Hence
+\[
+|c|^2=\frac{\sin^2(\theta/2)}{\sigma^4\sin^2q}\,\delta r^2\qquad\text{and}\qquad
+|c|^2=\frac{a^2}{4\sigma^2\sin^2q}\,\psi^2.
+\]
+The reflection coefficient feels the noise at the wave number $2q$, where $P(2q)=4t^2\sin^2(\theta/2)/s$. Therefore
+the variance of $c$ per site is
+\[
+\frac{\sin^2(\theta/2)}{\sigma^4\sin^2q}\cdot\frac{s}{2\beta Nt^2\sin^2(\theta/2)}
++\frac{a^2}{4\sigma^2\sin^2q}\cdot\frac{2}{\beta Nta^2}
+=\frac1{2\beta Ns\sin^2q}+\frac1{2\beta Ns\sin^2q}.
+\]
+The moduli and the phases contribute exactly one half each.
+
+\emph{Clock and loss.} With $y=F_\theta(k/N)$ and $\tau=\log(1-y)$ we have
+$\varrho_s=\frac t\pi\sin(\theta/2)\,\sigma\sin q$ and $\partial_s\varrho_s=\sin(\theta/2)/(2\pi\sigma\sin q)$, so one
+step has length $1/(2Ns\sin^2q)$ in $\tau$. The variance per unit of $\tau$ is $2/\beta$, as in \cref{thm:universal}.
+The fixed point $g_*$ of $g=zM_a(g)$ has $|g_*|^2=(S-R)/(S+R)$ with $S=\sin(\theta/2)$ and $R=\sigma\sin q$. In
+terms of the reflection coefficient $\mathsf r$, averaged over its phase, and $Q=|\mathsf r|^2/(1-|\mathsf r|^2)$,
+\[
+\Av{\frac1{1-|g|^2}}=\frac{1+|g_*|^2|\mathsf r|^2}{(1-|g_*|^2)(1-|\mathsf r|^2)}
+=\frac12+\frac SR\Big(\frac12+Q\Big),
+\]
+and the loss at one site is $\lambda_0/N$ times this. The second term, per unit of $\tau$, is
+$2\pi\varrho_s\lambda_0(\frac12+Q)=\lambda(1-y)(\frac12+Q)$ with $\lambda=2\pi\rho(\theta)\lambda_0$, which is the loss
+of the Gaussian ensembles. The first term adds up to $\lambda_0y/2$.
+
+\emph{The ends.} The slow change of $a$ and the means of the noise have no component at wave number $2q$, so the
+argument of \cref{thm:universal} gives the same diffusion, and \cref{lem:forget} removes the far end. For fixed $k$ the
+moduli converge and $\psi_k\to0$, so the first coefficients converge to those of $\rho$, and the average of $\Re F(z)$
+over the phase gives the weight $\rho(\theta)$ as before. Single matrices are treated as in \cref{sec:typical}, with two
+points $\theta$, $\theta'$ such that $|\cos(\theta/2)|\ne|\cos(\theta'/2)|$. \qed
+
+\input{body_below}
+
+\subsection{Checks}
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f29.pdf}
+\caption{Left: $|\alpha_k|$ in one matrix with $N=600$, and $\sqrt{(1-(1-k/N)/t)_+}$. Middle: the law of the position,
+$\lambda_0=4$, $N=400$; circles, $300$ matrices; solid, the formula of \cref{thm:gww}; dashed, the same without
+$e^{-\lambda_0y/2}$. Right: distance of $\E X/N$ from the limit; the dotted line is $1/N$.}
+\label{fig:gww}
+\end{figure}
+
+For $0<t<1$ the sites $k<(1-t)N$ have no gap, beyond the first few the $r_k$ are of size $N^{-1/2}$ there, and behind $k=(1-t)N$ they grow
+(\cref{fig:gww}, left). The limits, here and in \cref{fig:gww}, are computed without sampling:
+$\PP(Y_\lambda>y)$ comes from the forward and backward equations of \eqref{eq:theta} with $\kappa=1$,
+solved on a grid, and the digits shown do not change when the grid is refined.
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$t$ & $\lambda_0$ & $\lim\E X_N/N$ & without the factor & $N=200$ & $N=800$\\
+\midrule
+0.5 & 1 & $0.3236$ & $0.3712$ & $0.3196\pm0.0010$ & $0.3227\pm0.0018$\\
+0.5 & 4 & $0.1826$ & $0.2715$ & $0.1782\pm0.0002$ & $0.1817\pm0.0004$\\
+2 & 1 & $0.3104$ & $0.3538$ & $0.3078\pm0.0010$ & $0.3116\pm0.0018$\\
+2 & 4 & $0.1500$ & $0.2065$ & $0.1451\pm0.0002$ & $0.1492\pm0.0003$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The matrices were sampled with \cref{lem:phases}: the moduli by a Metropolis algorithm and the phases exactly. The
+formula of \cref{thm:unitary} agrees with the diagonalisation of the matrix to ten digits.
+
+\subsection{In the two-sided chain there is one law}
+
+\begin{theorem}\label{thm:onelaw}
+Let $Z_N$ be the position in the CMV basis at the geometric time, for the circular $\beta$-ensemble, or for the
+Gross--Witten--Wadia ensemble with $t\ne1$. Then
+\[
+\lim_{N\to\infty}\PP(Z_N\ge yN)=\int_0^{2\pi}\rho(\theta)\,
+\PP\big(Y_{2\pi\rho(\theta)\lambda_0}>F_\theta(y)\big)\,1_{y<y_\theta}\,d\theta .
+\]
+\end{theorem}
+
+For the circular ensemble $\rho=1/2\pi$, $F_\theta(y)=y$ and $y_\theta=1$. This is the formula of
+\cref{thm:universal}: Hamiltonians and unitaries obey one law when each is written as its own short range chain. The
+factor $e^{-\lambda_0y/2}$ of \cref{thm:gww}, and the weight $1$ in place of $\frac12$ for the circular ensemble,
+belong to the one-sided basis.
+
+\begin{proof}
+In \cref{thm:walk} one has $x^{-n/2}\to e^{\lambda_0y/2}$ at $n=yN$. Take $q\ne\pi/2$, which excludes one $\theta$, and average over the phase of the reflection
+coefficient. By the computation of the loss above, $p_n/(1-x)$ has the average $\frac SR(\frac12+Q)+\frac12$ and
+$|h_n|^2p_n/(1-x)$, which is $p_n/(1-x)-1$, has the average $\frac SR(\frac12+Q)-\frac12$, where $S/R=1$ for the
+circular ensemble and on the sites without a condensate. An odd site and the even site after it together carry $(1-x)\frac SR(1+2Q)$: per site, the
+Gaussian loss. The product $S_n$ keeps its factor $e^{-\lambda_0y/2}$, which cancels $x^{-n/2}$. What remains is the
+law of the first success for the loss $\frac SR(\frac12+Q)$ alone.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$t$ & $\lambda_0$ & $\lim\E Z_N/N$ & $N=200$ & $N=800$\\
+\midrule
+0 & 1 & $0.3608$ & $0.3546\pm0.0014$ & $0.3605\pm0.0009$\\
+0 & 4 & $0.2708$ & $0.2627\pm0.0005$ & $0.2690\pm0.0003$\\
+0.5 & 1 & $0.3712$ & $0.3656\pm0.0017$ & $0.3687\pm0.0010$\\
+0.5 & 4 & $0.2715$ & $0.2630\pm0.0005$ & $0.2688\pm0.0003$\\
+2 & 1 & $0.3538$ & $0.3488\pm0.0014$ & $0.3513\pm0.0010$\\
+2 & 4 & $0.2065$ & $0.1977\pm0.0003$ & $0.2040\pm0.0002$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\cref{thm:walk} agrees with a direct evolution of the CMV matrix to $10^{-15}$. For an experiment this is the natural form: a walk whose coin at site $k$ is set by $\alpha_k$, with the
+moduli and independent phases of \cref{lem:phases}, is this ensemble, and $Z$ is the position of the walker.

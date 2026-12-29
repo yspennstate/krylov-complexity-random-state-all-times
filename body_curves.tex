@@ -1,0 +1,247 @@
+\section{The curves}\label{sec:curves}\phantomsection\label{nt:curves}
+
+\subsection{Computing them}
+
+The moments $w_m=\E(Q/(1+Q))^m$ of the diffusion satisfy a closed tridiagonal system,
+\[
+\mu\,w_m'=-\mu m\,w_m+\kappa m^2(w_{m+1}-2w_m+w_{m-1}),\qquad w_0=1,
+\]
+and so do the weighted moments which give $\E Y_\lambda$. With $(Lf)_m=m^2f_{m-1}+(m+1)^2f_{m+1}-(m^2+(m+1)^2)f_m$,
+let
+\[
+\mu a_m'=w_m-(1+\mu(m+1))a_m+\kappa(La)_m,\qquad\mu b_m'=a_m-(2+\mu(m+1))b_m+\kappa(Lb)_m,
+\]
+both regular at $0$. Then $\int_0^\infty e^{-\lambda\tau}g_\beta(\tau)\,d\tau=\sum_mb_m(\lambda)$, where
+$g_\beta$ is the limit curve of \cref{thm:typical} for the circular ensemble. For the Gaussian ensembles the universal function
+$h_\beta(\tau)=1-\E(1-Y)^2$, at time $\tau$ in units of the Heisenberg time, is obtained from
+\[
+\mu a_m'=\tfrac\mu2(w_m+w_{m+1})-(2+\mu(m+\tfrac12))a_m+\kappa(La)_m,\qquad
+\lambda\int_0^\infty e^{-\lambda\tau}h_\beta\,d\tau=1-\sum_ma_m(\lambda),
+\]
+and then $g_{\rm H}(\tau)=\int_{-2}^2\rho(E)\,x_E\,h_\beta(\tau/\sqrt{4-E^2})\,dE$. These systems are integrated up
+a vertical line in the complex $\mu$ plane, and the Laplace transform is inverted by a Fourier integral. Two
+resolutions agree within $2\cdot10^{-3}$ for $\beta=1,2$ and $6\cdot10^{-3}$ for $\beta=4$, so the third digit of a
+value read from the curves is uncertain.
+
+Expanding in powers of $1/\mu$ gives the Taylor series of $g_\beta$ in exact rationals. For $\beta=2$,
+\[
+g_2(\tau)=\tau-\frac{\tau^2}2-\frac{\tau^3}{12}+\frac{\tau^4}{96}-\frac{11\,\tau^5}{1440}+\frac{23\,\tau^6}{17280}-\dots
+\]
+and in general $g_\beta(\tau)=\tau-\tau^2/\beta+\dots$. The first five terms agree, for $\beta=1,2,4$ and $7/3$, with
+exact expectations at finite $N$, computed from the Verblunsky coefficients without the diffusion. At finite $N$ the
+coefficient of $N^{-4}$ in $\E K(t)$ is not a polynomial in $t$: it has parts of period two and three, and the fifth
+coefficient of $g_\beta$ is its average growth over a period. The series converges only for small $\tau$.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{figs/f03.pdf}
+\caption{Circular ensembles. Thick pale lines: $E\,K(t)/N$ at $N=400$, $200$ samples. Thin lines: $g_\beta$.}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{figs/f04.pdf}
+\caption{The difference between diagonalisation and the limit for the Gaussian unitary ensemble (GUE) at three sizes. It shrinks roughly like
+$1/N$.}
+\end{figure}
+
+\subsection{The reflection coefficient and the position}
+
+\Cref{fig:paths} shows the Markov chain $R_k$ for three matrices. Without noise it would follow the dashed line.
+With noise the walker is stopped earlier or later, and on average earlier, which is the mechanism behind the
+plateau lying well below the maximum of the noiseless motion.
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f05.pdf}
+\caption{Left: $R_k$ for three draws of the unitary ensemble, $N=4000$, $\lambda=4$; dashed, without noise. Right:
+the probability of getting past $y$ for the same three draws.}
+\label{fig:paths}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f06.pdf}
+\caption{\Cref{lem:forget}. Solutions of \eqref{eq:theta} with one noise and four very different starting values, and
+the largest difference between them.}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{figs/f07.pdf}
+\caption{The law of the position at an exponential time, $\beta=2$: solid, averages over $3000$ draws; dashed,
+without noise.}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{figs/f09.pdf}
+\caption{The universal function $h_\beta$ of time measured in Heisenberg times. Dashed: without noise the walker goes
+to the turning point and back for ever.}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{figs/f11.pdf}
+\caption{Where the complexity of a GUE matrix comes from: the mean position of the part of the state at energy $E$.}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f12.pdf}
+\caption{$|c_t(n)|$ for the GUE, $N=160$: one matrix, with its reflections, and the average of $60$.}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f20.pdf}
+\caption{The mechanism of \cref{lem:forget}, for $\beta=2$ and $\lambda=4$: the law of $\theta$ at four times, for paths started at $\tau=-6$ from $\theta=0.2$ and from $\theta=9$ with the same noise, $20000$ paths each.}
+\label{fig:merge}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{figs/f25.pdf}
+\caption{The reflection coefficient at the first site for Gaussian unitary matrices of size $400$, $E=0.8$, $\lambda_0=1$. Left: $4000$ values. Right: the phases of $20000$ values; dashed, the uniform density used in the proof of \cref{thm:gauss}.}
+\label{fig:phase}
+\end{figure}
+
+\subsection{The maximum and the plateau}
+
+The maxima are read from the computed curves. The long-time averages
+\[
+\lim_{\lambda\to0}\lambda\int_0^\infty e^{-\lambda\tau}g(\tau)\,d\tau
+\]
+come from \cref{prop:late} below. That $g(\tau)$ itself converges as $\tau\to\infty$ is what the computations show
+and is not proved here.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{circular} & \multicolumn{2}{c}{Gaussian}\\
+$\beta$ & maximum, time $t/N$ & average & maximum, time $t/N$ & average\\
+\midrule
+1 & $0.326$, $0.84$ & $0.303$ & $0.374$, $0.73$ & $0.341$\\
+2 & $0.440$, $0.83$ & $0.376$ & $0.477$, $0.74$ & $0.403$\\
+4 & $0.557$, $0.87$ & $0.429$ & $0.565$, $0.78$ & $0.446$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The height of the maximum above the plateau grows with $\beta$ (\cref{fig:beta}). At $\beta=\frac12$ it is hardly
+visible, and as $\beta$ grows the curves follow the noiseless motion for longer.
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f10.pdf}
+\caption{$g_\beta$ for several $\beta$, with the noiseless sawtooth dashed, and the maximum and the value at $\tau=3$ of each.}
+\label{fig:beta}
+\end{figure}
+
+\begin{proposition}\label{prop:late}
+As $\lambda\to0$, the law of $Y_\lambda$, for unitaries and for Hamiltonians alike, tends to
+\[
+\PP(Y>y)=\E\exp\Big(-\int_0^{-\log(1-y)}X_s\,ds\Big),
+\]
+where $X$ is the stationary solution of $dX=X(1+2\kappa-X)\,ds+\sqrt{2\kappa}\,X\,dW$, whose value at any time has the
+Gamma law of shape $\beta/2+1$ and rate $\beta/2$.
+\end{proposition}
+
+\begin{proof}
+Put $X=\mu Q$ and $s=\log(\mu/\lambda)$. From \eqref{eq:Q},
+$dX=[X(1+2\kappa-X)+\mu(\kappa-X)]ds+\sqrt{2\kappa X(X+\mu)}\,dW$. On a fixed stretch of $s\le0$ one has
+$\mu\to0$. The laws of $X$ are tight, since $\E\mu\cosh\theta\le\mu+C$ by \cref{lem:forget}. They also do not
+accumulate at $0$: for $V=(\mu(1+Q))^{-a}$ with $a>0$ small the drift of $V$ is
+$aV\,[-1-\kappa+\kappa a\,Q/(1+Q)+\mu Q]$, at most $-cV+C(1+\mu Q)$, and $\E\mu Q$ is bounded, so $\E V$ stays
+bounded. Hence every limit is a solution
+for all times with marginals bounded away from $0$ and infinity in law, which is the stationary one; its density is
+proportional to $x^{\beta/2}e^{-\beta x/2}$. Finally $\int\mu(w+Q)\,ds$ tends to $\int X\,ds$ for either value of
+$w$, and a stationary one dimensional diffusion is reversible.
+\end{proof}
+
+So the two families share their long-time position law in the variable $y$. It gives the long-time average of $g_\beta$ as
+$\int u\,\pi$, where $\pi$ is that Gamma law and $u$ solves $(1+x-\mathcal L)u=1$ with
+$\mathcal Lu=\kappa x^2u''+x(1+2\kappa-x)u'$; numerically $0.3032$, $0.3762$ and $0.4289$ for $\beta=1,2,4$. For the
+Gaussian ensembles a position $x=x_E(1-(1-y)^2)$ and $\int\rho\,x_E\,dE=\frac34$ give
+\[
+g_{\rm H}(\infty)=\tfrac34\,h_\beta(\infty),\qquad h_\beta(\infty)=2\int u_2\,\pi,\quad(2+x-\mathcal L)u_2=1,
+\]
+that is $0.3411$, $0.4034$ and $0.4456$. \Cref{fig:gamma} shows the Gamma law itself.
+
+For the circular ensembles Medina-Guerra, Gornyi and Gefen \cite{MGG} have found the long time average in closed form,
+\[
+c_\beta=1-\frac{m}{b(b+1)}\,{}_3F_2\big(1,b,m+1;\,b+1,b+2;\,1\big),\qquad m=1+\tfrac\beta2,\qquad
+b=\tfrac12\big(m+\sqrt{m^2+2\beta}\big).
+\]
+They average over all times at finite $N$ and then let $N\to\infty$, which is the other order of limits. Their formula
+gives $0.30315$, $0.37619$ and $0.42887$ for $\beta=1,2,4$, in agreement with the values above.
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f16.pdf}
+\caption{$\lambda R_0/(1-R_0)$ at $\lambda=0.02$ from $40000$ draws with $N=2000$, against the Gamma law of
+\cref{prop:late}.}
+\label{fig:gamma}
+\end{figure}
+
+\input{body_peak}
+
+\subsection{The maximally entangled state}
+
+With equal weights on all eigenvectors the Lanczos coefficients have the same limits but fluctuate differently. The
+curve then has a higher maximum and plateau (\cref{fig:equal}), and at short times it stays closer to the curve
+without noise. For the Gaussian unitary ensemble (GUE) at exponential rate $\lambda_0=1$,
+$N=400$, diagonalisation gives $0.455$ for equal weights against $0.370$ for a random state, and $0.474$ without
+noise.
+
+The long time average is exact for this state. Let $H$ have simple spectrum and let $(q_n)$ be the orthonormal
+polynomials of the measure $\frac1N\sum_j\delta_{E_j}$. The amplitude on site $n$ is
+$\frac1N\sum_jq_n(E_j)e^{-itE_j}$, so the time average of its square is $N^{-2}\sum_jq_n(E_j)^2=N^{-1}$. On average the
+chain is therefore spread evenly, and the long time mean of $K(t)$ is $(N-1)/2$ for every such $H$, as noted also in
+\cite{MGG}. The same computation with the polynomials on the circle gives $(N-1)/2$ for every unitary with simple
+spectrum. A peak for this state means a value of $K(t)$ above $(N-1)/2$. \Cref{thm:peak,thm:peakH} concern a random
+state and do not decide this. For unitaries it can be decided when the eigenvalues repel strongly, at every finite $N$.
+
+\phantomsection\label{nt:disc}Let $U$ be unitary with distinct eigenvalues $z_1,\dots,z_N$, let $\psi$ have weight $1/N$ on each eigenvector, let
+$K(n)$ be the Krylov position of $U^n\psi$, and put
+\[
+D=N^{-N}\prod_{j<k}|z_j-z_k|^2 .
+\]
+For $0\le n<N$ let $h_n$ be the squared distance of $U^n\psi$ from the span of $\psi,\dots,U^{n-1}\psi$. This is the
+probability to be at site $n$, the last site reachable at time $n$, so $nh_n\le K(n)\le n$. The $h_n$ do not increase
+with $n$, because $U$ is unitary \cite{Simon}, and their product is the Gram determinant of $\psi,\dots,U^{N-1}\psi$,
+which is $D$. Hence $D\le h_n^{N-n}$, so
+\begin{equation}\label{eq:disc}
+n\,D^{1/(N-n)}\le K(n)\le n\qquad(0\le n<N).
+\end{equation}
+A spectrum close to equally spaced has $D$ close to $1$, and then $K(n)$ is close to $n$.
+
+\begin{theorem}\label{thm:tfd}\phantomsection\label{nt:tfd}
+Let $N\ge2$ and put $S_N=\sum_{n=1}^{N-1}\log_+\frac{2n}{N-1}$, so that $S_N>N(\log2-\frac12)$.
+\begin{enumerate}
+\item If $\log D>-S_N$ then $K(n)>(N-1)/2$ for some $n<N$.
+\item Let $U$ be drawn from the circular $\beta$-ensemble and
+$\varepsilon_\beta=\psi(1+\beta/2)-\log(\beta/2)$, where $\psi$ is the digamma function. If
+$\varepsilon_\beta\le\log2-\frac12$, which holds for $\beta\ge4.83$, then $\max_{n<N}\E K(n)>(N-1)/2$ for every $N$.
+\item If $\delta=\log2-\frac12-\varepsilon_\beta>0$, then the probability that one matrix has
+$\max_{n<N}K(n)\le(N-1)/2$ is at most $2/(\beta\delta^2N)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $K(n)\le(N-1)/2$ for all $n<N$, then $h_n\le\min(1,(N-1)/2n)$, and the product gives $\log D\le-S_N$. This is
+\phantomsection\label{nt:nzero}(1). For the bound on $S_N$ put $M=N-1$ and let $n_0$ be the smallest integer above $M/2$. By concavity of the
+logarithm, $S_N\ge\int_{n_0-1/2}^{M+1/2}\log(2x/M)\,dx$. The integral over $[M/2,M]$ is $M(\log2-\frac12)$. The piece
+$[M,M+\frac12]$ adds at least $\frac12\log2$, and if $M$ is even the piece $[M/2,M/2+\frac12]$, at most $1/4M\le\frac18$,
+is missing. In both cases the total exceeds $(M+1)(\log2-\frac12)$.
+
+By Morris's integral \cite{ForresterWarnaar},
+\[
+\E\prod_{j<k}|z_j-z_k|^{2s}=\frac{\Gamma\big(1+(\frac\beta2+s)N\big)\,\Gamma(1+\frac\beta2)^N}
+{\Gamma(1+\frac\beta2+s)^N\,\Gamma(1+\frac{\beta N}2)} .
+\]
+The first two derivatives of its logarithm at $s=0$ give $\E\log D=N\big(\psi(1+\frac{\beta N}2)-\psi(1+\frac\beta2)
+-\log N\big)$ and ${\rm Var}\log D=N^2\psi'(1+\frac{\beta N}2)-N\psi'(1+\frac\beta2)$. Since $\psi(1+x)>\log x$ and
+$\psi'(1+x)<1/x$, this shows $\E\log D>-N\varepsilon_\beta$ and ${\rm Var}\log D\le2N/\beta$. For (2), if
+$\E K(n)\le(N-1)/2$ for all $n<N$ then $\E h_n\le\min(1,(N-1)/2n)$, so by Jensen's inequality
+$\E\log h_n\le-\log_+\frac{2n}{N-1}$. Summing over $n$ gives $\E\log D\le-S_N<-N(\log2-\frac12)$, which contradicts
+$\E\log D>-N\varepsilon_\beta$. The function $\varepsilon_\beta$ decreases, and $\varepsilon_{4.83}<0.19300$ while
+$\log2-\frac12>0.19314$. For (3), by (1) the event forces $\log D-\E\log D<-N\delta$, and Chebyshev's inequality
+applies.
+\end{proof}
+
+By \eqref{eq:disc} and Jensen's inequality, $\E K(n)\ge n\,e^{-N\varepsilon_\beta/(N-n)}$. As $\beta\to\infty$ the largest value of
+$\E K(n)/(N-1)$ over $n<N$ tends to $1$, uniformly in $N\ge2$: with $\varepsilon=\varepsilon_\beta$ take $n=N-1$ if $N\le\varepsilon^{-1/2}$ and
+$n=\lfloor(1-\sqrt\varepsilon)N\rfloor$ otherwise, and the ratio is at least $(1-2\sqrt\varepsilon)\,e^{-\sqrt\varepsilon}$. For
+$\beta=1,2,4$ the number $\varepsilon_\beta$ is $0.730$, $0.423$ and $0.230$, all above $\log2-\frac12=0.193$, so the
+theorem does not reach the three classical ensembles. In diagonalisations the average goes above $(N-1)/2$ there
+too, for $\beta=1$ at $N=12$ and for $\beta=2$ at $N=60$.
+Part (1) of the theorem uses nothing about a random matrix: any unitary whose
+spectrum is rigid enough in that sense has a Krylov complexity above its late time value. For eigenvalues placed independently and uniformly, $\log D$
+is near $-N\log N$ and the test says nothing.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{figs/f13.pdf}
+\caption{The same GUE spectra with two start states, and the curve without noise. \Cref{thm:gauss} applies to the
+random state.}
+\label{fig:equal}
+\end{figure}

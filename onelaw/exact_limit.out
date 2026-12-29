@@ -1,0 +1,17 @@
+t= 1  limit of N^2 (t - t(t+1)/2N - E K) = 0.000000   over t^3: 0.00000   (0 s)
+t= 2  limit of N^2 (t - t(t+1)/2N - E K) = 1.000000   over t^3: 0.12500   (0 s)
+t= 3  limit of N^2 (t - t(t+1)/2N - E K) = 3.000000   over t^3: 0.11111   (0 s)
+t= 4  limit of N^2 (t - t(t+1)/2N - E K) = 7.000000   over t^3: 0.10937   (0 s)
+       third difference / 6 (tends to the t^3 coefficient): 0.166667
+t= 5  limit of N^2 (t - t(t+1)/2N - E K) = 13.000000   over t^3: 0.10400   (0 s)
+       third difference / 6 (tends to the t^3 coefficient): 0.0
+t= 6  limit of N^2 (t - t(t+1)/2N - E K) = 22.000000   over t^3: 0.10185   (0 s)
+       third difference / 6 (tends to the t^3 coefficient): 0.166667
+t= 7  limit of N^2 (t - t(t+1)/2N - E K) = 34.000000   over t^3: 0.09913   (0 s)
+       third difference / 6 (tends to the t^3 coefficient): -0.0
+t= 8  limit of N^2 (t - t(t+1)/2N - E K) = 50.000000   over t^3: 0.09766   (0 s)
+       third difference / 6 (tends to the t^3 coefficient): 0.166667
+t= 9  limit of N^2 (t - t(t+1)/2N - E K) = 70.000000   over t^3: 0.09602   (1 s)
+       third difference / 6 (tends to the t^3 coefficient): -0.0
+t=10  limit of N^2 (t - t(t+1)/2N - E K) = 95.000000   over t^3: 0.09500   (3 s)
+       third difference / 6 (tends to the t^3 coefficient): 0.166667

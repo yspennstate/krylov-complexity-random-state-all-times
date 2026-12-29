@@ -1,0 +1,13 @@
+beta 2 series done at 0 s
+  c_k: none with at most 160 unknowns (191 terms)
+  g_n: none with at most 160 unknowns (190 terms)
+  75 s
+beta 4 series done at 75 s
+  c_k: none with at most 160 unknowns (191 terms)
+  g_n: none with at most 160 unknowns (190 terms)
+  158 s
+beta 1 series done at 158 s
+  c_k: none with at most 160 unknowns (191 terms)
+  g_n: none with at most 160 unknowns (190 terms)
+  239 s
+  control (Catalan): recurrence of order 1, degree 1, on 16 equations

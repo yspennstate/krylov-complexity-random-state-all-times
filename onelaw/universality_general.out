@@ -1,0 +1,13 @@
+V = x^2/2 + 2 x^3/3 + 2 x^4/4, full filling: c -0.2956 b 0.6171
+lam0 1 predicted 0.33531 (mass 1.00009, density integral 1.00000) (43 s)
+lam0 4 predicted 0.18083 (mass 1.00009, density integral 1.00000) (43 s)
+lam0 1 N 200 measured 0.33172 +- 0.00077 difference -0.00358 (58 s)
+lam0 4 N 200 measured 0.17602 +- 0.00018 difference -0.00481 (58 s)
+lam0 1 N 400 measured 0.33425 +- 0.00031 difference -0.00106 (133 s)
+lam0 4 N 400 measured 0.17819 +- 0.00016 difference -0.00264 (133 s)
+block u 0.25 q 0.7 E -1.163 mirror +0.584: beta N h(E) |A-2e^{iq}B|^2/4l = 1.009, same with +2e^{iq}B and h(mirror) = 1.039; h(E)/h(mirror) 0.866
+block u 0.25 q 1.9 E +0.079 mirror -0.659: beta N h(E) |A-2e^{iq}B|^2/4l = 1.036, same with +2e^{iq}B and h(mirror) = 0.984; h(E)/h(mirror) 1.106
+block u 0.60 q 0.7 E -1.008 mirror +0.460: beta N h(E) |A-2e^{iq}B|^2/4l = 0.964, same with +2e^{iq}B and h(mirror) = 1.039; h(E)/h(mirror) 0.799
+block u 0.60 q 1.9 E +0.037 mirror -0.584: beta N h(E) |A-2e^{iq}B|^2/4l = 1.017, same with +2e^{iq}B and h(mirror) = 1.030; h(E)/h(mirror) 1.164
+lam0 1 N 800 measured 0.33547 +- 0.00073 difference +0.00016 (158 s)
+lam0 4 N 800 measured 0.17935 +- 0.00027 difference -0.00148 (158 s)

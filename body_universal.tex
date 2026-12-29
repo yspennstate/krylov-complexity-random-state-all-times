@@ -1,0 +1,233 @@
+\section{Other potentials}\label{sec:universal}
+
+\Cref{thm:jacobi} does not use the Gaussian law. Let $V$ be a polynomial with $V''\ge c>0$ and let $\beta\ge1$.
+Take the ensemble of matrices whose eigenvalues have the density proportional to
+$|\Delta(\lambda)|^\beta\exp(-\frac{\beta N}2\sum_iV(\lambda_i))$, and a start state whose spectral weights are
+Dirichlet of parameter $\beta/2$. Its Krylov chain is a Jacobi matrix $J$ with the density proportional to
+\begin{equation}\label{eq:chaindensity}
+\prod_{n=0}^{N-2}b_n^{\beta(N-1-n)-1}\exp\Big(-\frac{\beta N}2\,{\rm tr}\,V(J)\Big)
+\end{equation}
+\cite{DE,KRV}. For Gaussian $V$ the entries are independent; otherwise they are not. Krishnapur, Rider and Vir\'ag
+used that \eqref{eq:chaindensity} is log-concave with interactions of finite range to prove that the statistics at the
+edge of the spectrum are universal \cite{KRV}. The same two properties give the complexity.
+
+\subsection{The statement}
+
+\phantomsection\label{nt:pot}For $0<s\le1$ let $c_s$ and $b_s>0$ solve
+\[
+\av{V'(c+2b\cos\theta)}=0,\qquad b\,\av{V'(c+2b\cos\theta)\cos\theta}=s,
+\]
+where $\av{\,\cdot\,}$ is the average over $\theta\in[0,2\pi]$, and put
+\[
+h_s(E)=\Av{\frac{V'(E)-V'(c_s+2b_s\cos\theta)}{E-c_s-2b_s\cos\theta}},\qquad
+\varrho_s(E)=\frac{h_s(E)}{2\pi}\sqrt{4b_s^2-(E-c_s)^2}
+\]
+on $|E-c_s|\le2b_s$. Then $\varrho_s$ is the equilibrium measure of mass $s$ in the field $V$, its support grows with
+$s$, and $\partial_s\varrho_s=1/\big(\pi\sqrt{4b_s^2-(E-c_s)^2}\big)$ on it \cite{Deift,SaffTotik,BR}. Near site $uN$
+the entries of the chain concentrate at $a(u)=c_{1-u}$ and $b(u)=b_{1-u}$ \cite{BMWu}. Let $\rho=\varrho_1$ be the
+density of states, let $x_E$ be the point at which $E$ leaves the support of $\varrho_{1-x}$, and let
+$F_E(x)=1-\varrho_{1-x}(E)/\rho(E)$ for $x\le x_E$. This is the share of the states of energy $E$ which the chain
+carries on its sites below $xN$. For $V=x^2/2$ these are the functions of \cref{sec:gauss}, and $c_s=0$ whenever $V$
+is even; \cref{fig:shares} shows them for quartic potentials of this kind.
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f22.pdf}
+\caption{Densities of states for $V=x^2/2+g\,x^4/4$, and the shares $F_E$ at $E=0$ (solid) and at $E=1.2\,b(0)$
+(dashed), in the same colours.}
+\label{fig:shares}
+\end{figure}
+
+\begin{theorem}\label{thm:universal}
+Let $X_N$ be the Krylov position at an exponential time of rate $\lambda_0/N$. Then for $0<x<1$
+\[
+\lim_{N\to\infty}\PP(X_N\ge xN)=\int\rho(E)\,\PP\big(Y_{2\pi\rho(E)\lambda_0}>F_E(x)\big)\,1_{x<x_E}\,dE,
+\]
+with $Y_\lambda$ as in \eqref{eq:main2}. Moreover, for every $T$, $\sup_{\tau\le T}|K(N\tau)/N-g_V(\tau)|\to0$ in
+probability, for a function $g_V$ determined by this limit.
+\end{theorem}
+
+So the potential enters only through $2\pi\rho(E)N$, the Heisenberg time at energy $E$, and through the shares $F_E$.
+The diffusion is the same for all these potentials.
+
+\subsection{The second variation}
+
+Balasubramanian, Magan and Wu found, by a saddle point method, the limiting means of the Lanczos coefficients for a
+polynomial potential and the Gaussian kernel of their fluctuations, which they invert by Fourier series
+\cite[Section 5.2]{BMWu}. We need this kernel at one wave number, and there it splits into two terms which involve the
+equilibrium density at two mirror energies.
+
+\begin{lemma}\label{lem:variation}
+Fix real $c$, $b>0$ and $q\in(0,\pi)\cap\pi\mathbb Q$. Put $s=b\,\av{V'(c+2b\cos\theta)\cos\theta}$,
+$h(y)=\av{(V'(y)-V'(c+2b\cos\theta))/(y-c-2b\cos\theta)}$ and $h_\pm=h(c\pm2b\cos q)$. Let $J$ be the periodic Jacobi
+matrix of length $L$ with diagonal $c$ and hoppings $b$, and perturb it by $\delta a_n=\alpha e^{2iqn}$ and
+$\delta b_n=\gamma e^{2iqn}$, where $qL\in\pi\mathbb Z$. Put $g=2e^{-iq}\gamma$. As $L\to\infty$ through such lengths,
+\[
+\frac1L\,\delta^2\,{\rm tr}\,V(J)+\frac{2s}{b^2}|\gamma|^2\to\frac{h_+|\alpha+g|^2+h_-|\alpha-g|^2}2 .
+\]
+For a complex perturbation $\delta^2{\rm tr}\,V(J)$ means the Hermitian form which extends the second derivative
+along real perturbations. The limit is continuous in $q$, because $h$ is continuous.
+\end{lemma}
+
+\begin{proof}
+Write $f=V'$ and $f^{[1]}(x,y)=(f(x)-f(y))/(x-y)$. In an eigenbasis of $J$ one has
+$\delta^2{\rm tr}\,V(J)=\sum_{ij}|\delta J_{ij}|^2f^{[1]}(\lambda_i,\lambda_j)$ \cite{Bhatia}. The eigenvectors are
+$e^{i\theta n}/\sqrt L$ with $\lambda=c+2b\cos\theta$, and $\delta J$ takes the one with $\theta=\varphi-q$ to
+$\alpha+g\cos\varphi$ times the one with $\varphi+q$. So the limit of the first term is
+$\av{|\alpha+g\cos\varphi|^2\Delta(\varphi)}$ with
+$\Delta(\varphi)=f^{[1]}(c+2b\cos(\varphi-q),c+2b\cos(\varphi+q))$. Since $s|g|^2/(2b^2)=2s|\gamma|^2/b^2$, it is
+enough to show that
+\begin{equation}\label{eq:threeaverages}
+\av{\Delta}=\frac{h_++h_-}2,\qquad\av{\cos\varphi\,\Delta}=\frac{h_+-h_-}2,\qquad
+\av{\cos^2\varphi\,\Delta}=\av\Delta-\frac s{2b^2}.
+\end{equation}
+These are linear in $f$, and $x^m$ is the coefficient of $w^{-m-1}$ in $1/(w-x)$, so we may take $f(x)=1/(w-x)$ with
+$w$ large. Put $w-c=b(\zeta+1/\zeta)$ with $|\zeta|>1$, $S=\sqrt{(w-c)^2-4b^2}$ and
+$P(\alpha)=\sum_n\zeta^{-|n|}e^{in\alpha}$. Then $P(\alpha)=S/(w-c-2b\cos\alpha)$, so $h_+=P(q)/S^2$ and
+$h_-=P(q+\pi)/S^2$. The average $\av{e^{ij\varphi}\Delta}$ is $S^{-2}$ times the sum of
+$\zeta^{-|n|-|n'|}e^{i(n'-n)q}$ over $n+n'=-j$. For $j=0$ the powers are $\zeta^{-|2n|}$: these are the even terms of
+$P(q)$, and their sum is $(P(q)+P(q+\pi))/2$. For $j=\pm1$ the powers are $\zeta^{-|2n\pm1|}$, the odd terms, with sum
+$(P(q)-P(q+\pi))/2$. For $j=\pm2$ they are $\zeta^{-2|n\pm1|}$ except for $n=\mp1$, where the power is $\zeta^{-2}$
+in place of $1$. So $\av{e^{\pm2i\varphi}\Delta}=\av\Delta-(1-\zeta^{-2})/S^2$, and
+$\av{\cos^2\varphi\,\Delta}=\av\Delta-(1-\zeta^{-2})/(2S^2)$. Finally $(1-\zeta^{-2})/S^2=1/(b\zeta S)$, and
+$s=b\,\av{f(c+2b\cos\theta)\cos\theta}=b/(\zeta S)$.
+\end{proof}
+
+The factors $h_\pm$ are those of the equilibrium density, and this is the reason for the theorem. The first factor in
+\eqref{eq:chaindensity} adds $\beta Ns/b^2$, with $s=1-n/N$, to the second derivative of minus the logarithm of the
+density in $b_n$. So near site $n$, at wave number $2q$, the precision of the chain is $\frac{\beta N}2$ times the form
+on the right of \cref{lem:variation}: it is diagonal in $\alpha+g$ and $\alpha-g$.
+
+\subsection{The chain}
+
+\begin{lemma}\label{lem:chain}
+Fix $\eps>0$ and consider sites $n\le(1-\eps)N$.
+\begin{enumerate}
+\item The logarithm of \eqref{eq:chaindensity} is concave, with second derivative at most
+$-\frac{\beta cN}2\sum(da_n^2+2\,db_n^2)$.
+\item ${\rm Cov}$ of two entries at distance $d$ is at most $\frac CNe^{-\delta d}$. Conditioning on the entries on one
+side of a site $m$ changes the mean of an entry on the other side, at distance $d$ from $m$, by at most $Ce^{-\delta d}$
+times the deviation from their means of the entries next to $m$.
+\item For $n\ge C\log N$, $\E a_n=a(n/N)+g_1(n/N)/N+o(1/N)$ and $\E b_n=b(n/N)+g_2(n/N)/N+o(1/N)$ with continuous
+functions $g_1$, $g_2$.
+\item Let $I$ be a block of $\ell$ sites near $uN$ with $\log N\ll\ell\ll N$, let $E=a(u)-2b(u)\cos q$ with
+$q\in(0,\pi)$, $q\ne\pi/2$, and put $h=h_{1-u}(E)$. For $n$ in $I$ define $q_n$ by $a(n/N)-2b(n/N)\cos q_n=E$, take
+$\Phi_n$ with $\Phi_n-\Phi_{n-1}=2q_n$, and let $Z=\sum_{n\in I}e^{i\Phi_n}\big((a_n-\E a_n)-2e^{iq_n}(b_n-\E b_n)\big)$.
+Given the entries after $I$, up to an event of exponentially small probability,
+\[
+\E|Z|^2=\frac{4\ell}{\beta Nh}(1+o(1)),\qquad\E Z^2=o(\ell/N),\qquad\E Z=O(N^{-1/2}\log N).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By the formula for $\delta^2{\rm tr}\,V(J)$ above and $f^{[1]}\ge c$, this second variation is at least
+$c\,{\rm tr}\,\delta J^2$. The exponents $\beta(N-1-n)-1$ in \eqref{eq:chaindensity} are not negative. So the law is
+uniformly log-concave, and every $1$-Lipschitz function of the entries has Gaussian tails with variance proxy
+$2/(\beta cN)$ \cite{BL,Ledoux}. The density of the eigenvalues is uniformly log-concave too, so $\|J\|$ is bounded up
+to an exponentially small probability, and $|a_n|,b_n\le\|J\|$. We restrict the law to such a convex set.
+
+(2) Let $H$ be the Hessian of minus the logarithm of the density. It couples only sites closer than the degree of $V$,
+its couplings are $O(N)$, and $H\ge\beta cN/2$. By the representation of Helffer and Sj\"ostrand \cite{HS},
+${\rm Cov}(f,g)=\E\,\nabla f\cdot(L+H)^{-1}\nabla g$ with an operator $L\ge0$ which acts on each component separately.
+Conjugation by $e^{\pm\delta n}$ keeps $L+H$ positive for small $\delta$ \cite{CT}, so $(L+H)^{-1}$ decays
+exponentially and has norm $O(1/N)$. The effect of the entries on one side of $m$ is found by differentiating the
+conditional mean in them, which gives a covariance of the same kind.
+
+(3) Let $\Phi$ be minus the logarithm of \eqref{eq:chaindensity}, $x$ the vector of the entries and $\bar x=\E x$.
+Integrating by parts, $\E\,\partial_j\Phi=0$. Expanding at $\bar x$,
+$\partial_j\Phi(\bar x)+\frac12\sum_{kl}\partial^3_{jkl}\Phi(\bar x)\,{\rm Cov}_{kl}=O(N^{-1/2})$, and the sum is
+$O(1)$. At the profile $x^*$, with $a_n=a(n/N)$ and $b_n=b((n+\frac12)/N)$, the gradient is $O(1)$ too: for constant
+entries its terms of order $N$ cancel by the two equations for $c_s$ and $b_s$, and the terms of first order in the
+slopes cancel by reflection. So $\nabla\Phi(\bar x)-\nabla\Phi(x^*)=O(1)$, and since the mean of the Hessian along the
+segment is at least $\beta cN/2$ and couples nearby sites only, $\bar x-x^*=O(1/N)$. All terms of order one are local
+and converge to continuous functions of $n/N$, which gives $g_1$ and $g_2$.
+
+(4) Integrating by parts again, $\E[(x_i-\bar x_i)\,\partial_j\Phi]=1_{i=j}$. Expanding $\partial_j\Phi$ at $\bar x$
+gives $\sum_k{\rm Cov}(x_i,x_k)H_{kj}(\bar x)=1_{i=j}+O(N^{-1/2})$. So to leading order $N\,{\rm Cov}$ is locally the
+inverse of $H/N$ at the constant chain with $c=a(u)$, $b=b(u)$. Apply \cref{lem:variation} with $-q$ in place of $q$,
+which is the wave number dual to the sum $Z$. In its variables the sum involves $\alpha-g$ only, and the form is
+diagonal in $\alpha+g$ and $\alpha-g$, with the weight $h_-=h_{1-u}(E)$ on the latter. By (2) the covariances decay
+exponentially, so only pairs of sites $n$, $m$ close to each other count, and for them
+$\Phi_n-\Phi_m=2q(n-m)+o(1)$ and $q_n=q+o(1)$. Hence $\E|Z|^2=4\ell/(\beta Nh)$ to leading order. In $\E Z^2$ there
+remain the factors $e^{i(\Phi_n+\Phi_m)}$, which turn by about $4q$ per site and average out since $q\ne\pi/2$. Again
+by (2), conditioning changes only the sites near the end of $I$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:universal}}{the theorem}}
+
+We follow \cref{sec:gauss}. Fix $E$ in the support of $\rho$, different from $a(0)$ if the function $a$ is
+constant; then $E=a(u)$ for finitely many $u\le1-\eps$ only, and these carry no weight below. For $k<x_EN$ put
+$A=a(k/N)$, $B=b(k/N)$, $\cos q=-(E-A)/2B$ and $v=\sqrt{4B^2-(E-A)^2}$, and let
+\phantomsection\label{nt:ratio}$r_k=(Bm_k-e^{iq})/(Bm_k-e^{-iq})$. The formula for $p_k$ is that of \cref{sec:gauss}, and one step of the recursion
+is again $r_k=e^{i\vartheta_k}M_{c_k}(e^{2iq}r_{k+1})$. To first order $c_k$ is a unimodular number times
+$\big((a_k-\E a_k)-2e^{iq}(b_k-\E b_k)\big)/v$. The slow change of $A$, $B$ and of the means has no component at wave
+number $2q$, by \cref{lem:chain}(3), so in the limit it turns $r_k$ without changing its modulus. The noise is no
+longer independent from site to site, but it is mixing. The recursion runs from the far end of the chain to site $0$,
+and the limit of such a recursion is given by the moments of its blocks given the entries beyond them
+\cite[Chapter~7]{EK}; see also \cite{PK}. Take blocks of length $\ell=N^{3/4}$. By \cref{lem:chain}(4) the conditional
+variance of the sum of the $c_k$ over a block is
+\[
+\frac{4\ell}{\beta Nhv^2},\qquad h=h_{1-k/N}(E).
+\]
+The conditional means are too small to add up, since $N^{-1/2}\log N$ times the number $N^{1/4}$ of blocks tends to
+$0$. Of the terms of second order with two different sites, the symmetric part is contained in this variance, and the
+antisymmetric part, a commutator, turns the disc after averaging over the phase.
+
+Take $y=F_E(k/N)$ and $\tau=\log(1-y)$. Since $\partial_s\varrho_s=1/(\pi v)$ and $\varrho_{1-k/N}(E)=hv/2\pi$, one
+step has length $2/(Nhv^2)$ in $\tau$. Therefore the variance per unit of $\tau$ is exactly $\kappa=2/\beta$. The loss,
+with $2\eta=\lambda_0/N$ as in \cref{sec:gauss}, is $4\eta/v$ per step, that is $2\eta Nhv=2\pi\lambda_0\,\varrho_{1-k/N}(E)$ per unit of $\tau$, which is
+$\mu=\lambda(1-y)$ with $\lambda=2\pi\rho(E)\lambda_0$. So $R_k$ converges to the same diffusion, and the weights
+$p_k$ add up to $\mu(\frac12+Q)\,|d\tau|$ as before. Here the rotation of the noise is the accumulated angle $\Phi_k$
+of \cref{lem:chain}(4), which on a block of length $N^{3/4}$ is far from $2qk$. The end of the chain is removed by \cref{lem:forget}.
+
+\emph{The first sites.} Fix $L$. The first $L$ entries of $J$ converge to the recurrence coefficients of $\rho$,
+because the moments of the spectral measure of the start state converge to those of $\rho$. So $m_0$ is, up to
+$o(1)$, the image of $r_L$ under the M\"obius map given by these entries. That map is analytic in the disc, and the
+phase of $r_L$ becomes uniform and independent of its modulus, as in \cref{sec:gauss}. By the mean value property the
+average of $\Im m_0/\pi$ over the phase is its value at $r_L=0$. This is the spectral density $\rho_L$ of the chain
+with these $L$ entries followed by the constant chain with $a=a(0)$ and $b=b(0)$. So the lower bound of \cref{sec:gauss} holds with
+$\rho_L$ in place of $\rho$. As $L\to\infty$ the measures $\rho_L\,dE$ have the moments of $\rho\,dE$ up to any given
+order, so they converge to it weakly, and that is enough since the other factor is continuous in $E$. The conclusion
+is as in \cref{sec:gauss}. Single matrices are treated as in \cref{sec:typical}, with two changes. The two energies must
+satisfy $E'\ne E$ and $E+E'\ne2a(u)$, which fails only on a set of measure zero; and the bound on $|\frac d{dt}K|$ is
+$2\max_nb_n$, which tends to $2\max_ub(u)$ in probability. \qed
+
+\subsection{Checks}
+
+\Cref{lem:variation} was checked by second differences of ${\rm tr}\,V$ for random polynomials of degrees $3$, $4$
+and $6$ at $24$ random points: the two sides agree to $2\cdot10^{-6}$. We also sampled \eqref{eq:chaindensity} with a
+Metropolis algorithm for $\beta=2$, for $V=x^2/2+x^4$ and for the lopsided potential $V=x^2/2+\frac23x^3+\frac12x^4$,
+which has $V''\ge\frac13$. With $N=400$ the variances in \cref{lem:chain}(4), over blocks of $40$ sites, divided by
+the predicted values lie between $0.96$ and $1.04$ for the lopsided potential, at two places and two wave numbers, where
+$h(E)$ differs from its value at the mirror energy by up to $20$ per cent. The mean position, computed from the
+equilibrium measure and the law of $Y_\lambda$, compares as follows with the matrices. The law is not sampled: it
+comes from the forward and backward equations of \eqref{eq:theta}, and the digits shown do not change when the
+grid is refined.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$\lambda_0$ & $V$ & $\lim\E X_N/N$ & $N=200$ & $N=400$ & $N=800$\\
+\midrule
+1 & $x^2/2$ & $0.3715$ & $0.3671$ & $0.3696$ & $0.3693\pm0.0012$\\
+1 & $x^2/2+x^4$ & $0.3203$ & $0.3162$ & $0.3176$ & $0.3196\pm0.0006$\\
+1 & lopsided & $0.3368$ & $0.3317$ & $0.3343$ & $0.3355\pm0.0007$\\
+4 & $x^2/2$ & $0.2446$ & $0.2402$ & $0.2422$ & $0.2436\pm0.0007$\\
+4 & $x^2/2+x^4$ & $0.1563$ & $0.1526$ & $0.1542$ & $0.1543\pm0.0005$\\
+4 & lopsided & $0.1805$ & $0.1760$ & $0.1782$ & $0.1794\pm0.0003$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The potential changes the value by as much as $0.09$, and the formula follows it (\cref{fig:universal} shows the
+two even ones).
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f19.pdf}
+\caption{The mean position at an exponential time against $1/N$, for the Gaussian potential ($g=0$) and a quartic one
+($g=4$). Dashed: \cref{thm:universal}.}
+\label{fig:universal}
+\end{figure}
+
+The matrix model which Saad, Shenker and Stanford found to be dual to JT gravity is a double scaled ensemble with
+density of states $\rho_0(E)\propto\sinh(2\pi\sqrt E)$ \cite{SSS}. If \cref{thm:universal} survives that limit, time
+at energy $E$ enters the complexity through $t/(2\pi\rho(E))$, with the same diffusion. We have not studied this
+limit, and the theorem does not cover it.

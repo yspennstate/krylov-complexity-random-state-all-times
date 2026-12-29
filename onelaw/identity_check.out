@@ -1,0 +1,6 @@
+Jacobi  N=2   eta=0.30  max |difference| 1.11e-16   sum of left 1.000000000000   sum of p prod in [1.000000000000, 1.000000000000]
+Jacobi  N=7   eta=0.20  max |difference| 1.11e-16   sum of left 1.000000000000   sum of p prod in [1.000000000000, 1.000000000000]
+Jacobi  N=30  eta=0.10  max |difference| 5.00e-16   sum of left 1.000000000000   sum of p prod in [1.000000000000, 1.000000000000]
+unitary N=2   x=0.80    max |difference| 6.66e-16   sum of left 1.000000000000   sum of p prod in [1.000000000000, 1.000000000000]
+unitary N=7   x=0.90    max |difference| 5.00e-16   sum of left 1.000000000000   sum of p prod in [1.000000000000, 1.000000000000]
+unitary N=30  x=0.95    max |difference| 9.99e-16   sum of left 1.000000000000   sum of p prod in [1.000000000000, 1.000000000000]

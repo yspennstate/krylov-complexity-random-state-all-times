@@ -1,0 +1,5 @@
+beta 2, 49 values of lambda from 0.01 to 30
+  largest increase of P(Y > y) between neighbours 0.0e+00, of E Y -4.3e-05
+  E Y from 0.37619 down to 0.06217
+beta 1: largest increase of P(Y > y) 0.0e+00; E Y at lambda [0.05, 0.3, 1.0, 2.0, 4.0, 10.0, 30.0]: 0.30300 0.30021 0.28568 0.26109 0.21670 0.13657 0.05844
+beta 4: largest increase of P(Y > y) 0.0e+00; E Y at lambda [0.05, 0.3, 1.0, 2.0, 4.0, 10.0, 30.0]: 0.42887 0.42765 0.41608 0.38596 0.31425 0.17483 0.06431

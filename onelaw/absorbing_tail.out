@@ -1,0 +1,9 @@
+(1) 2000 random chains: largest relative error 3.3e-12, largest |w| 0.999975
+(2) f = |sin(N E / 3)|  eps= 1.000: smoothed int f d sigma 0.6258  smoothed int f d sigma_eta 0.6260  masses 1.0000 1.0000
+(2) f = |sin(N E / 3)|  eps= 0.100: smoothed int f d sigma 0.6258  smoothed int f d sigma_eta 0.6258  masses 1.0000 1.0000
+(2) f = |sin(N E / 3)|  eps= 0.010: smoothed int f d sigma 0.6258  smoothed int f d sigma_eta 0.6258  masses 1.0000 1.0000
+(2) f = |sin(N E / 3)|  eps= 0.001: smoothed int f d sigma 0.6258  smoothed int f d sigma_eta 0.6258  masses 1.0000 1.0000
+(2) f = cos(N E)^2      eps= 1.000: smoothed int f d sigma 0.4842  smoothed int f d sigma_eta 0.4888  masses 1.0000 1.0000
+(2) f = cos(N E)^2      eps= 0.100: smoothed int f d sigma 0.4842  smoothed int f d sigma_eta 0.4849  masses 1.0000 1.0000
+(2) f = cos(N E)^2      eps= 0.010: smoothed int f d sigma 0.4842  smoothed int f d sigma_eta 0.4843  masses 1.0000 1.0000
+(2) f = cos(N E)^2      eps= 0.001: smoothed int f d sigma 0.4842  smoothed int f d sigma_eta 0.4842  masses 1.0000 1.0000

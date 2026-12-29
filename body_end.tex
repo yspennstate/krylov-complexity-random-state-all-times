@@ -1,0 +1,227 @@
+\section{Experiments and other chains}
+
+\paragraph{Waveguide arrays.} An array of coupled single mode waveguides obeys $i\,d\psi/dz=H\psi$ with $H$ a Jacobi
+matrix fixed by the guide indices and spacings \cite{CLS,Perez}; light entering the first guide follows the Krylov
+chain with distance $z$ in the role of time. If every guide loses power at the same rate $2\eta$, the total power
+absorbed or scattered out of guide $n$ is $2\eta\int_0^\infty|\psi_n(z)|^2dz$, which is $\PP(X=n)$. So a single
+image of the scattered light, integrated along each guide, measures the law of \cref{thm:jacobi} without any time
+resolution (\cref{fig:guides}). An array designed with the couplings $b_n^2=1-n/N$ and random detunings of variance
+$4/(\beta N)$ would display the laws of \cref{sec:gauss} energy by energy: with couplings which are not random the
+detunings must carry the whole noise, twice the variance of $a_n$ in the ensemble.
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f14.pdf}
+\caption{One disordered array of $24$ guides. Bars: power absorbed in each guide, from propagating the beam. Points:
+the walk of \cref{thm:jacobi}.}
+\label{fig:guides}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f17.pdf}
+\caption{The identity as conservation of current: at each site a fraction $p_k$ of what arrives is lost.}
+\end{figure}
+
+\paragraph{Chains without noise.} The remark of \cref{sec:identity} applies to any slowly varying chain. For the
+chain $b_n^2=(1-q^{n+1})/(1-q)$ of double scaled SYK type \cite{RSSS}, the energy average of the classical motion with
+speed $\sqrt{4b_n^2-E^2}$ follows $K(t)$ closely (\cref{fig:classical}). This observation is numerical.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{figs/f15.pdf}
+\caption{$q=0.9$: the Schr\"odinger equation and the energy average of classical motion.}
+\label{fig:classical}
+\end{figure}
+
+\section*{Open problems}
+\begin{enumerate}
+\item The maximally entangled state. Its coefficients are not independent, so the reflection coefficient is not
+a Markov chain and \cref{sec:limit} does not start. What replaces the diffusion? For this state \cref{thm:tfd} gives
+a peak only for $\beta\ge4.83$; prove it for $\beta=1,2,4$.
+\item Universality beyond \cref{thm:universal}: potentials which are not convex, spectra with several intervals,
+Wigner matrices, and the double scaled limit.
+\item Fluctuations. By \cref{thm:typical} $K(N\tau)/N$ concentrates. \Cref{fig:typical} suggests fluctuations of
+order $N^{-1/2}$. Are they Gaussian, and what is their covariance in $\tau$?
+\item Correlated times. The identity gives $|c_t(n)|^2$ through the diagonal $z=\bar z'$. Two-time quantities need two
+energies and the coupled diffusions of the Brownian carousel.
+\item Other starting points. For the Wishart ensembles and for the edge of the spectrum the same method should work
+with other profiles $F_E$.
+\item The peak. \Cref{thm:rise} gives a rise for every Hamiltonian ensemble treated here, but not its height, and not
+that there is a single maximum followed by a descent. For unitaries, prove $c_\beta^2>\int v_1v_2\,d\pi$
+(\cref{cor:area}) for $0.3\le\beta<\frac23$, and decide whether $g_\beta$ rises above $c_\beta$ for smaller $\beta$.
+\item Is $g_\beta$ analytic in $\tau$ except at integers? The series suggests singularities off the positive axis, and
+we found no short linear relation with polynomial coefficients among its Taylor coefficients.
+\end{enumerate}
+
+\section*{Code and data availability}
+The programs which produce every number and figure are at
+\begin{center}
+\url{https://github.com/yspennstate/krylov-complexity-random-state-all-times}
+\end{center}
+Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large\section*{Declaration of generative AI and AI-assisted technologies}\par\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet
+5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain
+framework~\cite{BrainFramework} under the author's direction, derived the statements and proofs, wrote the programs
+and wrote the text. Another agent running Claude Sonnet 5.6 checked the proofs. The paper builds on the notion of
+spread complexity and the peak found numerically by Balasubramanian, Caputa, Mag\'an and Wu~\cite{BCMW}. The proofs
+rest on the matrix models of Dumitriu and Edelman~\cite{DE} and of Killip and Nenciu~\cite{KN}, and on the theory of
+orthogonal polynomials on the unit circle as presented by Simon~\cite{Simon}. For other potentials the tridiagonal
+model has the log-concave density which Krishnapur, Rider and Vir\'ag~\cite{KRV} exploited. The limiting Lanczos
+coefficients are those of Balasubramanian, Mag\'an and Wu~\cite{BMWu}, and the equilibrium measures those of Buyarov
+and Rakhmanov~\cite{BR}. The estimates use the inequality of Brascamp and Lieb~\cite{BL} and the covariance formula of
+Helffer and Sj\"ostrand~\cite{HS}. The long time average used here is that of Medina-Guerra, Gornyi and Gefen~\cite{MGG}. The
+convergence theorems for Markov chains are those of~\cite{EK,YW}. Those results are theirs. The author set the research
+direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{PCASA} D.~E.~Parker, X.~Cao, A.~Avdoshkin, T.~Scaffidi and E.~Altman, A universal operator growth hypothesis,
+\emph{Phys. Rev. X} \textbf{9} (2019), 041017. \href{https://arxiv.org/abs/1812.08657}{arXiv:1812.08657}.
+\bibitem{BCMW} V.~Balasubramanian, P.~Caputa, J.~M.~Magan and Q.~Wu, Quantum chaos and the complexity of spread of
+states, \emph{Phys. Rev. D} \textbf{106} (2022), 046007. \href{https://arxiv.org/abs/2202.06957}{arXiv:2202.06957}.
+\bibitem{RSSS} E.~Rabinovici, A.~S\'anchez-Garrido, R.~Shir and J.~Sonner, A bulk manifestation of Krylov complexity,
+\emph{JHEP} \textbf{2023}, 213. \href{https://arxiv.org/abs/2305.04355}{arXiv:2305.04355}.
+\bibitem{Susskind} L.~Susskind, Computational complexity and black hole horizons, \emph{Fortschr. Phys.}
+\textbf{64} (2016), 24. \href{https://arxiv.org/abs/1402.5674}{arXiv:1402.5674}.
+\bibitem{EJX} J.~Erdmenger, S.-K.~Jian and Z.-Y.~Xian, Universal chaotic dynamics from Krylov space, \emph{JHEP}
+\textbf{2023}, 176. \href{https://arxiv.org/abs/2303.12151}{arXiv:2303.12151}.
+\bibitem{BDM} P.~Basu, S.~Das and B.~Madlala, Analytic spread complexity from level statistics: from chaos to
+integrability, preprint (2026). \href{https://arxiv.org/abs/2608.07412}{arXiv:2608.07412}.
+\bibitem{DE} I.~Dumitriu and A.~Edelman, Matrix models for beta ensembles, \emph{J. Math. Phys.} \textbf{43} (2002),
+5830. \href{https://arxiv.org/abs/math-ph/0206043}{arXiv:math-ph/0206043}.
+\bibitem{KN} R.~Killip and I.~Nenciu, Matrix models for circular ensembles, \emph{Int. Math. Res. Not.} \textbf{2004},
+2665. \href{https://arxiv.org/abs/math/0410034}{arXiv:math/0410034}.
+\bibitem{Simon} B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle}, AMS Colloquium Publications 54, 2005.
+\bibitem{EK} S.~N.~Ethier and T.~G.~Kurtz, \emph{Markov Processes: Characterization and Convergence}, Wiley, 1986.
+\bibitem{YW} T.~Yamada and S.~Watanabe, On the uniqueness of solutions of stochastic differential equations,
+\emph{J. Math. Kyoto Univ.} \textbf{11} (1971), 155.
+\bibitem{VV1} B.~Valk\'o and B.~Vir\'ag, Continuum limits of random matrices and the Brownian carousel,
+\emph{Invent. Math.} \textbf{177} (2009), 463. \href{https://arxiv.org/abs/0712.2000}{arXiv:0712.2000}.
+\bibitem{VV2} B.~Valk\'o and B.~Vir\'ag, The $\mathrm{Sine}_\beta$ operator, \emph{Invent. Math.} \textbf{209} (2017),
+275. \href{https://arxiv.org/abs/1604.04381}{arXiv:1604.04381}.
+\bibitem{VVC} B.~Valk\'o and B.~Vir\'ag, Operator limit of the circular beta ensemble, \emph{Ann. Probab.} \textbf{48}
+(2020), 1286. \href{https://arxiv.org/abs/1710.06988}{arXiv:1710.06988}.
+\bibitem{KVV} E.~Kritchevski, B.~Valk\'o and B.~Vir\'ag, The scaling limit of the critical one-dimensional random
+Schr\"odinger operator, \emph{Comm. Math. Phys.} \textbf{314} (2012), 775.
+\href{https://arxiv.org/abs/1107.3058}{arXiv:1107.3058}.
+\bibitem{CLS} D.~N.~Christodoulides, F.~Lederer and Y.~Silberberg, Discretizing light behaviour in linear and
+nonlinear waveguide lattices, \emph{Nature} \textbf{424} (2003), 817.
+\bibitem{Perez} A.~Perez-Leija, R.~Keil, A.~Kay, H.~Moya-Cessa, S.~Nolte, L.-C.~Kwek, B.~M.~Rodr\'iguez-Lara,
+A.~Szameit and D.~N.~Christodoulides, Coherent quantum transport in photonic lattices, \emph{Phys. Rev. A}
+\textbf{87} (2013), 012309.
+\bibitem{KRV} M.~Krishnapur, B.~Rider and B.~Vir\'ag, Universality of the stochastic Airy operator,
+\emph{Comm. Pure Appl. Math.} \textbf{69} (2016), 145--199. \href{https://arxiv.org/abs/1306.4832}{arXiv:1306.4832}.
+\bibitem{SSS} P.~Saad, S.~H.~Shenker and D.~Stanford, JT gravity as a matrix integral, preprint (2019).
+\href{https://arxiv.org/abs/1903.11115}{arXiv:1903.11115}.
+\bibitem{AW} M.~Aizenman and S.~Warzel, Resonant delocalization for random Schr\"odinger operators on tree graphs,
+\emph{J. Eur. Math. Soc.} \textbf{15} (2013), 1167--1222.
+\bibitem{Deift} P.~Deift, \emph{Orthogonal polynomials and random matrices: a Riemann--Hilbert approach},
+Courant Lecture Notes 3, Amer. Math. Soc., Providence, 2000.
+\bibitem{SaffTotik} E.~B.~Saff and V.~Totik, \emph{Logarithmic potentials with external fields}, 2nd ed., Springer, 2024.
+\bibitem{BR} V.~S.~Buyarov and E.~A.~Rakhmanov, Families of equilibrium measures in an external field on the real
+axis, \emph{Sb. Math.} \textbf{190} (1999), 791--802.
+\bibitem{BMWu} V.~Balasubramanian, J.~M.~Magan and Q.~Wu, Tridiagonalizing random matrices, \emph{Phys. Rev. D}
+\textbf{107} (2023), 126001. \href{https://arxiv.org/abs/2208.08452}{arXiv:2208.08452}.
+\bibitem{Bhatia} R.~Bhatia, \emph{Matrix analysis}, Graduate Texts in Mathematics 169, Springer, New York, 1997.
+\bibitem{BL} H.~J.~Brascamp and E.~H.~Lieb, On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems,
+\emph{J. Funct. Anal.} \textbf{22} (1976), 366--389.
+\bibitem{Ledoux} M.~Ledoux, \emph{The concentration of measure phenomenon}, Math. Surveys Monogr. 89,
+Amer. Math. Soc., Providence, 2001.
+\bibitem{HS} B.~Helffer and J.~Sj\"ostrand, On the correlation for Kac-like models in the convex case,
+\emph{J. Stat. Phys.} \textbf{74} (1994), 349--409.
+\bibitem{CT} J.~M.~Combes and L.~Thomas, Asymptotic behaviour of eigenfunctions for multiparticle Schr\"odinger
+operators, \emph{Comm. Math. Phys.} \textbf{34} (1973), 251--270.
+\bibitem{PK} G.~C.~Papanicolaou and W.~Kohler, Asymptotic theory of mixing stochastic ordinary differential
+equations, \emph{Comm. Pure Appl. Math.} \textbf{27} (1974), 641--668.
+\bibitem{GW} D. J. Gross and E. Witten, Possible third order phase transition in the large $N$ lattice gauge theory, Phys. Rev. D 21 (1980), 446--453.
+
+\bibitem{Wadia} S. R. Wadia, $N=\infty$ phase transition in a class of exactly soluble model lattice gauge theories, Phys. Lett. B 93 (1980), 403--410.
+
+\bibitem{Holley} R. Holley, Remarks on the FKG inequalities, Comm. Math. Phys. 36 (1974), 227--231.
+
+\bibitem{KT} N. Kolganov and D. A. Trunin, Streamlined Krylov construction and classification of ergodic Floquet systems, Phys. Rev. E 111 (2025), L052202; arXiv:2412.19797.
+
+\bibitem{YM} H.-C. Yeh and A. Mitra, Floquet operator dynamics and orthogonal polynomials on the unit circle, Phys. Rev. B 113 (2026) 024308; arXiv:2506.20611.
+
+\bibitem{CGMV} M. J. Cantero, F. A. Gr\"unbaum, L. Moral and L. Vel\'azquez, Matrix valued Szeg\H o polynomials and quantum random walks, Comm. Pure Appl. Math. 63 (2010), 464--507.
+
+\bibitem{GNR} F. Gamboa, J. Nagel and A. Rouault, Sum rules via large deviations, J. Funct. Anal. 270 (2016), 509--559.
+
+\bibitem{LLJP} L.~Leviandier, M.~Lombardi, R.~Jost and J.~P.~Pique, Fourier transform: a tool to measure
+statistical level properties in very complex spectra, \emph{Phys. Rev. Lett.} \textbf{56} (1986), 2449--2452.
+\href{https://doi.org/10.1103/PhysRevLett.56.2449}{doi:10.1103/PhysRevLett.56.2449}.
+\bibitem{MGG} E.~Medina-Guerra, I.~V.~Gornyi and Y.~Gefen, What a chaotic Floquet system remembers: universal Krylov
+spread and an endpoint transition, arXiv:2611.37895 (2026).
+
+\bibitem{Nandy3} P.~Nandy, Analytic spread complexity in three-level systems and the spacing-ratio distribution,
+arXiv:2611.17417 (2026).
+
+\bibitem{ForresterWarnaar} P.~J.~Forrester and S.~O.~Warnaar, The importance of the Selberg integral,
+\emph{Bull. Amer. Math. Soc.} \textbf{45} (2008), 489--534.
+
+\bibitem{Berezinskii} V.~L.~Berezinskii, Kinetics of a quantum particle in a one-dimensional random potential,
+\emph{Sov. Phys. JETP} \textbf{38} (1974), 620--627.
+\bibitem{PDC} T.~Prat, D.~Delande and N.~Cherroret, Quantum boomeranglike effect of wave packets in random media,
+\emph{Phys. Rev. A} \textbf{99} (2019), 023629.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Table of notation}
+{\small\renewcommand{\arraystretch}{1.25}\linespread{1.18}\selectfont
+\begin{longtable}{p{0.19\linewidth}p{0.49\linewidth}p{0.15\linewidth}p{0.06\linewidth}}
+symbol & meaning & defined in & page\\ \hline
+\endhead
+$N$ & dimension & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:krylov]{\pageref*{nt:krylov}}\\
+$K(t)$, $K(n)$ & Krylov complexity: mean site on the chain & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:krylov]{\pageref*{nt:krylov}}\\
+$a_n$, $b_n$ & diagonal and hoppings of the Krylov chain & \hyperref[sec:identity]{Section~\ref*{sec:identity}} & \hyperref[nt:jac]{\pageref*{nt:jac}}\\
+$c_t(n)$ & amplitude on site $n$ & \hyperref[sec:identity]{Section~\ref*{sec:identity}} & \hyperref[nt:jac]{\pageref*{nt:jac}}\\
+$m_k$, $G_n$ & Green function of the stripped chain; from site $0$ to $n$ & \hyperref[sec:identity]{Section~\ref*{sec:identity}} & \hyperref[nt:green]{\pageref*{nt:green}}\\
+$\eta$, $X$, $p_k$ & half the rate of the exponential time; position then; stopping probability & \hyperref[sec:identity]{Section~\ref*{sec:identity}} & \hyperref[nt:green]{\pageref*{nt:green}}\\
+$\alpha_k$, $f_k$, $h_k$ & Verblunsky coefficients, Schur functions, $zf_k$ & \hyperref[sec:identity]{Section~\ref*{sec:identity}} & \hyperref[nt:verb]{\pageref*{nt:verb}}\\
+$\beta$, $\kappa$ & ensemble index; $2/\beta$ & \hyperref[sec:limit]{Section~\ref*{sec:limit}} & \hyperref[nt:beta]{\pageref*{nt:beta}}\\
+$R_k$, $Q$, $\theta$ & squared reflection; its odds $R/(1-R)$; $2\,{\rm arsinh}\sqrt Q$ & \hyperref[sec:limit]{Section~\ref*{sec:limit}} & \hyperref[nt:refl]{\pageref*{nt:refl}}\\
+$\lambda$, $\mu$, $Y_\lambda$ & scaled rate; running rate $\lambda(1-y)$; scaled position & \hyperref[sec:limit]{Section~\ref*{sec:limit}} & \hyperref[nt:scaled]{\pageref*{nt:scaled}}\\
+$E$, $\rho$, $x_E$, $F_E$ & energy; density of states; turning point; share of states & \hyperref[sec:gauss]{Section~\ref*{sec:gauss}} & \hyperref[nt:energy]{\pageref*{nt:energy}}\\
+$V$, $\varrho_s$, $c_s$, $b_s$ & potential; equilibrium measure of mass $s$; centre and quarter width of its support & \hyperref[sec:universal]{Section~\ref*{sec:universal}} & \hyperref[nt:pot]{\pageref*{nt:pot}}\\
+$t$, $y_\theta$ & coupling of the Gross--Witten--Wadia model; end of the angle's range & \hyperref[sec:gww]{Section~\ref*{sec:gww}} & \hyperref[nt:gww]{\pageref*{nt:gww}}\\
+$g_\beta$, $h_\beta$, $g_{\rm H}$ & limit curves & \hyperref[sec:curves]{Section~\ref*{sec:curves}} & \hyperref[nt:curves]{\pageref*{nt:curves}}\\
+$c_\beta$, $\bar g(r)$ & long time average of $g_\beta$; its Laplace average at rate $r$ & \hyperref[sec:peak]{Section~\ref*{sec:peak}} & \hyperref[nt:avg]{\pageref*{nt:avg}}\\
+$\gamma_\beta$ & maximum of $x(1-x)^{2/\beta}$ over $0\le x\le1$ & \hyperref[sec:cold]{Section~\ref*{sec:cold}} & \hyperref[nt:front]{\pageref*{nt:front}}\\
+$D$, $h_n$ & normalised discriminant of the eigenvalues; squared distance of $U^n\psi$ from the earlier states & \hyperref[sec:curves]{Section~\ref*{sec:curves}} & \hyperref[nt:disc]{\pageref*{nt:disc}}\\
+$\mathcal L$, $\mathcal M$ & generators of the two parts of the diffusion of $\mu Q_\mu$ & \hyperref[sec:area]{Section~\ref*{sec:area}} & \hyperref[nt:area]{\pageref*{nt:area}}\\
+$v_k$ & resolvent of $\mathcal L$ applied to one, $(k+x-\mathcal L)^{-1}1$ & \hyperref[sec:area]{Section~\ref*{sec:area}} & \hyperref[nt:area]{\pageref*{nt:area}}\\
+$g_{\rm two}$ & limit of $\E Z_N(\tau N)/N$, position in the two sided basis & \hyperref[sec:area]{Section~\ref*{sec:area}} & \hyperref[nt:two]{\pageref*{nt:two}}\\
+$\mathcal D$ & the operator with $\mathcal Dh=\kappa x^2h'+x(1+2\kappa-x)h$ & \hyperref[sec:area]{Section~\ref*{sec:area}} & \hyperref[nt:trial]{\pageref*{nt:trial}}\\
+$\Psi$, $\Phi$ & lower bound for $\int v_2\,d\pi$, upper bound for $\int v_1\,d\pi$ & \hyperref[sec:area]{Section~\ref*{sec:area}} & \hyperref[nt:trial]{\pageref*{nt:trial}}\\
+$\mathcal G$ & limit of $2g_\beta(\beta s/2)/\beta$ as $\beta\to0$; with index H, of $2g_{\rm H}(\beta s/2)/\beta$ & \hyperref[sec:hot]{Section~\ref*{sec:hot}} & \hyperref[nt:hot]{\pageref*{nt:hot}}\\
+$\Theta_k$ & two mode gate of the circuit on modes $k,k+1$ & \hyperref[sec:experiment]{Section~\ref*{sec:experiment}} & \hyperref[nt:gate]{\pageref*{nt:gate}}\\
+$S_N$, $\varepsilon_\beta$ & the sum in \cref{thm:tfd}; $\psi(1+\beta/2)-\log(\beta/2)$ & \hyperref[sec:curves]{Section~\ref*{sec:curves}} & \hyperref[nt:tfd]{\pageref*{nt:tfd}}\\
+$X_N$ & position on the chain at a geometric or exponential time, in dimension $N$ & \S\hyperref[sec:limit]{\ref*{sec:limit}}\quad \hyperref[sec:gauss]{\ref*{sec:gauss}}\quad \hyperref[sec:universal]{\ref*{sec:universal}}\quad \hyperref[sec:gww]{\ref*{sec:gww}} & \hyperref[nt:scaled]{\pageref*{nt:scaled}}\\
+$Y_\mu$, $X_\mu$ & the variable $Y$ at rate $\mu$; $\mu Q_\mu$ & \hyperref[sec:area]{Section~\ref*{sec:area}} & \hyperref[nt:area]{\pageref*{nt:area}}\\
+$r_k$ & reflection coefficient $(Bm_k-e^{iq})/(Bm_k-e^{-iq})$ & \hyperref[sec:universal]{Section~\ref*{sec:universal}} & \hyperref[nt:ratio]{\pageref*{nt:ratio}}\\
+$r_k$, $r_{-1}$ & modulus of the Verblunsky coefficient $\alpha_k$; its boundary value & \S\hyperref[sec:gww]{\ref*{sec:gww}}\quad \hyperref[sec:below]{\ref*{sec:below}} & \hyperref[nt:moduli]{\pageref*{nt:moduli}}\\
+$y_j$, $y^*$, $y^b$ & squared moduli $r_j^2$; the minimisers & \hyperref[sec:below]{Section~\ref*{sec:below}} & \hyperref[nt:squares]{\pageref*{nt:squares}}\\
+$g_k$, $V_k$, $b_k$, $M_k$ & rotation objects of one site and their product in the last range & \hyperref[sec:below]{Section~\ref*{sec:below}} & \hyperref[nt:rot]{\pageref*{nt:rot}}\\
+$S_n$ & probability that the walk has not stopped before step $n$ & \hyperref[sec:identity]{Section~\ref*{sec:identity}} & \hyperref[nt:prod]{\pageref*{nt:prod}}\\
+$V_n$ & span of the first $n$ vectors $U^j\phi_0$ & \hyperref[sec:typical]{Section~\ref*{sec:typical}} & \hyperref[nt:span]{\pageref*{nt:span}}\\
+$M$, $n_0$ & $N-1$ and the smallest integer above $M/2$ & \hyperref[sec:curves]{Section~\ref*{sec:curves}} & \hyperref[nt:nzero]{\pageref*{nt:nzero}}\\
+$h_s$, $p_s$ & conditional law and law of the variable in the chain proof & \hyperref[sec:peak]{Section~\ref*{sec:peak}} & \hyperref[nt:chainlaw]{\pageref*{nt:chainlaw}}\\
+$c_{\rm H}$ & long time value of $g_{\rm H}$ & \hyperref[sec:peakH]{Section~\ref*{sec:peakH}} & \hyperref[nt:cH]{\pageref*{nt:cH}}\\
+$N_k$, $D_k$ & scaled moments of $Q_\mu$ and their bound & \hyperref[sec:peakH]{Section~\ref*{sec:peakH}} & \hyperref[nt:moments]{\pageref*{nt:moments}}\\
+$c_V$ & long time value of the curve for the potential $V$ & \hyperref[sec:area]{Section~\ref*{sec:area}} & \hyperref[nt:cV]{\pageref*{nt:cV}}\\
+\end{longtable}
+}
+

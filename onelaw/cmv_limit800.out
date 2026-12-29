@@ -1,0 +1,6 @@
+t 0.0 lam0 1 N 800 walker 0.36046 +- 0.00090 predicted 0.36417 (62 s)
+t 0.0 lam0 4 N 800 walker 0.26902 +- 0.00027 predicted 0.27239 (62 s)
+t 0.5 lam0 1 N 800 walker 0.36865 +- 0.00103 predicted 0.37242 (96 s)
+t 0.5 lam0 4 N 800 walker 0.26884 +- 0.00031 predicted 0.27156 (96 s)
+t 2.0 lam0 1 N 800 walker 0.35125 +- 0.00101 predicted 0.35317 (125 s)
+t 2.0 lam0 4 N 800 walker 0.20399 +- 0.00021 predicted 0.20659 (125 s)

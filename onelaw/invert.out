@@ -1,0 +1,30 @@
+  one resolution done (4 s)
+  one resolution done (14 s)
+g2 c_k 0 1 -1 -0.5 0.25 -0.9167 | two resolutions differ by at most 1.93e-03 (14 s)
+   tau   0.10   0.25   0.50   0.75   1.00   1.50   3.00   6.00
+       0.0949 0.2175 0.3650 0.4350 0.4179 0.3806 0.3759 0.3748
+  one resolution done (17 s)
+  one resolution done (27 s)
+g1 c_k 0 1 -2 2 0 -6.667 | two resolutions differ by at most 5.22e-04 (27 s)
+   tau   0.10   0.25   0.50   0.75   1.00   1.50   3.00   6.00
+       0.0903 0.1927 0.2909 0.3241 0.3221 0.3114 0.3050 0.3034
+  one resolution done (30 s)
+  one resolution done (40 s)
+g4 c_k 0 1 -0.5 -0.625 -1.031 -2.815 | two resolutions differ by at most 5.32e-03 (40 s)
+   tau   0.10   0.25   0.50   0.75   1.00   1.50   3.00   6.00
+       0.0975 0.2326 0.4208 0.5400 0.4899 0.4146 0.4264 0.4233
+  one resolution done (42 s)
+  one resolution done (48 s)
+h2 c_k 0 4 -16 29.33 7.111 -5.689 | two resolutions differ by at most 1.31e-03 (48 s)
+   tau   0.10   0.25   0.50   0.75   1.00   1.50   3.00   6.00
+       0.3249 0.5775 0.6293 0.5802 0.5465 0.5386 0.5382 0.5387
+  one resolution done (50 s)
+  one resolution done (56 s)
+h1 c_k 0 4 -24 101.3 -288 744.5 | two resolutions differ by at most 5.05e-04 (56 s)
+   tau   0.10   0.25   0.50   0.75   1.00   1.50   3.00   6.00
+       0.2957 0.4720 0.4961 0.4797 0.4691 0.4610 0.4564 0.4554
+  one resolution done (59 s)
+  one resolution done (66 s)
+h4 c_k 0 4 -12 9.333 14.67 37.64 | two resolutions differ by at most 3.74e-03 (66 s)
+   tau   0.10   0.25   0.50   0.75   1.00   1.50   3.00   6.00
+       0.3416 0.6521 0.7513 0.6504 0.5530 0.5917 0.5959 0.5978

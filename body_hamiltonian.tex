@@ -1,0 +1,98 @@
+\section{Gaussian Hamiltonians}\label{sec:gauss}\phantomsection\label{nt:energy}
+
+Let $H_N$ be drawn from the Gaussian $\beta$-ensemble, scaled so that its spectrum fills $[-2,2]$, and let the start
+state be random (for $\beta=1,2,4$: any fixed vector). In the Krylov basis \cite{DE} $H_N$ is the Jacobi matrix with
+independent entries
+\[
+a_n\sim N\Big(0,\frac2{\beta N}\Big),\qquad b_n^2\sim\frac{\chi^2_{\beta(N-1-n)}}{\beta N}.
+\]
+Let $\rho(E)=\sqrt{4-E^2}/2\pi$. At energy $E$ the chain carries a wave only on the sites $n<x_EN$, where
+$x_E=1-E^2/4$, and the share of all states of energy near $E$ that sits on the sites below $xN$ is
+\[
+F_E(x)=1-\sqrt{1-x/x_E},\qquad\text{with inverse}\qquad x_E\big(1-(1-y)^2\big).
+\]
+
+\begin{theorem}\label{thm:gauss}
+Let $X_N$ be the Krylov position at an exponential time of rate $\lambda_0/N$. Then for $0<x<1$,
+\begin{equation}\label{eq:gauss}
+\lim_{N\to\infty}\PP(X_N\ge xN)=\int_{-2}^2\rho(E)\;\PP\big(Y_{\lambda(E)}>F_E(x)\big)\,1_{x<x_E}\,dE,
+\qquad\lambda(E)=\lambda_0\sqrt{4-E^2},
+\end{equation}
+where
+\begin{equation}\label{eq:main2}
+\PP(Y_\lambda>y)=\E\exp\Big(-\int_{\lambda(1-y)}^{\lambda}\big(\tfrac12+Q_\mu\big)\,d\mu\Big),
+\end{equation}
+and $Q$ is the diffusion \eqref{eq:Q}. Moreover $\E K(N\tau)/N$ converges, uniformly on bounded sets of $\tau\ge0$,
+to the continuous function $g_{\rm H}$ determined by
+\begin{equation}\label{eq:laplace}
+\lambda_0\int_0^\infty e^{-\lambda_0\tau}g_{\rm H}(\tau)\,d\tau=\int_{-2}^2\rho(E)\,x_E\Big(1-\E\big(1-Y_{\lambda(E)}\big)^2\Big)dE .
+\end{equation}
+\end{theorem}
+
+The same diffusion as for unitaries appears, with $\frac12+Q$ in place of $1+Q$. Here $2\pi\rho(E)N=N\sqrt{4-E^2}$ is
+the Heisenberg time at energy $E$, so $\lambda(E)$ is the rate measured in that unit. Without noise
+$\frac12+Q=\frac12\coth(\mu/2)$ and $\PP(Y>y)=\sinh(\lambda(1-y)/2)/\sinh(\lambda/2)$, which is the law of a walker
+going to the turning point and back at constant speed in the variable $y$. Noise changes the walk only through $Q$.
+
+\subsection*{Proof}
+
+Fix $E\in(-2,2)$, $E\ne0$, and $z=E+i\eta$ with $2\eta=\lambda_0/N$. For sites $k<x_EN$ let $B^2=1-k/N$,
+$\cos q=-E/2B$ with $q\in(0,\pi)$, and $v=2B\sin q=\sqrt{4B^2-E^2}$. Define the reflection coefficient
+\[
+r_k=\frac{Bm_k-e^{iq}}{Bm_k-e^{-iq}},\qquad|r_k|<1,\qquad R_k=|r_k|^2 .
+\]
+For the uniform chain without noise or loss, \eqref{eq:strip} reads $r_k=e^{2iq}r_{k+1}$.
+
+\emph{The stopping probability.} From $Bm_k=(e^{iq}-r_ke^{-iq})/(1-r_k)$,
+\[
+p_k=\frac{\eta\,|m_k|^2}{\Im m_k}=\frac{2\eta}{v}\cdot\frac{|1-r_ke^{-2iq}|^2}{1-R_k}.
+\]
+
+\emph{One step of the recursion.} With $a_n$ and $b_n$ random, \eqref{eq:strip} with $\eta=0$ maps the unit disc onto
+itself, $r_k=e^{i\vartheta_k}M_{c_k}(e^{2iq}r_{k+1})$, where $M_c(r)=(r+c)/(1+\bar cr)$. To first order in the noise,
+$c_k$ is a linear combination of $a_k/v$ and of $b_k^2-\E b_k^2$ over $v$, with coefficients of modulus $1$ and
+$1/B$ and different phases, and $\vartheta_k$ is linear in the same variables. Hence
+\[
+\E|c_k|^2=\frac{\E a_k^2}{v^2}+\frac{\Var(b_k^2)}{B^2v^2}+O(N^{-2})=\frac4{\beta Nv^2}+O(N^{-2}),
+\qquad\E c_k=O(1/N).
+\]
+The loss multiplies $r$ by a factor with $|\cdot|^2=1-4\eta/v+O(N^{-2})$. It also adds to $r$ terms proportional
+to $1$ and to $r^2$, of order $1/N$, whose phases differ from that of $r$; they drop out on averaging.
+
+\emph{Averaging.} The phase of $r_k$ turns by about $2q$ at each step. Over a block of $\ell$ sites, with
+$1\ll\ell\ll N$, the sums of $e^{im\Phi}$, where $\Phi=2\sum q$ is the accumulated angle, remain bounded for
+$m=\pm1,\pm2$ by summation by parts, since $e^{2imq}\ne1$ for $E\ne0$ and $q\in(0,\pi)$. So in the block averages of
+the drift and of the covariance all terms carrying the phase of $r_k$ drop out. Indeed, over one block the rotated
+variable $r_ke^{-i\Phi}$ changes by $O(\sqrt{\ell/N})$ in mean square, so those terms add up to
+$O(N^{-1}+(\ell/N)^{3/2})$ over a block, and to $O(\ell^{-1}+(\ell/N)^{1/2})$ over all $N/\ell$ blocks. Take $y=F_E(k/N)\le1-\eps$ and
+$\tau=\log(1-y)$. One checks $1-F_E(x)=v/\sqrt{4-E^2}$ and that one step has length $2/(Nv^2)$ in $\tau$. Hence
+$\E|c|^2$ per unit of $\tau$ is exactly $\kappa$. The loss gives the drift $-\mu R$ with $\mu=\lambda(E)(1-y)$, and
+$R$ converges, as in \cref{sec:limit}, to the same diffusion. The weight $p_k$ summed over a unit of $\tau$ tends to
+\[
+\mu\,\frac{1+R}{2(1-R)}=\mu\big(\tfrac12+Q\big).
+\]
+This gives $\prod_{F_E(k/N)<y}(1-p_k)\to\exp(-\int_{\lambda(E)(1-y)}^{\lambda(E)}(\frac12+Q))$ for $y<1-2\eps$, and
+\cref{lem:forget} removes $\eps$, as before. By the last claim of that lemma the right side tends to $0$ as $y\to1$:
+the walker stops before the turning point, so the region near and beyond it need not be analysed.
+
+\emph{The phase at the first site.} Let $\varphi$ be the phase of $r_0$. In the limit, the radius $\sqrt R$ and the
+angle are driven by independent noises: the real and imaginary parts of $ce^{-i\varphi}$ are uncorrelated, and the
+noise in $\vartheta$ averages out against both. The angle receives $(1+R)/\sqrt R$ times the imaginary part, which
+has variance at least $2\kappa$ per unit of $\tau$. So, given the path of $R$, the phase $\varphi$ at $\tau=0$ is a
+deterministic number plus a Gaussian of variance at least $2\kappa|\log\eps|$: it is asymptotically uniform (\cref{fig:phase}) and
+independent of $R$. Now
+\[
+\frac{\Im m_0}\pi=\frac{\sin q_0}{\pi}\cdot\frac{1-R_0}{|1-\sqrt{R_0}e^{i\varphi}|^2},
+\]
+whose average over a uniform $\varphi$ is $\sin q_0/\pi=\rho(E)$.
+
+\emph{Conclusion.} Apply \cref{thm:jacobi}. The integrand is non-negative, so we may cut $\Im m_0$ at a level, pass to
+the limit, and remove the level. With Fatou's lemma in $E$ this gives
+\[
+\liminf\PP(X_N\ge xN)\ge\int\rho(E)\,\PP(Y_{\lambda(E)}>F_E(x))\,1_{x<x_E}\,dE .
+\]
+The same argument applies to $\PP(X_N<xN)$. The two lower bounds add up to $\int\rho=1$, so both are limits. This
+proves \eqref{eq:gauss}, and \eqref{eq:laplace} follows by integrating in $x$. Finally
+$\frac d{dt}K(t)=\langle\psi_t,i[H_N,\hat n]\psi_t\rangle$ with $\hat n e_n=ne_n$, and
+$\|[H_N,\hat n]\|\le2\max_nb_n$, which has bounded mean. So the functions $\tau\mapsto\E K(N\tau)/N$ are uniformly
+Lipschitz, and convergence of their Laplace transforms gives uniform convergence on bounded sets. \qed

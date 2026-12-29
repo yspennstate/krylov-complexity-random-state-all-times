@@ -1,0 +1,10 @@
+beta 0.2  A + c^2/2 = -4.496859e-04  change on refinement 3.0e-09
+beta 0.3  A + c^2/2 = +4.343111e-05  change on refinement 9.3e-12
+beta 0.35  A + c^2/2 = +4.437450e-04  change on refinement 3.4e-12
+beta 0.4  A + c^2/2 = +9.163767e-04  change on refinement 2.7e-12
+beta 0.5  A + c^2/2 = +2.008077e-03  change on refinement 1.1e-12
+beta 1  A + c^2/2 = +8.081386e-03  change on refinement 7.5e-12
+beta 2  A + c^2/2 = +1.712193e-02  change on refinement 6.3e-12
+beta 4  A + c^2/2 = +2.606076e-02  change on refinement 4.5e-14
+beta 7  A + c^2/2 = +3.164058e-02  change on refinement 3.1e-12
+A + c^2/2 changes sign at beta = 0.2938

@@ -1,0 +1,7 @@
+beta 2 N  100 mean 0.17835 std 0.00412 std*sqrt(N) 0.0412
+beta 2 N  200 mean 0.17929 std 0.00316 std*sqrt(N) 0.0447
+beta 2 N  400 mean 0.18165 std 0.00253 std*sqrt(N) 0.0506
+beta 2 N  800 mean 0.18198 std 0.00162 std*sqrt(N) 0.0457
+beta 1 N  100 mean 0.15025 std 0.00729 std*sqrt(N) 0.0729
+beta 1 N  200 mean 0.15221 std 0.00519 std*sqrt(N) 0.0734
+beta 1 N  400 mean 0.15382 std 0.00367 std*sqrt(N) 0.0733

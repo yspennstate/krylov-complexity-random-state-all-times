@@ -1,0 +1,9 @@
+beta 1 mu0 1e-03  lam 1: 0.25482 (check 0.99999) in | lam 2: 0.21253 (check 1.00000) in | lam 5: 0.13552 (check 1.00000) in
+beta 1 mu0 1e-04  lam 1: 0.25483 (check 1.00000) in | lam 2: 0.21253 (check 1.00000) in | lam 5: 0.13552 (check 1.00000) in
+beta 1 mu0 1e-05  lam 1: 0.25483 (check 1.00000) in | lam 2: 0.21253 (check 1.00000) in | lam 5: 0.13552 (check 1.00000) in
+beta 2 mu0 1e-03  lam 1: 0.31566 (check 0.99971) in | lam 2: 0.26006 (check 0.99995) in | lam 5: 0.15674 (check 1.00000) in
+beta 2 mu0 1e-04  lam 1: 0.31582 (check 0.99997) in | lam 2: 0.26010 (check 1.00000) in | lam 5: 0.15674 (check 1.00000) in
+beta 2 mu0 1e-05  lam 1: 0.31583 (check 0.99999) in | lam 2: 0.26010 (check 1.00000) in | lam 5: 0.15674 (check 1.00000) in
+beta 4 mu0 1e-03  lam 1: 0.35898 (check 0.99821) out | lam 2: 0.29524 (check 0.99959) in | lam 5: 0.17188 (check 0.99999) in
+beta 4 mu0 1e-04  lam 1: 0.35978 (check 0.99976) in | lam 2: 0.29543 (check 0.99995) in | lam 5: 0.17188 (check 1.00000) in
+beta 4 mu0 1e-05  lam 1: 0.35988 (check 0.99997) in | lam 2: 0.29545 (check 1.00000) in | lam 5: 0.17188 (check 1.00000) in

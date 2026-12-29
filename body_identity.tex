@@ -1,0 +1,181 @@
+\section{Two exact identities}\label{sec:identity}\phantomsection\label{nt:jac}
+
+The identities of this section use no randomness. They hold for any finite chain, and for bounded infinite ones.
+
+\subsection{Hamiltonians}
+
+Let $H$ be the Jacobi matrix with diagonal $a_0,\dots,a_{N-1}$ and positive hoppings $b_0,\dots,b_{N-2}$, so that
+$He_n=b_{n-1}e_{n-1}+a_ne_n+b_ne_{n+1}$. Every Hamiltonian with a cyclic start state takes this form in its Krylov
+basis. Write $c_t(n)=\langle e_n,e^{-iHt}e_0\rangle$. For $\Im z>0$ let $m_k(z)$ be the Green function at its first
+site of the chain with the sites $0,\dots,k-1$ removed. Then
+\begin{equation}\label{eq:strip}
+m_k=\frac1{a_k-z-b_k^2m_{k+1}},\qquad G_n(z):=\langle e_n,(H-z)^{-1}e_0\rangle=m_0\prod_{k<n}(-b_km_{k+1}),
+\end{equation}
+with $b_{N-1}=0$.
+
+Fix $\eta>0$ and let $T$ be an exponential time of rate $2\eta$, independent of everything else. The Krylov position
+at time $T$ is the random site $X$ with
+\[
+\PP(X=n)=2\eta\int_0^\infty e^{-2\eta t}\,|c_t(n)|^2\,dt .
+\]
+
+\begin{theorem}\label{thm:jacobi}\phantomsection\label{nt:green}
+Put $z=E+i\eta$ and
+\begin{equation}\label{eq:pk}
+p_k(E)=\frac{\eta\,|m_k(z)|^2}{\Im m_k(z)} .
+\end{equation}
+Then $0<p_k\le1$ and
+\begin{equation}\label{eq:first}
+\PP(X=n)=\int_{\mathbb R}\frac{\Im m_0(E+i\eta)}{\pi}\;p_n(E)\prod_{k<n}\big(1-p_k(E)\big)\,dE .
+\end{equation}
+\end{theorem}
+
+In words, draw an energy $E$ from the spectral measure of $e_0$ blurred by a Cauchy law of width $\eta$. Then a
+walker goes along the chain and stops at site $k$ with probability $p_k(E)$. The stopping place has the law of $X$
+(\cref{fig:identity}).
+
+\begin{proof}[Proof of \cref{thm:jacobi}]
+From \eqref{eq:strip}, $\Im(-1/m_k)=\eta+b_k^2\Im m_{k+1}$, that is,
+\begin{equation}\label{eq:ward}
+\frac{\Im m_k}{|m_k|^2}=\eta+b_k^2\Im m_{k+1}.
+\end{equation}
+This gives $p_k\le1$ and $1-p_k=b_k^2\,\Im m_{k+1}\,|m_k|^2/\Im m_k$. Multiplying these for $k<n$, the imaginary
+parts telescope:
+\[
+\prod_{k<n}(1-p_k)=\frac{\Im m_n}{\Im m_0}\prod_{k<n}b_k^2|m_k|^2 .
+\]
+Multiply by $p_n=\eta|m_n|^2/\Im m_n$ and compare with \eqref{eq:strip}:
+\begin{equation}\label{eq:G}
+|G_n(E+i\eta)|^2=\frac{\Im m_0}{\eta}\;p_n\prod_{k<n}(1-p_k).
+\end{equation}
+Now $\int_0^\infty e^{iEt-\eta t}c_t(n)\,dt=-iG_n(E+i\eta)$. So by Plancherel's theorem
+\[
+\int_{\mathbb R}|G_n(E+i\eta)|^2\,dE=2\pi\int_0^\infty e^{-2\eta t}|c_t(n)|^2\,dt .
+\]
+Insert \eqref{eq:G}.
+\end{proof}
+
+The meaning is conservation of current. Give every site the same loss rate and drive the first site at energy $E$.
+Of the current that reaches site $k$, the fraction $p_k$ is lost there and the rest goes on.
+
+\paragraph{Example: two sites.} Take $N=2$, $a_0=a_1=0$ and $b_0=1$. Then $|c_t(1)|^2=\sin^2t$, and the definition
+gives $\PP(X=1)=\frac1{2(1+\eta^2)}$. In the walk, $m_1=-1/z$ and $m_0=z/(1-z^2)$, so $p_1=1$: the last site stops
+everyone. Hence $\PP(X=1)=1-\int p_0\,\Im m_0\,dE/\pi=1-\frac\eta\pi\int|m_0|^2dE$. A residue computation gives
+$\int|m_0(E+i\eta)|^2dE=\frac\pi2\big(\frac1\eta+\frac\eta{1+\eta^2}\big)$, which leads to the same value.
+
+\begin{corollary}\label{cor:K}
+The complexity $K(t)=\sum_nn|c_t(n)|^2$ satisfies
+\[
+2\eta\int_0^\infty e^{-2\eta t}K(t)\,dt=\int_{\mathbb R}\frac{\Im m_0}{\pi}\sum_{n\ge1}\prod_{k<n}(1-p_k)\,dE .
+\]
+\end{corollary}
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f01.pdf}
+\caption{Left: the walk of \cref{thm:jacobi}, for a chain with random coefficients; the bars are the probabilities
+$p_k$ of stopping at each site at one energy. Right: the law of $X$ from \eqref{eq:first} (line) and from the
+eigenvectors and the time integral (points).}
+\label{fig:identity}
+\end{figure}
+
+\paragraph{Trees.} The identity holds on every finite tree. Let $H$ have potentials on the vertices and hoppings
+$t_{vw}$ on the edges, let $o$ be a root and $m_v$ the Green function at $v$ of the branch hanging at $v$, at
+$z=E+i\eta$. The Ward identity reads $\Im m_v/|m_v|^2=\eta+\sum_wt_{vw}^2\Im m_w$, the sum over the children of $v$.
+Let a walker at $v$ stop with probability $\eta|m_v|^2/\Im m_v$ and otherwise go to the child $w$ with probability
+$t_{vw}^2|m_v|^2\Im m_w/\Im m_v$ (\cref{fig:tree}). The product along the path from $o$ telescopes, so it stops at $v$ with probability
+$\eta\,|G_{ov}(z)|^2/\Im m_o$. By Plancherel's theorem, the vertex at which a particle started at $o$ is found at an
+exponential time of rate $2\eta$ is distributed as the stopping place of this walker, averaged over $E$ with the
+density $\Im m_o/\pi$. The Ward identity is a familiar tool for the Anderson model on trees \cite{AW}. In this reading
+the walker moves only away from the root, and whether the particle stays near its start becomes whether the walker
+stops soon.
+
+\begin{figure}[H]
+\centering\includegraphics[width=1.0\linewidth]{figs/f24.pdf}
+\caption{The walk on a tree of $26$ vertices, $E=0.3$, $\eta=0.15$. Left: the root is at the top, and the area of each vertex grows with the probability of stopping there. Right: those probabilities from the walk and from the Green function.}
+\label{fig:tree}
+\end{figure}
+
+\subsection{Unitaries}
+
+Krylov spaces of unitaries have been studied through orthogonal polynomials on the circle \cite{KT,YM}. For a
+unitary $U$ with cyclic vector $\phi_0$, orthonormalise $\phi_0,U\phi_0,U^2\phi_0,\dots$ to get
+$\phi_0,\phi_1,\dots$, and write $c_t(n)=\langle\phi_n,U^t\phi_0\rangle$. Let $\mu$ be the spectral measure, $F(z)=\int
+\frac{e^{i\theta}+z}{e^{i\theta}-z}\,d\mu$, let $\alpha_0,\alpha_1,\dots$ be the Verblunsky coefficients and $f_k$
+the Schur functions \cite{Simon}, so that $F=(1+zf_0)/(1-zf_0)$ and
+\begin{equation}\label{eq:schur}
+f_k=\frac{\alpha_k+zf_{k+1}}{1+\bar\alpha_kzf_{k+1}},
+\end{equation}
+ending, in dimension $N$, with $f_{N-1}=\alpha_{N-1}$, $|\alpha_{N-1}|=1$. Fix $0<x<1$ and let $T$ be a geometric
+time, $\PP(T=t)=(1-x)x^t$, and $X$ the Krylov position at time $T$.
+
+\begin{theorem}\label{thm:unitary}\phantomsection\label{nt:verb}
+Put $z=\sqrt x\,e^{i\theta}$, $h_k=zf_k(z)$ and $p_k(\theta)=(1-x)/(1-|h_k|^2)$. Then
+\[
+\PP(X=n)=\int_0^{2\pi}\Re F(z)\;p_n\prod_{k<n}(1-p_k)\,\frac{d\theta}{2\pi}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\psi_n$ be the second kind polynomials and $u_n=\psi_n+F\phi_n$, $u_n^*=-\psi_n^*+F\phi_n^*$, where $\phi_n$
+now denotes the orthonormal polynomial. The pair $(u_n,u_n^*)$ obeys the Szeg\H o recursion, and
+$G_n(z):=\sum_tz^t\,\overline{c_t(n)}=u_n(z)/2$ \cite[Section 3.2]{Simon}. The ratio $q_n=u_n^*/u_n$ starts at
+$q_0=(F-1)/(F+1)=zf_0$ and the recursion gives $q_{n+1}=(q_n-\alpha_nz)/(z-\bar\alpha_nq_n)$, which is the Schur
+algorithm: $q_n=zf_n=h_n$. With $\rho_n^2=1-|\alpha_n|^2$ one then finds
+\[
+\frac{u_{n+1}}{u_n}=\frac{z\rho_n}{1+\bar\alpha_nh_{n+1}},\qquad G_0=\frac1{1-h_0}.
+\]
+By \eqref{eq:schur}, $x-|h_k|^2=x\rho_k^2(1-|h_{k+1}|^2)/|1+\bar\alpha_kh_{k+1}|^2$, hence
+\[
+|G_n|^2=\frac1{|1-h_0|^2}\prod_{k<n}\frac{x-|h_k|^2}{1-|h_{k+1}|^2}
+=\frac{1-|h_0|^2}{|1-h_0|^2}\;\frac{1}{1-|h_n|^2}\prod_{k<n}\frac{x-|h_k|^2}{1-|h_k|^2}.
+\]
+The first factor is $\Re F(z)$, and the rest is $p_n\prod_{k<n}(1-p_k)/(1-x)$. Finally
+$\int_0^{2\pi}|G_n|^2\,d\theta/2\pi=\sum_tx^t|c_t(n)|^2$.
+\end{proof}
+
+The Arnoldi basis looks forwards in time only. The basis in which a unitary is a chain with short range steps is
+the CMV (Cantero, Moral and Vel\'azquez) basis $\chi_0,\chi_1,\dots$, obtained by orthonormalising $\phi_0,U\phi_0,U^{-1}\phi_0,U^2\phi_0,
+U^{-2}\phi_0,\dots$ \cite[Section 4.2]{Simon}; in it $U$ is a coined quantum walk on a half line \cite{CGMV}. Its
+position obeys a law of the same kind.
+
+\begin{theorem}\label{thm:walk}
+\phantomsection\label{nt:prod}Let $Z$ be the position in the CMV basis at the geometric time $T$, and put $S_n=\prod_{j<n}(1-p_j)$. Then for
+$k\ge1$
+\[
+\PP(Z=2k-1)=x^{1-k}\int_0^{2\pi}\Re F\,p_{2k-1}S_{2k-1}\,\frac{d\theta}{2\pi},\qquad
+\PP(Z=2k)=x^{-k}\int_0^{2\pi}\Re F\,|h_{2k}|^2p_{2k}S_{2k}\,\frac{d\theta}{2\pi},
+\]
+and $\PP(Z=0)=1-x+\int_0^{2\pi}\Re F\,|h_0|^2p_0\,d\theta/2\pi$.
+\end{theorem}
+
+\begin{proof}
+Let $\phi_n^*$ be the vectors given by the reversed polynomials, and put
+$G_n=\sum_{t\ge0}z^t\langle U^t\phi_0,\phi_n\rangle$ as above and
+$G_n^*=\sum_{t\ge1}z^t\langle U^t\phi_0,\phi_n^*\rangle$. The Szeg\H o recursion is
+$\varrho_n\phi_{n+1}=U\phi_n-\bar\alpha_n\phi_n^*$, $\varrho_n\phi_{n+1}^*=\phi_n^*-\alpha_nU\phi_n$. Take the
+scalar product with $U^t\phi_0$, multiply by $z^t$ and add. Since $\phi_{n+1}$ is orthogonal to $\phi_0$, this gives
+\[
+\varrho_nG_{n+1}=zG_n-\bar\alpha_nG_n^*,\qquad\varrho_nG_{n+1}^*=G_n^*-\alpha_nzG_n .
+\]
+So $G_n^*/G_n$ follows the recursion of $q_n$, and it starts at the same value, since $G_0=(1+F)/2$ and
+$G_0^*=(F-1)/2$. Hence $G_n^*=h_nG_n$. Now $\chi_{2k-1}=U^{1-k}\phi_{2k-1}$ and $\chi_{2k}=U^{-k}\phi_{2k}^*$, so
+$\langle U^t\phi_0,\chi_{2k-1}\rangle$ is the coefficient of $z^{t+k-1}$ in $G_{2k-1}$ and
+$\langle U^t\phi_0,\chi_{2k}\rangle$ is the coefficient of $z^{t+k}$ in $G_{2k}^*$. The coefficients of $G_n$ below
+degree $n$, and of $G_n^*$ up to degree $n$, vanish. Therefore
+$\sum_tx^t|\langle\chi_{2k-1},U^t\phi_0\rangle|^2=x^{1-k}\int|G_{2k-1}|^2d\theta/2\pi$, and similarly for $2k$ with
+$|h_{2k}G_{2k}|^2$. In the proof of \cref{thm:unitary}, $|G_n|^2=\Re F\,p_nS_n/(1-x)$. For $k=0$ the term $t=0$ is
+extra.
+\end{proof}
+
+\subsection{A first use: slowly varying chains}
+
+On a long uniform stretch with hopping $b$ and diagonal $a$, the Green function of the remaining chain is close to
+that of the infinite uniform chain when the loss is small and the far end is not felt. Then $1/m=(a-E-i\,v)/2$ up to
+terms of order $\eta$, with
+\[
+v(E)=\sqrt{4b^2-(E-a)^2},
+\]
+and \eqref{eq:pk} gives $p=2\eta/v$. Stopping at the constant rate $2\eta/v$ per site is what a particle does that
+moves at speed $v$ and is observed at an exponential time of rate $2\eta$. So for coefficients which vary slowly, the
+Krylov position is, energy by energy, the classical motion with speed $\sqrt{4b(n)^2-(E-a(n))^2}$. Reflections from
+the ends, and reflections caused by noise, are what the rest of the paper computes.

@@ -1,0 +1,45 @@
+beta 1 long time average 0.303
+   lam   0.01   L 0.29322   check 0.981621
+   lam   0.02   L 0.29836   check 0.992602
+   lam   0.05   L 0.29988   check 0.997824
+   lam   0.10   L 0.29843   check 0.999175
+   lam   0.20   L 0.29408   check 0.999710
+   lam   0.35   L 0.28684   check 0.999886
+   lam   0.50   L 0.27936   check 0.999944
+   lam   0.75   L 0.26691   check 0.999976
+   lam   1.00   L 0.25482   check 0.999992
+   lam   1.50   L 0.23239   check 0.999998
+   lam   2.00   L 0.21253   check 1.000003
+   lam   3.00   L 0.17993   check 1.000002
+   lam   5.00   L 0.13552   check 1.000000
+   lam  10.00   L 0.08197   check 0.999999
+beta 2 long time average 0.376
+   lam   0.01   L 0.33964   check 0.928941
+   lam   0.02   L 0.35628   check 0.963837
+   lam   0.05   L 0.36575   check 0.985597
+   lam   0.10   L 0.36689   check 0.993059
+   lam   0.20   L 0.36314   check 0.996832
+   lam   0.35   L 0.35504   check 0.998435
+   lam   0.50   L 0.34618   check 0.999059
+   lam   0.75   L 0.33091   check 0.999511
+   lam   1.00   L 0.31566   check 0.999719
+   lam   1.50   L 0.28651   check 0.999888
+   lam   2.00   L 0.26007   check 0.999955
+   lam   3.00   L 0.21606   check 0.999992
+   lam   5.00   L 0.15674   check 1.000000
+   lam  10.00   L 0.08952   check 0.999999
+beta 4 long time average 0.429
+   lam   0.01   L 0.34170   check 0.826369
+   lam   0.02   L 0.37572   check 0.897784
+   lam   0.05   L 0.40067   check 0.951692
+   lam   0.10   L 0.40858   check 0.973709
+   lam   0.20   L 0.40840   check 0.986412
+   lam   0.35   L 0.40128   check 0.992503
+   lam   0.50   L 0.39222   check 0.995105
+   lam   0.75   L 0.37581   check 0.997181
+   lam   1.00   L 0.35898   check 0.998217
+   lam   1.50   L 0.32596   check 0.999179
+   lam   2.00   L 0.29524   check 0.999594
+   lam   3.00   L 0.24297   check 0.999887
+   lam   5.00   L 0.17188   check 0.999990
+   lam  10.00   L 0.09422   check 0.999999
