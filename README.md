@@ -1,5 +1,7 @@
 # The Krylov complexity of a random state at all times
 
+Paper: [krylov-complexity-random-state-all-times.pdf](krylov-complexity-random-state-all-times.pdf)
+
 The paper (`krylov-complexity-random-state-all-times.pdf`, source `krylov-complexity-random-state-all-times.tex` and `body_*.tex`) by Yitzchak Shmalo, with the programs
 behind its figures and numbers.
 
