@@ -33,8 +33,9 @@ speed $\sqrt{4b_n^2-E^2}$ follows $K(t)$ closely (\cref{fig:classical}). This ob
 \section*{Open problems}
 \begin{enumerate}
 \item The maximally entangled state. Its coefficients are not independent, so the reflection coefficient is not
-a Markov chain and \cref{sec:limit} does not start. What replaces the diffusion? For this state \cref{thm:tfd} gives
-a peak only for $\beta\ge4.83$; prove it for $\beta=1,2,4$.
+a Markov chain and \cref{sec:limit} does not start. What replaces the diffusion? For this state and unitaries
+\cref{thm:tfd} gives a peak only for $\beta\ge4.83$; prove it for $\beta=1,2,4$. (For the Gaussian ensembles the limit
+and its peak are in \cite{ShGauss}.)
 \item Universality beyond \cref{thm:universal}: potentials which are not convex, spectra with several intervals,
 Wigner matrices, and the double scaled limit.
 \item Fluctuations. By \cref{thm:typical} $K(N\tau)/N$ concentrates. \Cref{fig:typical} suggests fluctuations of
@@ -44,7 +45,8 @@ energies and the coupled diffusions of the Brownian carousel.
 \item Other starting points. For the Wishart ensembles and for the edge of the spectrum the same method should work
 with other profiles $F_E$.
 \item The peak. \Cref{thm:rise} gives a rise for every Hamiltonian ensemble treated here, but not its height, and not
-that there is a single maximum followed by a descent. For unitaries, prove $c_\beta^2>\int v_1v_2\,d\pi$
+that there is a single maximum followed by a descent, which is known for the Gaussian orthogonal and unitary
+ensembles \cite[Theorem 3]{ShGauss}. For unitaries, prove $c_\beta^2>\int v_1v_2\,d\pi$
 (\cref{cor:area}) for $0.3\le\beta<\frac23$, and decide whether $g_\beta$ rises above $c_\beta$ for smaller $\beta$.
 \item Is $g_\beta$ analytic in $\tau$ except at integers? The series suggests singularities off the positive axis, and
 we found no short linear relation with polynomial coefficients among its Taylor coefficients.
@@ -96,6 +98,10 @@ states, \emph{Phys. Rev. D} \textbf{106} (2022), 046007. \href{https://arxiv.org
 \textbf{2023}, 176. \href{https://arxiv.org/abs/2303.12151}{arXiv:2303.12151}.
 \bibitem{BDM} P.~Basu, S.~Das and B.~Madlala, Analytic spread complexity from level statistics: from chaos to
 integrability, preprint (2026). \href{https://arxiv.org/abs/2608.07412}{arXiv:2608.07412}.
+\bibitem{ShGauss} Y.~Shmalo, Spread complexity of Gaussian random matrices at times of order the dimension,
+preprint (2026). \href{https://doi.org/10.5281/zenodo.25628294}{doi:10.5281/zenodo.25628294}.
+\bibitem{ShHaar} Y.~Shmalo, Krylov spread of a Haar random unitary at the Heisenberg time, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25623913}{doi:10.5281/zenodo.25623913}.
 \bibitem{DE} I.~Dumitriu and A.~Edelman, Matrix models for beta ensembles, \emph{J. Math. Phys.} \textbf{43} (2002),
 5830. \href{https://arxiv.org/abs/math-ph/0206043}{arXiv:math-ph/0206043}.
 \bibitem{KN} R.~Killip and I.~Nenciu, Matrix models for circular ensembles, \emph{Int. Math. Res. Not.} \textbf{2004},

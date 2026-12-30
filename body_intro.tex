@@ -1,11 +1,11 @@
 \begin{abstract}
 Krylov complexity is the mean position of an evolving state on its Lanczos chain. In chaotic systems it is seen to
-rise, pass a maximum and settle to a lower value, a shape so far studied numerically and through approximations. We
-determine it in the limit of large dimension for a random start state in the circular and Gaussian $\beta$-ensembles,
+rise, pass a maximum and settle to a lower value. We
+describe this curve in the limit of large dimension for a random start state in the circular and Gaussian $\beta$-ensembles,
 and in invariant ensembles with a uniformly convex polynomial potential. At an exponentially distributed time the
 position is the first success in a sequence of independent trials, one per site, and one diffusion governs the trials
-for unitaries and Hamiltonians alike. We prove that the curve rises above its long time value for the Gaussian ensembles at
-every $\beta>0$, and for the other potentials at every $\beta\ge1$. The reason is an exact identity for the diffusion: the signed area between the curve and
+for unitaries and Hamiltonians alike. The curve rises above its long time value: this was known for the Gaussian
+ensembles, and we prove it for the other potentials at every $\beta\ge1$. The reason is an exact identity for the diffusion: the signed area between the curve and
 that value is zero. The same holds for unitaries in the two sided basis at every $\beta>0$. In the one sided basis
 the area is not zero; the rise follows by hand for $\beta\ge2$, with an exact computation for $\beta\ge\frac23$, and
 numerically for $\beta\ge0.3$. As $\beta\to0$ the curves have explicit limits at times of order
@@ -34,6 +34,11 @@ Vir\'ag \cite{KVV} found the diffusion limits of their reflection coefficients a
 eigenvalues and eigenvectors. For the circular ensembles Medina-Guerra, Gornyi and Gefen have found the long time
 average of $K$ in closed form \cite{MGG}, and for three levels Nandy has computed the whole curve \cite{Nandy3}.
 Neither determines the curve $K(t)$ for large $N$.
+For the Gaussian $\beta$-ensembles with a uniform or a Haar distributed start, $K(Ns)/N$ converges to a limit given
+through projections of the $\mathrm{Sine}_\beta$ process, the maximum of the limit lies above its value at large times, and
+for the orthogonal and unitary ensembles with a Haar start there is exactly one peak
+\cite[Theorems 1--3]{ShGauss}. For a Haar distributed unitary the limit of the average of $K$ at times of order $N$
+was obtained in \cite[Theorem 2.1]{ShHaar}.
 
 For other potentials, Balasubramanian, Magan and Wu computed the limiting Lanczos coefficients and the covariance
 of their fluctuations by a saddle point method, and found numerically that a Gaussian chain with these moments
@@ -67,11 +72,13 @@ dQ=\Big(\frac{\kappa(1+2Q)}\mu-Q(1+Q)\Big)d\mu+\sqrt{\frac{2\kappa Q(1+Q)}\mu}\,
 \]
 started at $\mu=0$. The law of the scaled position is an average of $\exp(-\int(w+Q)\,d\mu)$, with $w=1$ for
 unitaries and $w=\frac12$ for Hamiltonians. Replacing $Q$ by its value without noise gives a motion along the chain which
-repeats for ever. The noise is what makes the curve turn down and settle. \Cref{fig:compare} compares the
+repeats for ever. The noise is what makes the curve turn down and settle. That a limit exists was known for $\beta=2$
+on the circle and for the Gaussian ensembles \cite{ShGauss,ShHaar}; what is added here is its description through $Q$,
+which for the circular ensembles holds at every $\beta>0$. \Cref{fig:compare} compares the
 limit with diagonalisation.
 
 Fourth, no average over matrices is needed: the complexity of one typical matrix follows the same curve
-(\cref{thm:typical}).
+(\cref{thm:typical}). For the Gaussian ensembles this convergence is part of \cite[Theorem 1]{ShGauss}.
 
 Fifth, universality (\cref{thm:universal}). For an invariant ensemble with a uniformly convex polynomial
 potential and $\beta\ge1$, the walk is governed by the same diffusion, with the Heisenberg time taken from the
@@ -87,9 +94,12 @@ isometry, like It\^o's, which needs no convexity and shows that this site does n
 times $e^{-\lambda_0y/2}$. That factor belongs to the Krylov basis, which is built forwards in time only: in the
 two-sided chain it disappears (\cref{thm:onelaw}).
 
-Seventh, the peak itself. For random Hamiltonians the curve goes above its long time value: for the Gaussian
-ensembles at every $\beta>0$, and for every convex potential treated here at $\beta\ge1$ (\cref{thm:rise}). The signed area between the curve and that value is zero, by an exact
-identity for the diffusion (\cref{lem:exact}), while the curve starts from $0$; this needs no computation. For
+Seventh, the identity behind the peak, and the peak for other potentials. The signed area between the curve and
+its long time value is zero, by an exact identity for the diffusion (\cref{lem:exact}), while the curve starts
+from $0$; this needs no computation. It gives a rise for every convex potential treated here at $\beta\ge1$
+(\cref{thm:rise}). For the Gaussian ensembles, at every $\beta>0$, the rise is already in
+\cite[Theorem 2]{ShGauss}, which rests on the same principle: there the vanishing of the area comes from a
+Fourier transform, here from the diffusion. For
 unitaries in the two sided basis the area is zero too, and the rise follows for every $\beta>0$
 (\cref{thm:risetwo}). In the one sided basis it is $-\frac12\int v_1v_2\,d\pi$ (\cref{thm:area}). Jensen's inequality
 then gives the rise for every $\beta\ge2$ (\cref{thm:unit2}), an exact computation for $\frac23\le\beta\le2$
@@ -110,4 +120,5 @@ of size $400$. Thin lines: the limit of \cref{thm:gauss}.}
 equivalently the first basis vector. The maximally entangled state, whose weights on the eigenvectors are all equal,
 is a different chain, and numerically it has a different curve (\cref{sec:curves}). So the hypothesis on the start
 state cannot be dropped. For that state and unitaries we prove less: at every $N$ the average complexity goes above
-its long time value when $\beta\ge4.83$ (\cref{thm:tfd}).
+its long time value when $\beta\ge4.83$ (\cref{thm:tfd}). For the Gaussian $\beta$-ensembles and that state the limit
+exists and its maximum lies above its value at large times \cite[Theorems 1 and 2]{ShGauss}.
